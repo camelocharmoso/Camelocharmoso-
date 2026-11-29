@@ -1,0 +1,111 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8121a;--red2:#8e070c;--deep:#5a0306;--yel:#f4c63a;--grn:#1f5236;--cream:#fbf3e4;--ink:#1a0a0a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:'Barlow Condensed',sans-serif;color:var(--cream);background:var(--red)}
+.page{position:absolute;inset:0;display:none}
+body.p1 #p1,body.p2 #p2,body.p3 #p3{display:block}
+/* fundos */
+.redbg{position:absolute;inset:0;background:
+ radial-gradient(ellipse 70% 55% at 50% 62%,#e51d24 0%,var(--red) 45%,var(--red2) 85%,var(--deep) 100%)}
+.rays{position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 62%,rgba(255,255,255,.045) 0 6deg,transparent 6deg 14deg);
+ -webkit-mask-image:radial-gradient(circle at 50% 60%,#000 0,#000 30%,transparent 70%)}
+.grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.vig{position:absolute;inset:0;box-shadow:inset 0 0 220px rgba(40,0,0,.55);pointer-events:none}
+/* cabeçalho */
+.head{position:absolute;top:46px;left:60px;right:60px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.head img{width:120px;height:120px;border-radius:50%;box-shadow:0 0 0 4px var(--yel),0 10px 26px rgba(0,0,0,.45)}
+.tag{font-weight:700;font-size:26px;letter-spacing:.22em;text-transform:uppercase;padding:12px 22px;border-radius:10px;background:var(--grn);border-top:3px solid var(--yel);border-bottom:3px solid var(--yel)}
+/* rodapé fixo da série */
+.foot{position:absolute;left:0;right:0;bottom:0;height:120px;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 60px;z-index:6;border-top:5px solid var(--yel)}
+.foot .it{display:flex;align-items:center;gap:14px;font-size:25px;font-weight:600;letter-spacing:.02em;line-height:1.08}
+.foot .it small{display:block;font-size:17px;letter-spacing:.2em;text-transform:uppercase;color:var(--yel);font-weight:700}
+.foot svg{width:40px;height:40px;flex:none}
+.foot img{height:78px}
+/* sombras de produto */
+.prod{position:absolute;filter:drop-shadow(0 38px 36px rgba(30,0,0,.55)) drop-shadow(0 8px 10px rgba(30,0,0,.35))}
+.blur{filter:blur(7px) drop-shadow(0 30px 30px rgba(30,0,0,.5));opacity:.95}
+.pill{position:absolute;display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:var(--cream);font-weight:700;font-size:30px;letter-spacing:.04em;padding:14px 16px 14px 30px;border-radius:60px;z-index:7;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.pill b{width:46px;height:46px;border-radius:50%;background:var(--yel);color:var(--ink);display:grid;place-items:center;font-size:28px}
+
+/* ---------- P1: esfihas hero ---------- */
+#p1 .t{position:absolute;top:190px;left:0;right:0;text-align:center;z-index:4}
+#p1 .t .s{font-family:Anton;font-size:74px;letter-spacing:.04em;line-height:1;color:var(--yel)}
+#p1 .t .b{font-family:Anton;font-size:236px;line-height:.86;letter-spacing:-.005em;text-transform:uppercase;text-shadow:0 10px 0 rgba(70,0,0,.45)}
+#p1 .t .k{font-family:'Kaushan Script';font-size:84px;color:var(--yel);margin-top:-34px;transform:rotate(-5deg);text-shadow:0 6px 0 rgba(70,0,0,.5);position:relative;z-index:5}
+
+/* ---------- P2: pizza foto ---------- */
+#p2 .ph{position:absolute;left:0;right:0;top:0;height:900px;background:url(../../produtos/g-pizza-brocolis-bacon.jpg) center/cover;}
+#p2 .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,10,10,.55) 0%,rgba(26,10,10,0) 26%,rgba(26,10,10,0) 60%,var(--red2) 100%)}
+#p2 .slab{position:absolute;left:-40px;right:-40px;top:760px;height:700px;background:var(--red);transform:rotate(-4deg);transform-origin:left top;box-shadow:0 -14px 40px rgba(0,0,0,.35)}
+#p2 .slab:before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:var(--yel)}
+#p2 .t{position:absolute;left:60px;right:60px;top:800px;z-index:4}
+#p2 .t .s{font-family:Anton;font-size:64px;color:var(--yel);line-height:1;transform:rotate(-4deg);transform-origin:left;display:inline-block}
+#p2 .t .b{font-family:Anton;font-size:178px;line-height:.86;text-transform:uppercase;transform:rotate(-4deg);transform-origin:left;margin-top:8px;text-shadow:0 8px 0 rgba(70,0,0,.4)}
+#p2 .sub{position:absolute;right:60px;top:1105px;width:330px;font-size:30px;font-weight:600;line-height:1.15;text-align:right;z-index:4}
+#p2 .sub b{color:var(--yel)}
+
+/* ---------- P3: cardápio esfihas (creme) ---------- */
+#p3{background:var(--cream);color:var(--ink)}
+#p3 .creambg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 55%,#fffaf0 0%,var(--cream) 50%,#efe0c4 100%)}
+#p3 .band{position:absolute;left:0;right:0;top:0;height:470px;background:var(--red);overflow:hidden}
+#p3 .band:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--yel)}
+#p3 .t{position:absolute;left:60px;top:196px;z-index:4;color:var(--cream)}
+#p3 .t .s{font-family:Anton;font-size:56px;color:var(--yel);line-height:1}
+#p3 .t .b{font-family:Anton;font-size:150px;line-height:.9;text-transform:uppercase;text-shadow:0 8px 0 rgba(70,0,0,.4)}
+#p3 .card{position:absolute;width:430px;background:#fff;padding:14px 14px 0;border-radius:14px;box-shadow:0 24px 40px rgba(90,30,0,.28);z-index:3}
+#p3 .card img{display:block;width:402px;height:278px;object-fit:cover;border-radius:8px}
+#p3 .card .n{font-family:Anton;font-size:44px;text-transform:uppercase;color:var(--red);text-align:center;padding:10px 0 12px;line-height:1}
+#p3 .card .n.g{color:var(--grn)}
+#p3 .foot,#p2 .foot,#p1 .foot,#p3 .tag{color:var(--cream)}
+</style></head><body>
+
+<!-- ================= POST 1 ================= -->
+<section class="page" id="p1">
+ <div class="redbg"></div><div class="rays"></div>
+ <div class="head"><img src="../../logo-moda-nostra.png"><div class="tag">Feitas na hora</div></div>
+ <div class="t"><div class="s">AS MELHORES</div><div class="b">Esfihas</div><div class="k">estão aqui!</div></div>
+ <img class="prod blur" src="../../produtos/recortes/f-queijo.png" style="width:470px;left:-230px;top:650px;transform:rotate(-14deg)">
+ <img class="prod blur" src="../../produtos/recortes/f-brocolis.png" style="width:330px;right:-70px;top:600px;transform:rotate(18deg)">
+ <img class="prod" src="../../produtos/recortes/f-carne.png" style="width:1040px;left:-90px;top:690px;transform:rotate(-4deg)">
+ <div class="pill" style="left:60px;top:1140px">Peça pelo delivery <b>➜</b></div>
+ <div class="grain"></div><div class="vig"></div>
+ <div class="foot" data-foot></div>
+</section>
+
+<!-- ================= POST 2 ================= -->
+<section class="page" id="p2">
+ <div class="redbg"></div>
+ <div class="ph"></div>
+ <div class="slab"></div>
+ <div class="head"><img src="../../logo-moda-nostra.png"><div class="tag">Pizza delivery</div></div>
+ <div class="t"><div class="s">TÁ COM FOME?</div><div class="b">Pede uma<br>pizza!</div></div>
+ <div class="sub">Massa feita aqui,<br>recheio que <b>transborda</b><br>e entrega quentinha.</div>
+ <div class="grain"></div>
+ <div class="foot" data-foot></div>
+</section>
+
+<!-- ================= POST 3 ================= -->
+<section class="page" id="p3">
+ <div class="creambg"></div><div class="band"><div class="rays" style="opacity:.8"></div></div>
+ <div class="head"><img src="../../logo-moda-nostra.png"><div class="tag">Cardápio</div></div>
+ <div class="t"><div class="s">ESFIHAS DA CASA</div><div class="b">Escolha a sua!</div></div>
+ <div class="card" style="left:80px;top:445px;transform:rotate(-3deg)"><img src="../../produtos/t-queijo.jpg"><div class="n">Queijo</div></div>
+ <div class="card" style="right:80px;top:455px;transform:rotate(3deg)"><img src="../../produtos/t-brocolis.jpg"><div class="n g">Brócolis</div></div>
+ <div class="card" style="left:80px;top:835px;transform:rotate(2deg)"><img src="../../produtos/t-frango.jpg"><div class="n g">Frango</div></div>
+ <div class="card" style="right:80px;top:828px;transform:rotate(-2deg)"><img src="../../produtos/t-carne.jpg"><div class="n">Carne</div></div>
+ <div class="grain" style="opacity:.1"></div>
+ <div class="foot" data-foot></div>
+</section>
+
+<template id="foot">
+ <div class="it"><img src="../../logo-moda-nostra.png"></div>
+ <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="#f4c63a" stroke-width="2"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.6"/></svg><div><small>Endereço</small>Av. Pres. Castelo Branco, 6505<br>Candeias · Jaboatão</div></div>
+ <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="#f4c63a" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="#f4c63a"/></svg><div><small>Peça pelo direct</small>@modanostracandeias</div></div>
+</template>
+<script>
+document.body.className=(location.hash||'#p1').slice(1);
+document.querySelectorAll('[data-foot]').forEach(f=>f.innerHTML=document.getElementById('foot').innerHTML);
+</script>
+</body></html>
