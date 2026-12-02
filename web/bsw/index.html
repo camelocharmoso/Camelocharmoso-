@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0a0a0a">
   <meta property="og:type" content="website">
   <meta property="og:title" content="BSW | Fashion Soccer desde 1999">
-  <meta property="og:description" content="A marca do X1. Varejo e atacado. Compre ou seja revendedor BSW.">
+  <meta property="og:description" content="A marca do X1. Varejo e atacado. Compre ou seja revendedor autorizado BSW.">
   <meta property="og:image" content="assets/og.jpg">
   <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -28,16 +28,25 @@
     <a href="#historia">História</a>
     <a href="#colecao">Coleção</a>
     <a href="#x1">Marca do X1</a>
+    <a href="#penalti">Pênalti</a>
     <a href="#revenda">Revenda</a>
-    <a href="#overtime">Overtime</a>
+    <a href="#youtube">YouTube</a>
   </nav>
   <a class="btn btn-amarelo btn-peq" data-zap="compra" data-msg="Olá, BSW! Quero comprar umas peças. Pode me ajudar?" href="#">Comprar</a>
+  <!-- Barra de progresso: a bola rola pelo gramado conforme a página desce -->
+  <div class="progresso" aria-hidden="true">
+    <div class="progresso-grama"></div>
+    <svg class="progresso-bola" viewBox="0 0 100 100"><use href="#i-bola"/></svg>
+  </div>
 </header>
 
 <main id="inicio">
 
   <!-- HERO -->
   <section class="hero">
+    <div class="holofote h1-luz" aria-hidden="true"></div>
+    <div class="holofote h2-luz" aria-hidden="true"></div>
+
     <div class="hero-texto">
       <p class="selo"><span class="ponto"></span> Desde 1999 · Varejo e Atacado</p>
       <h1>
@@ -45,7 +54,7 @@
         <span class="linha contorno">Soccer</span>
         <span class="linha amarelo">BSW</span>
       </h1>
-      <p class="hero-sub">Originalidade e autenticidade em cada peça. A roupa de quem vive o futebol dentro e fora da quadra: do X1 na rua ao camarote.</p>
+      <p class="hero-sub">Originalidade e autenticidade em cada peça. A roupa de quem vive o futebol dentro e fora das quatro linhas: do X1 na rua ao camarote.</p>
       <div class="acoes">
         <a class="btn btn-amarelo" data-zap="compra" data-msg="Olá, BSW! Vim pelo site e quero comprar. Quais peças vocês têm disponíveis?" href="#">
           <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-zap"/></svg> Comprar no WhatsApp
@@ -68,10 +77,34 @@
     </ul>
   </section>
 
+  <!-- CAMPO INTERATIVO: arraste e chute a bola pro gol -->
+  <section class="campo" id="campo" aria-label="Brincadeira: chute a bola pro gol">
+    <div class="campo-grama" aria-hidden="true">
+      <svg class="campo-linhas" viewBox="0 0 1000 200" preserveAspectRatio="none">
+        <rect x="6" y="6" width="988" height="188" fill="none"/>
+        <line x1="500" y1="6" x2="500" y2="194"/>
+        <circle cx="500" cy="100" r="46"/>
+        <rect x="842" y="34" width="152" height="132" fill="none"/>
+        <rect x="934" y="70" width="60" height="60" fill="none"/>
+        <rect x="6" y="34" width="152" height="132" fill="none"/>
+      </svg>
+    </div>
+    <p class="campo-dica"><span class="dica-icone">↔</span> Arraste e solte a bola pra chutar. Acerta o gol!</p>
+    <div class="gol" aria-hidden="true">
+      <div class="gol-rede"></div>
+    </div>
+    <div class="placar-campo" aria-live="polite"><span>Gols</span><strong id="gols-campo">0</strong></div>
+    <button class="bola" id="bola" type="button" aria-label="Bola: toque para chutar pro gol">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-bola"/></svg>
+    </button>
+    <div class="sombra-bola" id="sombra-bola" aria-hidden="true"></div>
+    <div class="grito" id="grito" aria-hidden="true">GOOOL!</div>
+  </section>
+
   <div class="fita" aria-hidden="true">
     <div class="fita-trilho">
-      <span>Originalidade</span><i>✦</i><span>Autenticidade</span><i>✦</i><span>Real ones raise real ones</span><i>✦</i><span>A marca do X1</span><i>✦</i><span>The Best</span><i>✦</i>
-      <span>Originalidade</span><i>✦</i><span>Autenticidade</span><i>✦</i><span>Real ones raise real ones</span><i>✦</i><span>A marca do X1</span><i>✦</i><span>The Best</span><i>✦</i>
+      <span>Originalidade</span><i>⚽</i><span>Autenticidade</span><i>⚽</i><span>Real ones raise real ones</span><i>⚽</i><span>A marca do X1</span><i>⚽</i><span>The Best</span><i>⚽</i>
+      <span>Originalidade</span><i>⚽</i><span>Autenticidade</span><i>⚽</i><span>Real ones raise real ones</span><i>⚽</i><span>A marca do X1</span><i>⚽</i><span>The Best</span><i>⚽</i>
     </div>
   </div>
 
@@ -96,7 +129,7 @@
           <li><span>1999</span><p>Nasce a BSW. Originalidade e autenticidade desde a primeira peça.</p></li>
           <li><span>X1</span><p>A marca abraça o X1 e vira presença certa nos campeonatos de rua, futmesa e boxe.</p></li>
           <li><span>Loja</span><p>Loja física com gramado no chão, varejo e atacado pra todo o Brasil.</p></li>
-          <li><span>Hoje</span><p>179 mil na torcida, coleção nova toda temporada e o Overtime no ar.</p></li>
+          <li><span>Hoje</span><p>179 mil na torcida, coleção nova toda temporada e o canal Bsw meu amor no YouTube.</p></li>
         </ol>
       </div>
     </div>
@@ -120,7 +153,7 @@
 
     <div class="produtos">
       <article class="produto destaque" data-peca="Regata Authentic 99">
-        <div class="foto"><img src="assets/jersey-99.webp" alt="Regata preta BSW número 99 Authentic" loading="lazy" width="845" height="1187"><span class="tag">Nova</span></div>
+        <div class="foto"><img src="assets/jersey-99.webp" alt="Regata preta BSW número 99 Authentic" loading="lazy" width="845" height="1187"><span class="tag">Nova</span><span class="numero-costas" aria-hidden="true">99</span></div>
         <div class="info">
           <h3>Regata Authentic 99</h3>
           <p>Regata de jogo preta, número 99 e assinatura Authentic.</p>
@@ -180,9 +213,16 @@
     </figure>
   </section>
 
-  <!-- X1 -->
-  <section class="secao x1" id="x1">
-    <div class="x1-fundo" aria-hidden="true">X1</div>
+  <!-- X1 (fundo de gramado) -->
+  <section class="secao x1 gramado" id="x1">
+    <svg class="gramado-linhas" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="10" y="10" width="380" height="580"/>
+      <line x1="10" y1="300" x2="390" y2="300"/>
+      <circle cx="200" cy="300" r="60"/>
+      <circle cx="200" cy="300" r="3" class="cheio"/>
+      <rect x="110" y="10" width="180" height="80"/>
+      <rect x="110" y="510" width="180" height="80"/>
+    </svg>
     <div class="cabeca">
       <p class="rotulo">03 · Universo BSW</p>
       <h2>A marca<br>do <em>X1</em>.</h2>
@@ -204,15 +244,101 @@
     </div>
   </section>
 
-  <!-- QUEM USA -->
+  <!-- PÊNALTI: seu X1 contra o goleiro -->
+  <section class="secao penalti gramado" id="penalti">
+    <div class="cabeca centro">
+      <p class="rotulo">04 · Seu X1</p>
+      <h2>Você contra<br>o <em>goleiro</em>.</h2>
+      <p class="apoio">Cinco cobranças. Escolha o canto e bata. Craque de verdade não treme.</p>
+    </div>
+
+    <div class="penalti-jogo">
+      <div class="penalti-placar" aria-live="polite">
+        <ol class="cobrancas" id="cobrancas"><li></li><li></li><li></li><li></li><li></li></ol>
+        <p id="penalti-msg">Escolha um canto do gol.</p>
+      </div>
+
+      <div class="trave-area">
+        <svg class="trave" viewBox="0 0 600 260" aria-hidden="true">
+          <defs>
+            <pattern id="rede" width="16" height="16" patternUnits="userSpaceOnUse">
+              <path d="M0 8 L8 0 L16 8 L8 16 Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>
+            </pattern>
+          </defs>
+          <rect x="40" y="20" width="520" height="220" fill="rgba(0,0,0,.25)"/>
+          <rect x="40" y="20" width="520" height="220" fill="url(#rede)"/>
+          <path d="M34 246 V14 H566 V246" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
+        </svg>
+
+        <!-- Goleiro (desenho próprio, uniforme amarelo da BSW) -->
+        <div class="goleiro" id="goleiro" aria-hidden="true">
+          <svg viewBox="0 0 120 150">
+            <circle cx="60" cy="22" r="16" fill="#3a2a1e"/>
+            <path d="M44 19c4-10 28-10 32 0" fill="#111"/>
+            <path d="M30 42h60l6 52H24z" fill="#ffc800"/>
+            <path d="M30 42h60l2 12H28z" fill="#0a0a0a"/>
+            <text x="60" y="84" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="22" fill="#0a0a0a">99</text>
+            <path d="M30 46L6 22" stroke="#ffc800" stroke-width="13" stroke-linecap="round"/>
+            <path d="M90 46l24-24" stroke="#ffc800" stroke-width="13" stroke-linecap="round"/>
+            <circle cx="5" cy="20" r="9" fill="#f4f0e6"/>
+            <circle cx="115" cy="20" r="9" fill="#f4f0e6"/>
+            <path d="M34 94h52v18H34z" fill="#0a0a0a"/>
+            <path d="M40 112v30M80 112v30" stroke="#3a2a1e" stroke-width="12" stroke-linecap="round"/>
+            <path d="M32 144h16M72 144h16" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="alvos" id="alvos" role="group" aria-label="Escolha onde chutar">
+          <button data-col="0" data-lin="0" aria-label="Ângulo esquerdo"></button>
+          <button data-col="1" data-lin="0" aria-label="Alto no meio"></button>
+          <button data-col="2" data-lin="0" aria-label="Ângulo direito"></button>
+          <button data-col="0" data-lin="1" aria-label="Rasteiro no canto esquerdo"></button>
+          <button data-col="1" data-lin="1" aria-label="Rasteiro no meio"></button>
+          <button data-col="2" data-lin="1" aria-label="Rasteiro no canto direito"></button>
+        </div>
+
+        <svg class="bola-penalti" id="bola-penalti" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-bola"/></svg>
+        <div class="marca-penalti" aria-hidden="true"></div>
+        <div class="grito grito-penalti" id="grito-penalti" aria-hidden="true"></div>
+      </div>
+
+      <div class="penalti-fim" id="penalti-fim" hidden>
+        <p class="fim-titulo" id="fim-titulo"></p>
+        <p class="fim-texto" id="fim-texto"></p>
+        <div class="acoes centro-flex">
+          <button class="btn btn-linha" id="jogar-de-novo" type="button">Bater de novo</button>
+          <a class="btn btn-amarelo" data-zap="compra" data-msg="Olá, BSW! Joguei o pênalti no site e agora quero vestir BSW. Quais peças têm disponíveis?" href="#">Vestir BSW</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEM USA: cards de jogador -->
   <section class="secao quem-usa" id="quem-usa">
     <div class="cabeca">
-      <p class="rotulo">04 · Quem usa</p>
+      <p class="rotulo">05 · Quem usa</p>
       <h2>Craque <em>veste</em> BSW.</h2>
+      <p class="apoio">Passe o dedo (ou o mouse) nos cards.</p>
     </div>
     <div class="quem-grade">
-      <figure><img src="assets/quem-usa-ney.webp" alt="Neymar Jr. vestindo camiseta preta BSW" loading="lazy" width="900" height="1083"><figcaption>Neymar Jr.</figcaption></figure>
-      <figure><img src="assets/loja.webp" alt="Rivaldo visitando a loja física da BSW" loading="lazy" width="900" height="1084"><figcaption>Rivaldo na loja BSW</figcaption></figure>
+      <article class="card-jogador" data-tilt>
+        <div class="card-brilho" aria-hidden="true"></div>
+        <div class="card-topo"><span class="card-nota">99</span><span class="card-pos">BSW</span></div>
+        <img src="assets/quem-usa-ney.webp" alt="Neymar Jr. vestindo camiseta preta BSW" loading="lazy" width="900" height="998">
+        <div class="card-base">
+          <strong>Neymar Jr.</strong>
+          <dl><div><dt>EST</dt><dd>99</dd></div><div><dt>DRI</dt><dd>99</dd></div><div><dt>ATT</dt><dd>99</dd></div></dl>
+        </div>
+      </article>
+      <article class="card-jogador card-escuro" data-tilt>
+        <div class="card-brilho" aria-hidden="true"></div>
+        <div class="card-topo"><span class="card-nota">99</span><span class="card-pos">LOJA</span></div>
+        <img src="assets/loja.webp" alt="Rivaldo visitando a loja física da BSW" loading="lazy" width="900" height="1084">
+        <div class="card-base">
+          <strong>Rivaldo</strong>
+          <dl><div><dt>EST</dt><dd>99</dd></div><div><dt>CLA</dt><dd>99</dd></div><div><dt>LEN</dt><dd>99</dd></div></dl>
+        </div>
+      </article>
       <div class="quem-chamada">
         <p>Jogador, artista e influenciador. Mas a peça que eles usam é a mesma que chega na sua casa.</p>
         <a class="btn btn-amarelo" data-zap="compra" data-msg="Olá, BSW! Vi no site quem usa a marca e quero a minha também. Quais peças estão disponíveis?" href="#">Quero a minha</a>
@@ -225,15 +351,18 @@
   <section class="secao revenda" id="revenda">
     <div class="revenda-grade">
       <div>
-        <p class="rotulo">05 · Atacado</p>
-        <h2>Seja um<br><em>revendedor</em><br>BSW.</h2>
+        <p class="rotulo">06 · Atacado</p>
+        <h2>Seja um<br><em>revendedor</em><br>autorizado.</h2>
         <p class="apoio">Leve a marca do X1 pra sua cidade. A BSW vende no atacado pra lojistas, revendedores e quem está começando agora.</p>
         <ul class="vantagens">
           <li><b>Preço de atacado</b> pra você ter margem de verdade.</li>
           <li><b>Marca com procura</b>: 179 mil seguidores puxando a demanda.</li>
           <li><b>Lançamentos</b> toda temporada pra sua vitrine nunca parar.</li>
-          <li><b>Envio pra todo o Brasil</b> e pagamento facilitado.</li>
+          <li><b>Atendimento direto</b> no WhatsApp da revenda.</li>
         </ul>
+        <a class="btn btn-linha revenda-direto" data-zap="revenda" data-msg="Gostaria de ser revendedor autorizado BSW!" href="#">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-zap"/></svg> (81) 99547-7872
+        </a>
       </div>
 
       <form class="ficha" id="ficha-revenda" novalidate>
@@ -246,7 +375,7 @@
           <div class="opcoes">
             <label><input type="radio" name="tipo" value="tenho loja física" checked><span>Loja física</span></label>
             <label><input type="radio" name="tipo" value="vendo online / Instagram"><span>Online</span></label>
-            <label><input type="radio" name="tipo" value="vendo de porta em porta / sacoleira"><span>Porta a porta</span></label>
+            <label><input type="radio" name="tipo" value="vendo de porta em porta"><span>Porta a porta</span></label>
             <label><input type="radio" name="tipo" value="estou começando agora"><span>Começando</span></label>
           </div>
         </fieldset>
@@ -267,21 +396,19 @@
     </div>
   </section>
 
-  <!-- OVERTIME / YOUTUBE -->
-  <section class="secao overtime" id="overtime">
-    <div class="tela">
+  <!-- YOUTUBE -->
+  <section class="secao youtube" id="youtube">
+    <a class="tela" data-youtube href="#" target="_blank" rel="noopener" aria-label="Abrir o canal Bsw meu amor no YouTube">
       <img src="assets/loja.webp" alt="" loading="lazy" width="900" height="1084">
-      <a class="play" data-youtube href="#" target="_blank" rel="noopener" aria-label="Assistir no YouTube da BSW">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-      </a>
-      <span class="ao-vivo"><i></i> Overtime no ar</span>
-    </div>
+      <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="canal"><img src="assets/logo-youtube.png" alt="" width="40" height="40"> Bsw meu amor <small>@Bswmeuamor</small></span>
+    </a>
     <div>
-      <p class="rotulo">06 · YouTube</p>
-      <h2>O jogo continua<br>no <em>Overtime</em>.</h2>
-      <p class="apoio">Bastidores, resenha, os campeonatos de X1 completos e tudo o que não cabe num reels. Inscreva-se no canal e ative o sininho.</p>
+      <p class="rotulo">07 · YouTube</p>
+      <h2>Bsw<br><em>meu amor</em>.</h2>
+      <p class="apoio">O canal da marca no YouTube: bastidores, resenha e o que rola nos eventos da BSW. Inscreva-se e ative o sininho pra não perder os próximos vídeos.</p>
       <a class="btn btn-vermelho" data-youtube href="#" target="_blank" rel="noopener">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-yt"/></svg> Ver o canal no YouTube
+        <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-yt"/></svg> Inscrever no canal
       </a>
     </div>
   </section>
@@ -293,12 +420,12 @@
       <a class="cartao" data-zap="compra" data-msg="Olá, BSW! Vim pelo site e quero comprar. Pode me mostrar as peças disponíveis?" href="#">
         <span class="rotulo">Pra vestir</span>
         <strong>Comprar</strong>
-        <span>WhatsApp de vendas →</span>
+        <span>WhatsApp de vendas · (81) 97904-0350 →</span>
       </a>
-      <a class="cartao cartao-escuro" data-zap="revenda" data-msg="Olá, BSW! Vim pelo site e quero ser revendedor. Como funciona o atacado?" href="#">
+      <a class="cartao cartao-escuro" data-zap="revenda" data-msg="Gostaria de ser revendedor autorizado BSW!" href="#">
         <span class="rotulo">Pra vender</span>
         <strong>Revender</strong>
-        <span>WhatsApp da revenda →</span>
+        <span>WhatsApp da revenda · (81) 99547-7872 →</span>
       </a>
     </div>
   </section>
@@ -311,9 +438,9 @@
   </div>
   <ul class="rodape-links">
     <li><a href="https://www.instagram.com/loja_bsw/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ig"/></svg> @loja_bsw</a></li>
-    <li><a data-youtube href="#" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-yt"/></svg> YouTube</a></li>
+    <li><a data-youtube href="#" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-yt"/></svg> @Bswmeuamor</a></li>
     <li><a data-zap="compra" data-msg="Olá, BSW! Vim pelo site." href="#"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-zap"/></svg> Vendas</a></li>
-    <li><a data-zap="revenda" data-msg="Olá, BSW! Vim pelo site e quero saber da revenda." href="#"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-zap"/></svg> Revenda</a></li>
+    <li><a data-zap="revenda" data-msg="Gostaria de ser revendedor autorizado BSW!" href="#"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-zap"/></svg> Revenda</a></li>
     <li><a href="https://linktr.ee/loja_bsw" target="_blank" rel="noopener">linktr.ee/loja_bsw</a></li>
   </ul>
   <p class="rodape-fim">© <span id="ano">2026</span> BSW. Todos os direitos reservados.</p>
@@ -322,13 +449,35 @@
 <!-- Barra fixa no celular -->
 <div class="barra-fixa">
   <a class="btn btn-amarelo" data-zap="compra" data-msg="Olá, BSW! Vim pelo site e quero comprar." href="#">Comprar</a>
-  <a class="btn btn-linha" data-zap="revenda" data-msg="Olá, BSW! Vim pelo site e quero ser revendedor." href="#">Revender</a>
+  <a class="btn btn-linha" data-zap="revenda" data-msg="Gostaria de ser revendedor autorizado BSW!" href="#">Revender</a>
 </div>
 
+<div class="confete" id="confete" aria-hidden="true"></div>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-zap" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.71.97.99-3.62-.23-.37a9.79 9.79 0 0 1-1.5-5.22c0-5.41 4.41-9.82 9.83-9.82a9.77 9.77 0 0 1 6.95 2.88 9.75 9.75 0 0 1 2.87 6.95c0 5.42-4.41 9.82-9.83 9.82zm8.36-18.18A11.75 11.75 0 0 0 12.04.17C5.5.17.19 5.48.19 12.01c0 2.09.55 4.13 1.59 5.93L.09 24l6.2-1.63a11.82 11.82 0 0 0 5.75 1.47h.01c6.53 0 11.85-5.32 11.85-11.85 0-3.17-1.23-6.14-3.5-8.37z"/></symbol>
+  <!-- Bola de futebol -->
+  <symbol id="i-bola" viewBox="0 0 100 100">
+    <defs>
+      <clipPath id="bola-clip"><circle cx="50" cy="50" r="47"/></clipPath>
+      <radialGradient id="bola-luz" cx="35%" cy="30%" r="75%">
+        <stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#e9e6df"/><stop offset="1" stop-color="#b9b4aa"/>
+      </radialGradient>
+    </defs>
+    <circle cx="50" cy="50" r="47" fill="url(#bola-luz)"/>
+    <g clip-path="url(#bola-clip)" fill="#111" stroke="#111" stroke-width="2" stroke-linejoin="round">
+      <polygon points="50,33 66.2,44.7 60,63.8 40,63.8 33.8,44.7"/>
+      <polygon points="50,-6 66,4 61,18 39,18 34,4"/>
+      <polygon points="104,30 108,48 95,57 84,46 89,32"/>
+      <polygon points="88,98 74,106 64,96 69,82 84,82"/>
+      <polygon points="12,98 26,106 36,96 31,82 16,82"/>
+      <polygon points="-4,30 -8,48 5,57 16,46 11,32"/>
+      <path d="M50 33V18M66.2 44.7L84 46M60 63.8l9 18M40 63.8l-9 18M33.8 44.7L16 46" fill="none"/>
+    </g>
+    <circle cx="50" cy="50" r="47" fill="none" stroke="#111" stroke-width="2.5"/>
+  </symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.030-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.480s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.71.97.99-3.62-.23-.37a9.79 9.79 0 0 1-1.5-5.22c0-5.41 4.41-9.82 9.83-9.82a9.77 9.77 0 0 1 6.95 2.88 9.75 9.75 0 0 1 2.87 6.95c0 5.42-4.41 9.82-9.83 9.82zm8.36-18.18A11.75 11.75 0 0 0 12.04.17C5.5.17.19 5.48.19 12.01c0 2.09.55 4.13 1.59 5.93L.09 24l6.2-1.63a11.82 11.82 0 0 0 5.75 1.47h.01c6.53 0 11.85-5.32 11.850-11.85 0-3.17-1.23-6.14-3.5-8.37z"/></symbol>
   <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.4-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></symbol>
-  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.170 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></symbol>
 </svg>
 
 <script src="app.js"></script>
