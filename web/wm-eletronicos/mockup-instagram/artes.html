@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artes WM Eletrônicos</title>
+<!-- Página de produção: cada .arte tem 1080x1350 (post) e cada .capa 1080x1080 (capa de destaque).
+     Os PNGs da pasta artes/ são gerados a partir daqui. -->
+<style>
+@font-face{font-family:"Archivo Black";src:url(../assets/fonts/archivo-black-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Bricolage";src:url(../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800}
+:root{--verde:#0a8a2a;--placa:#063f18;--placa2:#052e12;--ouro:#e9b912;--ouro2:#ffd84a;--amarelo:#ffe100;--creme:#fbf7ea;--tinta:#0d1a12;--wa:#25d366}
+*{box-sizing:border-box;margin:0}
+body{background:#222;font-family:"Bricolage",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.arte{position:relative;width:1080px;height:1350px;overflow:hidden;display:flex;flex-direction:column;padding:64px;color:#fff;background:var(--placa)}
+.arte::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgb(233 185 18 / .18) 2.4px,transparent 2.6px);background-size:44px 44px;pointer-events:none}
+.arte .trace{position:absolute;pointer-events:none;color:var(--ouro2);opacity:.9}
+.arte .trace path{fill:none;stroke:var(--ouro2);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.arte .trace circle{fill:var(--ouro2)}
+.v-creme{background:var(--creme);color:var(--tinta)}
+.v-creme::before{background-image:radial-gradient(rgb(10 138 42 / .12) 2.4px,transparent 2.6px)}
+.v-creme .trace{color:var(--verde)}
+.v-amarelo{background:var(--amarelo);color:var(--tinta)}
+.v-amarelo::before{background-image:radial-gradient(rgb(13 26 18 / .12) 2.4px,transparent 2.6px)}
+.v-amarelo .trace{color:var(--verde)}
+.v-verde{background:var(--verde)}
+
+.top{position:relative;display:flex;align-items:center;gap:22px;z-index:2}
+.top img{width:110px;height:110px;border-radius:50%;box-shadow:0 0 0 6px var(--ouro)}
+.top .kick{font-weight:800;font-size:30px;letter-spacing:.14em;text-transform:uppercase;padding:12px 24px;border-radius:99px;background:rgb(0 0 0 / .25)}
+.v-creme .top .kick,.v-amarelo .top .kick{background:var(--tinta);color:#fff}
+
+.foto{position:relative;z-index:1;margin:44px 0 0;flex:1;min-height:0;border-radius:48px;overflow:hidden;border:12px solid #fff;box-shadow:0 40px 70px -30px rgb(0 0 0 / .7);rotate:-1.6deg}
+.foto img{width:100%;height:100%;object-fit:cover}
+.titulo{position:relative;z-index:2;font-family:"Archivo Black",sans-serif;font-size:104px;line-height:.92;letter-spacing:-.01em;margin-top:44px;text-transform:uppercase}
+.titulo em{font-style:normal;color:var(--ouro2)}
+.v-creme .titulo em{color:var(--verde)}
+.v-amarelo .titulo em{color:var(--verde)}
+.sub{position:relative;z-index:2;font-size:40px;font-weight:600;margin-top:18px;opacity:.92}
+.rodape{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;margin-top:34px}
+.handle{font-weight:800;font-size:32px;opacity:.85}
+.cta{display:flex;align-items:center;gap:14px;background:var(--wa);color:#05310f;font-weight:800;font-size:34px;padding:20px 34px;border-radius:99px}
+.cta svg{width:42px;height:42px}
+.precos{position:absolute;z-index:3;right:58px;display:flex;flex-direction:column;gap:14px;align-items:flex-end;rotate:4deg}
+.preco{font-family:"Archivo Black",sans-serif;font-size:64px;line-height:1;padding:18px 26px;border-radius:22px;border:6px solid var(--tinta);box-shadow:0 12px 0 var(--tinta)}
+.preco small{display:block;font-family:"Bricolage";font-weight:800;font-size:26px;letter-spacing:.12em}
+.preco.a{background:var(--amarelo);color:var(--tinta)}
+.preco.v{background:#fff;color:var(--tinta)}
+.selo{position:absolute;z-index:3;left:40px;top:220px;background:var(--amarelo);color:var(--tinta);font-family:"Archivo Black";font-size:40px;padding:14px 26px;border-radius:18px;rotate:-6deg;border:6px solid var(--tinta)}
+
+/* arte só tipográfica */
+.passos{position:relative;z-index:2;display:grid;gap:30px;margin-top:50px;flex:1;align-content:center}
+.passo{display:flex;align-items:center;gap:34px;background:rgb(0 0 0 / .22);border-radius:36px;padding:34px 40px;font-size:46px;font-weight:700;line-height:1.15}
+.passo b{flex:none;display:grid;place-items:center;width:110px;height:110px;border-radius:50%;background:var(--amarelo);color:var(--tinta);font-family:"Archivo Black";font-size:58px;font-weight:400}
+.big{position:relative;z-index:2;font-family:"Archivo Black";text-transform:uppercase;font-size:170px;line-height:.86;margin-top:auto}
+.switch{display:inline-block;width:1.2em;height:.66em;border-radius:1em;background:var(--wa);vertical-align:.04em;position:relative}
+.switch::after{content:"";position:absolute;top:.07em;right:.07em;width:.52em;height:.52em;border-radius:50%;background:#fff}
+
+/* capas de destaque */
+.capa{width:1080px;height:1080px;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#0c7a2a,var(--placa) 70%);position:relative;overflow:hidden}
+.capa::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgb(233 185 18 / .2) 3px,transparent 3.2px);background-size:54px 54px}
+.capa svg{position:relative;width:440px;height:440px;color:var(--ouro2)}
+.capa::after{content:"";position:absolute;inset:150px;border-radius:50%;border:10px solid rgb(233 185 18 / .55)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></symbol>
+  <symbol id="tr" viewBox="0 0 400 300"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M400 40 H250 L200 90 H120"/><path d="M400 140 H300 L250 190 H180"/></g><circle cx="120" cy="90" r="16" fill="currentColor"/><circle cx="180" cy="190" r="16" fill="currentColor"/></symbol>
+</svg>
+
+<div id="artes"></div>
+<div id="capas" style="display:contents"></div>
+
+<script>
+const T = '<svg class="trace" style="right:0;top:0;width:400px;height:300px"><use href="#tr"/></svg>';
+const RODAPE = '<div class="rodape"><span class="handle">@wmeletronicosevelly</span><span class="cta"><svg><use href="#wa"/></svg>Chama no Whats</span></div>';
+const TOP = k => `<div class="top"><img src="../assets/logo.webp" alt=""><span class="kick">${k}</span></div>`;
+const foto = (img, pos = "50% 60%") => `<div class="foto"><img src="../assets/${img}.webp" style="object-position:${pos}" alt=""></div>`;
+const precos = (a, v, top) => `<div class="precos" style="top:${top}px"><span class="preco a"><small>ATACADO</small>R$ ${a}</span><span class="preco v"><small>VAREJO</small>R$ ${v}</span></div>`;
+
+const ARTES = [
+  { id: "01-loja-aberta", v: "v-verde", html: `${T}${TOP("Fixado")}${foto("rua-calcadas-2", "50% 70%")}
+      <h2 class="titulo">L<span class="switch"></span>ja <em>aberta!</em></h2>
+      <p class="sub">Rua das Calçadas, 246 · Recife – PE · seg a sáb</p>${RODAPE}` },
+  { id: "02-atacado-varejo", v: "v-amarelo", html: `${T}${TOP("Fixado")}${foto("loja-clientes", "50% 45%")}
+      <h2 class="titulo">Atacado <em>e</em> varejo</h2>
+      <p class="sub">Revende? Pergunte o preço de atacado.</p>${RODAPE}` },
+  { id: "03-como-comprar", v: "", html: `${T}${TOP("Fixado")}
+      <h2 class="titulo" style="font-size:118px">Como <em>comprar</em></h2>
+      <div class="passos">
+        <div class="passo"><b>1</b>Escolha no Instagram ou no nosso site</div>
+        <div class="passo"><b>2</b>Chama no WhatsApp que a gente separa</div>
+        <div class="passo"><b>3</b>Retira na loja da Rua das Calçadas, 246</div>
+      </div>${RODAPE}` },
+  { id: "04-fone-kaidi", v: "v-creme", html: `${T}${TOP("Novidade")}${foto("fone-kaidi", "50% 45%")}
+      <h2 class="titulo">Fone <em>Bluetooth</em></h2><p class="sub">Kaidi · over-ear · prata</p>${RODAPE}` },
+  { id: "05-headset-gamer", v: "", html: `${T}${TOP("Gamer")}${foto("headset-rosa", "60% 70%")}
+      <h2 class="titulo">Headset <em>gamer rosa</em></h2><p class="sub">Lehmox LEY-2303 · RGB · microfone flexível</p>${RODAPE}` },
+  { id: "06-copo-1200", v: "v-verde", html: `${T}${TOP("Térmicos")}${foto("copo-1200", "60% 70%")}
+      <h2 class="titulo">Copo térmico <em>1200 ml</em></h2><p class="sub">Com alça e canudo · várias cores</p>${RODAPE}` },
+  { id: "07-camera-infantil", v: "v-amarelo", html: `${T}${TOP("Infantil")}${foto("camera-infantil", "50% 60%")}${precos("70,00", "85,00", 330)}
+      <h2 class="titulo">Câmera <em>infantil</em></h2><p class="sub">Tira foto de verdade · várias cores</p>${RODAPE}` },
+  { id: "08-abafador", v: "v-creme", html: `${T}${TOP("Infantil")}${foto("abafador-verde", "50% 80%")}
+      <h2 class="titulo">Abafador <em>de ruídos</em></h2><p class="sub">Conforto para crianças · até 32 dB*</p>${RODAPE}` },
+  { id: "09-fone-kuromi", v: "", html: `${T}${TOP("Sem fio")}${foto("fone-kuromi", "40% 75%")}
+      <h2 class="titulo">Fone <em>Kuromi</em> MA-9</h2><p class="sub">Luz LED · almofadas macias</p>${RODAPE}` },
+  { id: "10-garrafa-750", v: "v-amarelo", html: `${T}${TOP("Térmicos")}${foto("garrafa-750", "50% 80%")}
+      <h2 class="titulo">Garrafa <em>750 ml</em></h2><p class="sub">Branca, rosa e verde</p>${RODAPE}` },
+  { id: "11-headphone-hrebos", v: "v-verde", html: `${T}${TOP("Premium")}${foto("headphone-hrebos", "60% 70%")}
+      <h2 class="titulo">Headphone <em>premium</em></h2><p class="sub">Hrebos · acabamento prateado</p>${RODAPE}` },
+  { id: "12-copos-termicos", v: "v-creme", html: `${T}${TOP("Mais vendido")}${foto("copos-natal", "50% 75%")}${precos("30,00", "40,00", 330)}
+      <h2 class="titulo">Copos <em>térmicos</em></h2><p class="sub">Escolha sua cor favorita</p>${RODAPE}` }
+];
+document.getElementById("artes").outerHTML = ARTES.map(a => `<section class="arte ${a.v}" id="${a.id}">${a.html}</section>`).join("");
+
+const I = {
+  novidades: '<path d="M12 2.5l2.8 6 6.5.6-4.9 4.3 1.5 6.4L12 16.5l-5.9 3.3 1.5-6.4L2.7 9.1l6.5-.6Z"/>',
+  fones: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>',
+  termicos: '<path d="M7 4h10l-1.2 16.2a1 1 0 0 1-1 .8H9.2a1 1 0 0 1-1-.8Z"/><path d="M6 4h12M12 1v3M17 8h2.5a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5H16.6"/>',
+  portateis: '<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2M11 9.5l-2 3h4l-2 3"/>',
+  relogios: '<rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3M12 10v2l1.5 1.5"/>',
+  carregadores: '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8ZM12 17v4"/>',
+  caixas: '<rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="14" r="3.5"/><circle cx="12" cy="7" r="1"/>',
+  atacado: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Zm0 0 9 4.5m0 0 9-4.5M12 12v9"/>',
+  "como-chegar": '<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'
+};
+document.getElementById("capas").outerHTML = Object.entries(I).map(([k, p]) =>
+  `<section class="capa" id="capa-${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg></section>`).join("");
+</script>
+</body>
+</html>

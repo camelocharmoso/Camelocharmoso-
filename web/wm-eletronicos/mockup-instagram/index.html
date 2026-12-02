@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil novo · WM Eletrônicos</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<style>
+@font-face{font-family:"Archivo Black";src:url(../assets/fonts/archivo-black-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Bricolage";src:url(../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800}
+:root{--verde:#0a8a2a;--placa:#063f18;--ouro:#e9b912;--ouro2:#ffd84a;--amarelo:#ffe100;--creme:#fbf7ea;--tinta:#0d1a12}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Bricolage",system-ui,sans-serif;background:radial-gradient(120% 80% at 70% 0%,#0b5d22,var(--placa) 50%,#04200c);color:#fff;min-height:100vh;padding:40px 16px 60px}
+.page{max-width:1120px;margin:0 auto;display:grid;gap:40px;align-items:start}
+h1{font-family:"Archivo Black";font-weight:400;font-size:clamp(2rem,6vw,3.4rem);line-height:1;margin-bottom:12px}
+h1 em{font-style:normal;color:var(--ouro2)}
+.intro p{color:#cfe6d5;font-size:1.05rem;line-height:1.5;max-width:46ch}
+.notes{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px;counter-reset:n}
+.notes li{background:rgb(0 0 0 / .25);border:1px solid rgb(233 185 18 / .25);border-radius:16px;padding:14px 16px 14px 56px;position:relative;line-height:1.45;color:#e3f2e7;font-size:.95rem}
+.notes li::before{counter-increment:n;content:counter(n);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--amarelo);color:var(--tinta);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.notes b{color:var(--ouro2)}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.links a{color:var(--tinta);background:var(--amarelo);font-weight:800;text-decoration:none;padding:10px 16px;border-radius:99px;font-size:.9rem}
+
+/* ---------- celular ---------- */
+.phone{justify-self:center;width:min(390px,100%);background:#000;border-radius:54px;padding:12px;box-shadow:0 0 0 2px #2a2a2a,0 40px 80px -30px #000}
+.ig{background:#000;border-radius:44px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#f5f5f5;font-size:14px;line-height:1.35}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:14px 28px 6px;font-weight:600;font-size:15px}
+.sb span:last-child{letter-spacing:2px;font-size:12px}
+.hd{display:flex;align-items:center;gap:12px;padding:8px 16px}
+.hd b{font-size:20px;font-weight:700;flex:1;display:flex;align-items:center;gap:6px}
+.verif{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#0095f6;font-size:10px}
+.prof{display:flex;align-items:center;gap:20px;padding:8px 16px}
+.av{flex:none;width:86px;height:86px;border-radius:50%;padding:3px;background:conic-gradient(#ffd84a,#25d366,#0a8a2a,#ffd84a)}
+.av img{width:100%;height:100%;border-radius:50%;border:3px solid #000}
+.prof__r{flex:1}
+.prof__r .nm{font-weight:700;font-size:15px;margin-bottom:6px}
+.st{display:flex;justify-content:space-between}
+.st div{display:flex;flex-direction:column;font-size:13px}
+.st b{font-size:16px}
+.bio{padding:6px 16px 0}
+.bio .cat{color:#a8a8a8}
+.bio p{white-space:pre-line}
+.bio a{color:#e0f1ff;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:4px}
+.bio .addr{color:#a8a8a8;font-size:13px;margin-top:2px}
+.btns{display:grid;grid-template-columns:1fr 1fr 1fr 34px;gap:6px;padding:12px 16px 4px}
+.btns span{background:#262626;border-radius:8px;text-align:center;padding:7px 0;font-weight:600;font-size:13px}
+.btns span.fol{background:#0095f6}
+.btns span.wa{background:#25d366;color:#05310f}
+.hl{display:flex;gap:14px;overflow-x:auto;padding:12px 16px 8px;scrollbar-width:none}
+.hl::-webkit-scrollbar{display:none}
+.hl figure{flex:none;width:66px;text-align:center;font-size:12px}
+.hl img{width:66px;height:66px;border-radius:50%;padding:3px;border:1.5px solid #3a3a3a;margin-bottom:5px}
+.tabs{display:flex;border-top:1px solid #262626;margin-top:6px}
+.tabs span{flex:1;text-align:center;padding:10px 0;color:#777}
+.tabs span:first-child{color:#fff;border-bottom:1.5px solid #fff}
+.tabs svg{width:22px;height:22px}
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.feed div{position:relative;aspect-ratio:4/5;overflow:hidden;background:#111}
+.feed img{width:100%;height:100%;object-fit:cover}
+.feed .pin::after{content:"";position:absolute;top:6px;right:6px;width:16px;height:16px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M16 3l5 5-3 1-4 4 1 5-2 1-4-4-5 5-1-1 5-5-4-4 1-2 5 1 4-4 1-3Z'/%3E%3C/svg%3E");filter:drop-shadow(0 1px 2px #000)}
+.nav{display:flex;justify-content:space-around;padding:12px 0 22px;border-top:1px solid #262626}
+.nav i{width:24px;height:24px;border-radius:6px;border:2px solid #fff;display:block}
+.nav i:last-child{border-radius:50%;background:url(../assets/logo.webp) center/cover;border-color:#fff}
+@media (min-width:900px){.page{grid-template-columns:1fr 410px;gap:64px}.intro{position:sticky;top:40px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="intro">
+    <h1>Perfil novo da <em>WM Eletrônicos</em></h1>
+    <p>Mockup de como o Instagram fica com a bio nova, as capas de destaque e o feed padronizado com as artes da marca. Tudo pronto para postar na pasta <code>artes/</code>.</p>
+    <ol class="notes">
+      <li><b>Nome pesquisável:</b> “WM Eletrônicos | Atacado Recife”. É o campo que a busca do Instagram lê; quem pesquisa “atacado recife” acha a loja.</li>
+      <li><b>Bio em 5 linhas (149 caracteres):</b> o que vende, onde fica, como compra e o que fazer agora.</li>
+      <li><b>Link do site</b> no lugar de nada: catálogo, montador de pedido de atacado e WhatsApp com mensagem pronta.</li>
+      <li><b>Botão de WhatsApp</b> no perfil (perfil comercial → Editar perfil → Botões de ação), além de Mensagem.</li>
+      <li><b>Destaques com capa única</b> (verde e dourado, como o logo). Mantém os 5 atuais e soma Novidades, Fones, Térmicos, Atacado e Como chegar.</li>
+      <li><b>3 posts fixados</b> que respondem as dúvidas de quem chega: loja aberta e endereço, atacado e varejo, como comprar.</li>
+      <li><b>Feed com moldura da marca</b> alternando verde, amarelo e creme. A foto do produto continua sendo a de vocês.</li>
+    </ol>
+    <div class="links"><a href="artes.html">Ver as artes em tamanho real</a><a href="../index.html">Ver o site</a></div>
+  </section>
+
+  <div class="phone" aria-label="Mockup do perfil no Instagram">
+    <div class="ig">
+      <div class="sb"><span>13:17</span><span>●●● ᯤ ▮</span></div>
+      <div class="hd"><span>‹</span><b>wmeletronicosevelly</b><span>•••</span></div>
+      <div class="prof">
+        <div class="av"><img src="../assets/logo.webp" alt="Foto do perfil: logo WM Eletrônicos"></div>
+        <div class="prof__r">
+          <div class="nm">WM Eletrônicos | Atacado Recife</div>
+          <div class="st"><div><b>5.424</b>posts</div><div><b>63,6 mil</b>seguidores</div><div><b>0</b>seguindo</div></div>
+        </div>
+      </div>
+      <div class="bio">
+        <div class="cat">Loja de eletrônicos</div>
+        <p>⚡ Eletrônicos no atacado e varejo
+🎧 Fones, térmicos e portáteis
+📍 Rua das Calçadas, 246 · Recife/PE
+🛍 Retirada na loja · seg a sáb
+👇 Peça no WhatsApp</p>
+        <a href="../index.html">🔗 wmeletronicos.com.br</a>
+        <div class="addr">Rua das Calçadas, 246, Recife</div>
+      </div>
+      <div class="btns"><span class="fol">Seguir</span><span>Mensagem</span><span class="wa">WhatsApp</span><span>+</span></div>
+      <div class="hl">
+        <figure><img src="thumbs/capa-novidades.webp" alt="">Novidades</figure>
+        <figure><img src="thumbs/capa-atacado.webp" alt="">Atacado</figure>
+        <figure><img src="thumbs/capa-fones.webp" alt="">Fones</figure>
+        <figure><img src="thumbs/capa-termicos.webp" alt="">Térmicos</figure>
+        <figure><img src="thumbs/capa-portateis.webp" alt="">Portáteis</figure>
+        <figure><img src="thumbs/capa-relogios.webp" alt="">Relógios</figure>
+        <figure><img src="thumbs/capa-carregadores.webp" alt="">Carregador…</figure>
+        <figure><img src="thumbs/capa-caixas.webp" alt="">Caixas</figure>
+        <figure><img src="thumbs/capa-como-chegar.webp" alt="">Como chegar</figure>
+      </div>
+      <div class="tabs">
+        <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h5v5H3zM9.5 3h5v5h-5zM16 3h5v5h-5zM3 9.5h5v5H3zM9.5 9.5h5v5h-5zM16 9.5h5v5h-5zM3 16h5v5H3zM9.5 16h5v5h-5zM16 16h5v5h-5z"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8.5 5 3.5-5 3.5z" fill="currentColor"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="4"/><circle cx="12" cy="12" r="3"/></svg></span>
+      </div>
+      <div class="feed">
+        <div class="pin"><img src="thumbs/01-loja-aberta.webp" alt="Post fixado: Loja aberta"></div>
+        <div class="pin"><img src="thumbs/02-atacado-varejo.webp" alt="Post fixado: Atacado e varejo"></div>
+        <div class="pin"><img src="thumbs/03-como-comprar.webp" alt="Post fixado: Como comprar"></div>
+        <div><img src="thumbs/04-fone-kaidi.webp" alt=""></div>
+        <div><img src="thumbs/05-headset-gamer.webp" alt=""></div>
+        <div><img src="thumbs/06-copo-1200.webp" alt=""></div>
+        <div><img src="thumbs/07-camera-infantil.webp" alt=""></div>
+        <div><img src="thumbs/08-abafador.webp" alt=""></div>
+        <div><img src="thumbs/09-fone-kuromi.webp" alt=""></div>
+        <div><img src="thumbs/10-garrafa-750.webp" alt=""></div>
+        <div><img src="thumbs/11-headphone-hrebos.webp" alt=""></div>
+        <div><img src="thumbs/12-copos-termicos.webp" alt=""></div>
+      </div>
+      <div class="nav"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
