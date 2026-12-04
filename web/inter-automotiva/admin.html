@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel do estoque · Inter Automotiva</title>
+<link rel="icon" href="assets/avatar.webp" type="image/webp">
+<style>
+  @font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;src:url(assets/fonts/barlow-condensed-latin-800-italic.woff2) format("woff2")}
+  @font-face{font-family:"Inter";font-weight:400;src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"Inter";font-weight:600;src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
+  :root{--ink:#050a14;--panel:#0d1a35;--line:rgba(150,180,235,.18);--teal:#33d1c5;--red:#ff3b3b;--green:#27e08a;--text:#e8eef8;--muted:#93a3bf}
+  *{box-sizing:border-box} body{margin:0;background:var(--ink);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
+  header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 18px;background:rgba(5,10,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header img{width:90px} h1{font:800 italic 1.6rem/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 auto 0 6px}
+  button,.btn{font:600 .9rem Inter,sans-serif;border-radius:999px;padding:9px 16px;border:1.5px solid var(--line);background:none;color:var(--text);cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+  .pri{background:var(--teal);border-color:var(--teal);color:var(--ink)} .ok{background:#25d366;border-color:#25d366;color:#04140a} .del{border-color:rgba(255,59,59,.5);color:#ff8e8e}
+  main{display:grid;gap:18px;padding:18px;max-width:1300px;margin:0 auto}
+  @media(min-width:980px){main{grid-template-columns:1.25fr 1fr;align-items:start}}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .help{color:var(--muted);font-size:.86rem;margin:0 0 12px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px} .toolbar input{flex:1;min-width:160px}
+  input,select,textarea{width:100%;height:42px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--ink);color:var(--text);font:inherit}
+  textarea{height:auto;padding:10px 12px}
+  input:focus,select:focus{outline:none;border-color:var(--teal)}
+  .list{display:grid;gap:8px;max-height:70vh;overflow:auto;padding-right:4px}
+  .row{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;padding:8px;border-radius:12px;border:1px solid var(--line);cursor:pointer;background:rgba(5,10,20,.4)}
+  .row:hover,.row.on{border-color:var(--teal)}
+  .row img{width:76px;height:48px;object-fit:cover;border-radius:8px;background:#000}
+  .row b{display:block} .row small{color:var(--muted)}
+  .st{font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:99px}
+  .st.disponivel{background:var(--teal);color:var(--ink)} .st.vendido{background:var(--red)} .st.reservado{background:#ffb02e;color:#000}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+  label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;font-weight:600;color:var(--muted)}
+  .full{grid-column:1/-1}
+  .check{flex-direction:row;align-items:center;gap:8px} .check input{width:20px;height:20px}
+  .prev{grid-column:1/-1;display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:center}
+  .prev img{width:140px;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#000;border:1px solid var(--line)}
+  .calc{grid-column:1/-1;padding:10px 12px;border-radius:10px;background:rgba(39,224,138,.08);color:var(--green);font-weight:600;font-size:.9rem}
+  .actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--teal);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:700;transition:transform .35s}
+  .toast.on{transform:translateX(-50%)}
+  ol{margin:0;padding-left:20px;color:var(--muted);font-size:.88rem} ol b{color:var(--text)}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/logo-inter.webp" alt="Inter Automotiva">
+  <h1>Painel do estoque</h1>
+  <label class="btn" style="flex-direction:row">Importar estoque.js<input type="file" id="imp" accept=".js,.json" hidden></label>
+  <a class="btn" href="index.html?rascunho=1" target="_blank">Ver site com o rascunho</a>
+  <button class="ok" id="exp">Baixar estoque.js</button>
+</header>
+<main>
+  <section class="box">
+    <p class="help">Clique num veículo para editar. As mudanças ficam salvas como rascunho neste navegador. Para publicar, baixe o <b>estoque.js</b> e troque o arquivo do site.</p>
+    <div class="toolbar">
+      <input id="busca" placeholder="Buscar por marca ou modelo">
+      <select id="fst" style="width:auto"><option value="">Todos</option><option value="disponivel">Disponíveis</option><option value="vendido">Vendidos</option><option value="reservado">Reservados</option></select>
+      <button class="pri" id="novo">+ Novo veículo</button>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="box">
+    <form id="f" autocomplete="off">
+      <div class="prev"><img id="pimg" alt=""><div>
+        <label>Foto (JPG, PNG, HEIC convertido ou WEBP)<input type="file" id="foto" accept="image/*"></label>
+        <p class="help" style="margin:6px 0 0">A foto é reduzida para 960 px em WEBP e baixada com o nome certo. Coloque o arquivo baixado na pasta <b>assets/carros/</b>.</p>
+      </div></div>
+      <label>Marca<input name="marca" list="marcas" required></label>
+      <label>Modelo (nome curto)<input name="modelo" required></label>
+      <label class="full">Versão<input name="versao"></label>
+      <label>Tipo<select name="tipo"><option value="suv">SUV</option><option value="picape">Picape</option><option value="hatch">Hatch</option><option value="seda">Sedã</option><option value="minivan">Minivan</option><option value="moto">Moto</option></select></label>
+      <label>Situação<select name="status"><option value="disponivel">Disponível</option><option value="reservado">Reservado</option><option value="vendido">Vendido</option></select></label>
+      <label>Ano (fab/mod)<input name="ano" placeholder="2020/2021"></label>
+      <label>Km<input name="km" inputmode="numeric"></label>
+      <label>Combustível<select name="combustivel"><option>Flex</option><option>Gasolina</option><option>Diesel</option><option>Híbrido</option><option>Elétrico</option></select></label>
+      <label>Observação curta<input name="obs" placeholder="Blindada, Único dono..."></label>
+      <label>Preço Inter (à vista)<input name="preco" inputmode="numeric" required></label>
+      <label>FIPE<input name="fipe" inputmode="numeric"></label>
+      <div class="calc" id="calc">—</div>
+      <label class="check"><input type="checkbox" name="premium"> Premium</label>
+      <label class="check"><input type="checkbox" name="destaque"> Vitrine “Disponíveis agora”</label>
+      <label class="full">Caminho da foto<input name="foto" placeholder="assets/carros/nome.webp"></label>
+      <label class="full">ID (gerado automático)<input name="id" readonly></label>
+      <div class="actions">
+        <button class="pri" type="submit">Salvar no rascunho</button>
+        <button type="button" id="dup">Duplicar</button>
+        <button type="button" class="del" id="rm">Excluir</button>
+        <button type="button" id="reset" style="margin-left:auto">Descartar rascunho</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="box" style="grid-column:1/-1">
+    <ol>
+      <li><b>Editar:</b> mude os dados, troque a foto e clique em “Salvar no rascunho”.</li>
+      <li><b>Conferir:</b> “Ver site com o rascunho” abre o site com as mudanças (só neste navegador).</li>
+      <li><b>Publicar:</b> “Baixar estoque.js” e substitua o arquivo na pasta do site, junto com as fotos novas em assets/carros/.</li>
+    </ol>
+  </section>
+</main>
+<datalist id="marcas"></datalist>
+<div class="toast" id="toast"></div>
+
+<script src="estoque.js"></script>
+<script>
+const KEY = "inter_estoque_rascunho";
+let data = JSON.parse(localStorage.getItem(KEY) || "null") || structuredClone(window.ESTOQUE || []);
+let cur = null;
+const $ = s => document.querySelector(s), f = $("#f");
+const brl = n => n ? "R$ " + (+n).toLocaleString("pt-BR") : "—";
+const num = v => { const n = parseInt(String(v || "").replace(/\D/g, "")); return isNaN(n) ? null : n; };
+const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 2200); }
+function save() { localStorage.setItem(KEY, JSON.stringify(data)); }
+
+function list() {
+  const q = $("#busca").value.toLowerCase(), st = $("#fst").value;
+  $("#list").innerHTML = data.filter(c => (!st || c.status === st) && (`${c.marca} ${c.modelo}`).toLowerCase().includes(q)).map(c => `
+    <div class="row ${cur && cur.id === c.id ? "on" : ""}" data-id="${c.id}">
+      <img src="${c.foto}" alt="" onerror="this.style.opacity=.2">
+      <div><b>${c.marca} ${c.modelo}</b><small>${c.ano} · ${brl(c.preco)}${c.fipe ? " · FIPE " + brl(c.fipe) : ""}</small></div>
+      <span class="st ${c.status}">${c.status}</span></div>`).join("") || '<p class="help">Nada encontrado.</p>';
+  $("#marcas").innerHTML = [...new Set(data.map(c => c.marca))].map(m => `<option value="${m}">`).join("");
+}
+function load(c) {
+  cur = c;
+  for (const el of f.elements) { if (!el.name) continue; if (el.type === "checkbox") el.checked = !!c[el.name]; else el.value = c[el.name] ?? ""; }
+  $("#pimg").src = c.foto || ""; calc(); list();
+}
+function calc() {
+  const p = num(f.preco.value), fi = num(f.fipe.value);
+  $("#calc").textContent = p && fi ? `${brl(fi - p)} abaixo da FIPE · −${((fi - p) * 100 / fi).toFixed(1).replace(".", ",")}%` : "Preencha preço e FIPE para ver o desconto.";
+}
+f.addEventListener("input", calc);
+$("#list").addEventListener("click", e => { const r = e.target.closest(".row"); if (r) load(data.find(c => c.id === r.dataset.id)); });
+$("#busca").addEventListener("input", list); $("#fst").addEventListener("change", list);
+$("#novo").addEventListener("click", () => load({ id: "", marca: "", modelo: "", versao: "", tipo: "suv", premium: false, ano: "", km: null, combustivel: "Flex", preco: null, fipe: null, status: "disponivel", foto: "", destaque: false, obs: "" }));
+f.addEventListener("submit", e => {
+  e.preventDefault();
+  const c = {};
+  for (const el of f.elements) { if (!el.name) continue; c[el.name] = el.type === "checkbox" ? el.checked : el.value.trim(); }
+  c.km = num(c.km); c.preco = num(c.preco); c.fipe = num(c.fipe);
+  if (!c.preco) return toast("Coloque o preço.");
+  if (!c.id) { let base = slug(`${c.marca} ${c.modelo} ${c.ano.split("/").pop()}`), id = base, i = 2; while (data.some(x => x.id === id)) id = base + "-" + i++; c.id = id; }
+  if (!c.foto) c.foto = `assets/carros/${c.id}.webp`;
+  const i = data.findIndex(x => x.id === (cur && cur.id) || x.id === c.id);
+  if (i >= 0) data[i] = c; else data.unshift(c);
+  save(); load(c); toast("Salvo no rascunho");
+});
+$("#dup").addEventListener("click", () => { if (!cur) return; load({ ...cur, id: "", status: "disponivel" }); toast("Cópia criada: ajuste e salve"); });
+$("#rm").addEventListener("click", () => { if (!cur || !cur.id || !confirm(`Excluir ${cur.marca} ${cur.modelo}?`)) return; data = data.filter(c => c.id !== cur.id); save(); cur = null; f.reset(); list(); toast("Excluído do rascunho"); });
+$("#reset").addEventListener("click", () => { if (!confirm("Descartar o rascunho e voltar ao estoque publicado?")) return; localStorage.removeItem(KEY); data = structuredClone(window.ESTOQUE || []); cur = null; f.reset(); list(); toast("Rascunho descartado"); });
+
+// foto: reduz para 960 px em webp e baixa
+$("#foto").addEventListener("change", async e => {
+  const file = e.target.files[0]; if (!file) return;
+  const img = await createImageBitmap(file);
+  const w = Math.min(960, img.width), h = Math.round(img.height * w / img.width);
+  const cv = Object.assign(document.createElement("canvas"), { width: w, height: h });
+  cv.getContext("2d").drawImage(img, 0, 0, w, h);
+  const blob = await new Promise(r => cv.toBlob(r, "image/webp", .82));
+  const name = (f.id.value || slug(`${f.marca.value} ${f.modelo.value} ${f.ano.value.split("/").pop()}`) || "foto") + ".webp";
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name }); a.click();
+  f.foto.value = "assets/carros/" + name; $("#pimg").src = URL.createObjectURL(blob);
+  toast(`Foto ${name} baixada (${Math.round(blob.size / 1024)} KB)`);
+});
+
+// exportar / importar
+$("#exp").addEventListener("click", () => {
+  const head = `/*\n  ESTOQUE DA INTER AUTOMOTIVA\n  Gerado pelo painel (admin.html) em ${new Date().toLocaleString("pt-BR")}.\n  Campos explicados no README.\n*/\n`;
+  const body = "window.ESTOQUE = [\n" + data.map(c => "  " + JSON.stringify(c)).join(",\n") + "\n];\n";
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([head + body], { type: "text/javascript" })), download: "estoque.js" }); a.click();
+  toast("estoque.js baixado");
+});
+$("#imp").addEventListener("change", async e => {
+  const t = await e.target.files[0].text();
+  try {
+    const w = {}; new Function("window", t)(w);
+    const arr = w.ESTOQUE || JSON.parse(t);
+    if (!Array.isArray(arr)) throw 0;
+    data = arr; save(); cur = null; f.reset(); list(); toast(`${arr.length} veículos importados`);
+  } catch { toast("Arquivo inválido"); }
+});
+list(); if (data[0]) load(data[0]);
+</script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inter Automotiva · Repasse de seminovos para lojistas · Recife/PE</title>
+<meta name="description" content="Repasse de seminovos abaixo da FIPE, com pagamento à vista, para lojistas, revendedores e investidores de todo o Brasil. Av. Caxangá, 284, Madalena, Recife/PE.">
+<meta name="theme-color" content="#050a14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inter Automotiva · Não é sobre carro, é sobre números">
+<meta property="og:description" content="Seminovos abaixo da FIPE, à vista, com venda exclusiva para lojistas. Recife/PE.">
+<meta property="og:image" content="assets/og-inter.jpg">
+<link rel="icon" href="assets/avatar.webp" type="image/webp">
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#estoque">Pular para o estoque</a>
+
+<!-- barra de progresso com o carrinho -->
+<div class="road" aria-hidden="true"><div class="road__fill"></div><svg class="road__car" viewBox="0 0 48 20"><use href="#i-car"/></svg></div>
+
+<header class="top" id="topo">
+  <a class="top__logo" href="#inicio" aria-label="Inter Automotiva, início"><img src="assets/logo-inter.webp" alt="Inter Automotiva" width="143" height="70"></a>
+  <nav class="top__nav" aria-label="Seções">
+    <a href="#estoque">Estoque</a>
+    <a href="#simulador">Simulador</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#vender">Vender meu carro</a>
+    <a href="#localizacao">Localização</a>
+  </nav>
+  <a class="btn btn--wa btn--sm top__cta" data-wa="geral" href="#">
+    <svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span>
+  </a>
+</header>
+
+<main>
+<!-- ============ 1. TOPO ============ -->
+<section class="hero" id="inicio">
+  <div class="hero__floor" aria-hidden="true"></div>
+  <div class="hero__copy">
+    <p class="eyebrow">Repasse de seminovos para lojistas · Recife/PE</p>
+    <h1 class="hero__title">
+      <span class="line">Não é sobre carro.</span>
+      <span class="line">É sobre <em>números.</em></span>
+    </h1>
+    <p class="hero__lead">Seminovos abaixo da FIPE, com pagamento à vista, direto para lojistas, revendedores e investidores de todo o Brasil.</p>
+    <div class="hero__ctas">
+      <a class="btn btn--wa btn--lg" data-wa="geral" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Falar no WhatsApp</span></a>
+      <a class="btn btn--ghost btn--lg" href="#estoque">Ver estoque</a>
+    </div>
+    <ul class="hero__facts">
+      <li><strong>À vista</strong><span>sem financiamento</span></li>
+      <li><strong>Sem leilão</strong><span>nem sinistro</span></li>
+      <li><strong>Doc. 100%</strong><span>procedência garantida</span></li>
+    </ul>
+  </div>
+
+  <div class="stage" id="stage" aria-label="Carro em destaque atravessando a tela. Toque no vidro para rachar.">
+    <div class="stage__screen">
+      <div class="stage__hud" aria-hidden="true">
+        <span class="rec">● AO VIVO</span><span class="hud-tag" id="stageTag">VITRINE</span>
+      </div>
+      <img class="stage__bg" id="stageBg" src="assets/carros/bmw-x6.webp" alt="" width="960" height="581">
+      <svg class="stage__cracks" id="cracks" aria-hidden="true"></svg>
+      <div class="stage__flash" aria-hidden="true"></div>
+    </div>
+    <img class="stage__car" id="stageCar" src="assets/carros/bmw-x6.webp" alt="BMW X6 xDrive35i blindada, disponível no estoque" width="960" height="581">
+    <div class="stage__price" id="stagePrice" aria-live="polite">
+      <span class="sp__label">FIPE</span><s class="sp__fipe" id="spFipe">R$ 182.046</s>
+      <span class="sp__now" id="spNow">R$ 119.900</span>
+      <span class="sp__diff" id="spDiff">−34,1% abaixo da FIPE</span>
+    </div>
+    <p class="stage__hint" aria-hidden="true">toque no vidro</p>
+  </div>
+</section>
+
+<!-- faixa -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>Pagamento à vista</span><i>◆</i><span>Venda exclusiva para lojistas</span><i>◆</i><span>Não trabalhamos com leilão ou sinistro</span><i>◆</i><span>Compro seu carro, pago na hora</span><i>◆</i><span>No repasse, o carro é detalhe. A matemática é lei.</span><i>◆</i>
+    <span>Pagamento à vista</span><i>◆</i><span>Venda exclusiva para lojistas</span><i>◆</i><span>Não trabalhamos com leilão ou sinistro</span><i>◆</i><span>Compro seu carro, pago na hora</span><i>◆</i><span>No repasse, o carro é detalhe. A matemática é lei.</span><i>◆</i>
+  </div>
+</div>
+
+<!-- números -->
+<section class="numbers" aria-label="Números da Inter">
+  <div class="num"><b data-count="197" data-suffix=" mil">0</b><span>seguidores no Instagram</span></div>
+  <div class="num"><b data-count="1955" data-sep>0</b><span>posts de repasse e bastidores</span></div>
+  <div class="num"><b data-count="110">0</b><span>veículos já anunciados no site</span></div>
+  <div class="num"><b data-count="40" data-prefix="até " data-suffix="%">0</b><span>de margem para quem revende*</span></div>
+  <p class="numbers__note">*Dado do perfil da empresa. Cada carro tem a sua conta: veja no simulador.</p>
+</section>
+
+<!-- ============ 4a. DESTAQUE "CARROS DISPONÍVEIS" ============ -->
+<section class="section" id="disponiveis">
+  <div class="section__head">
+    <p class="eyebrow">Destaque do Instagram · Carros disponíveis</p>
+    <h2 class="h2">Disponíveis <em>agora</em></h2>
+    <p class="section__sub">O que está no pátio hoje. Quem chega primeiro, leva: no repasse, o estoque gira rápido.</p>
+  </div>
+  <div class="showcase" id="showcase"></div>
+</section>
+
+<!-- ============ A MATEMÁTICA (rolagem) ============ -->
+<section class="math" id="matematica" aria-label="A matemática do repasse">
+  <div class="math__sticky">
+    <div class="math__copy">
+      <p class="eyebrow">A matemática é lei</p>
+      <h2 class="h2">Role a página e veja<br>a FIPE <em>despencar.</em></h2>
+      <p class="math__car" id="mathCar">BMW X6 xDrive35i · 2016/2016</p>
+    </div>
+    <div class="math__panel">
+      <div class="math__row"><span>Tabela FIPE</span><b id="mathFipe">R$ 0</b></div>
+      <div class="math__meter"><div class="math__bar" id="mathBar"></div><div class="math__marker" id="mathMarker"></div></div>
+      <div class="math__row math__row--big"><span>Preço Inter, à vista</span><b id="mathPrice">R$ 0</b></div>
+      <div class="math__row math__row--green"><span>Abaixo da FIPE</span><b id="mathDiff">R$ 0</b></div>
+      <p class="math__foot" id="mathFoot">Essa diferença é a sua margem para preparar e revender.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. ESTOQUE ============ -->
+<section class="section" id="estoque">
+  <div class="section__head">
+    <p class="eyebrow">Estoque</p>
+    <h2 class="h2">Escolha por <em>marca</em>, tipo ou preço</h2>
+    <p class="section__sub">Digite do seu jeito: “SUV diesel até 120 mil”, “picape 4x4”, “Jeep”. O assistente entende e filtra na hora.</p>
+  </div>
+
+  <div class="finder">
+    <div class="assist">
+      <label class="assist__field">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="q" type="search" autocomplete="off" placeholder="Ex.: SUV diesel até 120 mil" aria-describedby="assistMsg">
+      </label>
+      <div class="assist__bubble" aria-live="polite">
+        <img src="assets/avatar.webp" alt="" width="40" height="40">
+        <p id="assistMsg">Oi! Me diz o que você procura e eu filtro o estoque pra você.</p>
+      </div>
+      <div class="assist__chips" id="assistChips"></div>
+    </div>
+
+    <div class="filters">
+      <div class="tabs" role="tablist" aria-label="Situação">
+        <button role="tab" class="tab" data-status="disponivel" aria-selected="true">Disponíveis <span id="cDisp">0</span></button>
+        <button role="tab" class="tab" data-status="vendido" aria-selected="false">Já repassados <span id="cVend">0</span></button>
+        <button role="tab" class="tab" data-status="todos" aria-selected="false">Todos <span id="cTodos">0</span></button>
+      </div>
+      <div class="types" id="types" aria-label="Tipo de veículo"></div>
+      <div class="filters__row">
+        <label class="sel"><span>Marca</span><select id="fMarca"><option value="">Todas as marcas</option></select></label>
+        <label class="sel"><span>Preço até</span><select id="fPreco">
+          <option value="">Qualquer preço</option><option value="30000">R$ 30 mil</option><option value="50000">R$ 50 mil</option><option value="80000">R$ 80 mil</option><option value="120000">R$ 120 mil</option><option value="200000">R$ 200 mil</option>
+        </select></label>
+        <label class="sel"><span>Ordenar</span><select id="fOrdem">
+          <option value="desconto">Maior desconto na FIPE</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="novo">Mais novo</option><option value="km">Menor km</option>
+        </select></label>
+      </div>
+      <div class="brands" id="brands" aria-label="Marcas"></div>
+    </div>
+  </div>
+
+  <p class="result" id="result" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <p><strong>Não achei esse carro no pátio agora.</strong> Mas o estoque muda toda semana: a equipe procura pra você.</p>
+    <a class="btn btn--wa" id="emptyWa" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Encomendar pelo WhatsApp</span></a>
+  </div>
+</section>
+
+<!-- ============ SIMULADOR ============ -->
+<section class="section sim" id="simulador">
+  <div class="section__head">
+    <p class="eyebrow">Simulador do lojista</p>
+    <h2 class="h2">Faça a <em>conta</em> antes de fechar</h2>
+    <p class="section__sub">Escolha um carro, coloque quanto vai gastar para preparar e por quanto pretende revender. O ponteiro mostra a sua margem.</p>
+  </div>
+  <div class="sim__wrap">
+    <form class="sim__form" id="simForm" onsubmit="return false">
+      <label class="field"><span>Carro</span><select id="simCar"></select></label>
+      <div class="field">
+        <span>Preço de compra na Inter</span>
+        <output class="sim__buy" id="simBuy">R$ 0</output>
+      </div>
+      <label class="field"><span>Gasto com preparação (estética, mecânica, doc.)</span>
+        <input type="range" id="simPrep" min="0" max="20000" step="250" value="3000">
+        <output id="simPrepOut">R$ 3.000</output>
+      </label>
+      <label class="field"><span>Preço de revenda para o cliente final</span>
+        <input type="range" id="simSell" min="10000" max="250000" step="500" value="100000">
+        <output id="simSellOut">R$ 100.000</output>
+      </label>
+      <p class="sim__tip" id="simTip"></p>
+    </form>
+    <div class="gauge" aria-live="polite">
+      <svg viewBox="0 0 300 190" class="gauge__svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="gArc" x1="0" x2="1"><stop offset="0" stop-color="#ff3b3b"/><stop offset=".35" stop-color="#ffb02e"/><stop offset=".6" stop-color="#33d1c5"/><stop offset="1" stop-color="#27e08a"/></linearGradient>
+        </defs>
+        <path d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="#1a2a4a" stroke-width="18" stroke-linecap="round"/>
+        <path id="gArcPath" d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="url(#gArc)" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+        <g id="gTicks"></g>
+        <g id="gNeedle" style="transform-origin:150px 160px">
+          <path d="M150 160 L146 156 L150 52 L154 156 Z" fill="#e8eef8"/>
+        </g>
+        <circle cx="150" cy="160" r="11" fill="#0e1c38" stroke="#e8eef8" stroke-width="3"/>
+      </svg>
+      <div class="gauge__read">
+        <span>Sua margem</span>
+        <b id="simMargin">R$ 0</b>
+        <em id="simPct">0%</em>
+      </div>
+      <a class="btn btn--wa btn--block" id="simWa" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Quero esse repasse</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. SOBRE ============ -->
+<section class="section about" id="sobre">
+  <div class="about__grid">
+    <div class="about__text">
+      <p class="eyebrow">Quem somos</p>
+      <h2 class="h2">Repasse é <em>negócio</em>.<br>A gente trata como negócio.</h2>
+      <p>A Inter Automotiva é especializada em <strong>repasse de seminovos</strong>, com venda exclusiva para lojistas de todo o Brasil. Trabalhamos com todas as linhas: popular, SUV, off-road e premium.</p>
+      <p>Os carros são direcionados para quem compra para revender: lojistas, revendedores e investidores. São veículos com margem para revenda, que podem ter custos estéticos ou mecânicos para preparar antes de chegar ao consumidor final. Por isso o preço fica abaixo da FIPE.</p>
+      <p>E o caminho contrário também existe: <strong>compramos o seu carro e pagamos na hora.</strong></p>
+    </div>
+    <ul class="pillars">
+      <li><svg aria-hidden="true"><use href="#i-doc"/></svg><div><b>Documentação e procedência</b><span>Garantia de 100% na documentação e na procedência de cada veículo.</span></div></li>
+      <li><svg aria-hidden="true"><use href="#i-shield"/></svg><div><b>Sem leilão, sem sinistro</b><span>Não trabalhamos com carro de leilão ou sinistrado.</span></div></li>
+      <li><svg aria-hidden="true"><use href="#i-stack"/></svg><div><b>Estoque pronto</b><span>Poder de barganha e flexibilidade no preço na hora da negociação.</span></div></li>
+      <li><svg aria-hidden="true"><use href="#i-pin"/></svg><div><b>Do Recife para o Brasil</b><span>Venda para lojistas de todo o país, com sede na Av. Caxangá.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 4b. DESTAQUE "INFORMATIVO" ============ -->
+<section class="section how" id="como-funciona">
+  <div class="section__head">
+    <p class="eyebrow">Destaque do Instagram · Informativo</p>
+    <h2 class="h2">Como <em>funciona</em> a compra</h2>
+  </div>
+  <ol class="steps">
+    <li><span class="steps__n">01</span><b>Escolha o carro</b><p>No estoque do site ou no Instagram. Ficou em dúvida? Chame a equipe e peça fotos e vídeos.</p></li>
+    <li><span class="steps__n">02</span><b>Faça a conta</b><p>Compare com a FIPE e simule a preparação e a revenda. Carro de repasse é para quem sabe fazer conta.</p></li>
+    <li><span class="steps__n">03</span><b>Feche à vista</b><p>Pagamento à vista. Não trabalhamos com financiamento, carta de crédito ou troca.</p></li>
+    <li><span class="steps__n">04</span><b>Documentação</b><p>O administrativo acompanha documentos, transferência e pós-venda.</p></li>
+  </ol>
+  <div class="notice" role="note">
+    <svg aria-hidden="true"><use href="#i-info"/></svg>
+    <p><strong>Importante:</strong> não trabalhamos com financiamento, carta de crédito ou troca, apenas pagamento à vista. Nossos carros são direcionados para lojistas, revendedores e investidores e podem conter custos estéticos ou mecânicos para preparar e vender ao consumidor final.</p>
+  </div>
+</section>
+
+<!-- ============ 5. PROVA SOCIAL ============ -->
+<section class="section proof" id="bastidores">
+  <div class="section__head">
+    <p class="eyebrow">Bastidores · @interautomotiva</p>
+    <h2 class="h2">O pátio ao vivo, <em>todo dia</em></h2>
+    <p class="section__sub">197 mil pessoas acompanham os repasses, as contas e as negociações no Instagram.</p>
+  </div>
+  <div class="reels" id="reels">
+    <a class="reel" data-ig href="#"><img loading="lazy" src="assets/instagram/reel-matematica.webp" alt="Reel: No repasse, o carro é detalhe; a matemática é lei" width="370" height="380"><q>No repasse, o carro é detalhe; a matemática é lei.</q></a>
+    <a class="reel" data-ig href="#"><img loading="lazy" src="assets/instagram/reel-margem-50.webp" alt="Reel: Volvo XC90 com margem de 50 mil" width="370" height="380"><q>Margem de 50 mil.</q></a>
+    <a class="reel" data-ig href="#"><img loading="lazy" src="assets/instagram/reel-vender-tempo.webp" alt="Reel: Hoje eu vim vender meu tempo" width="370" height="380"><q>Hoje eu vim vender meu tempo, e quando eu invisto nele, todo mundo lucra junto.</q></a>
+    <a class="reel" data-ig href="#"><img loading="lazy" src="assets/instagram/reel-margem-62.webp" alt="Reel: 62.100 reais de margem na calculadora" width="370" height="380"><q>62.100,00 de margem.</q></a>
+    <a class="reel" data-ig href="#"><img loading="lazy" src="assets/instagram/reel-rei.webp" alt="Reel: Quem é rei nunca perde a majestade" width="370" height="380"><q>Quem é rei nunca perde a majestade.</q></a>
+    <a class="reel" data-ig href="#"><img loading="lazy" src="assets/instagram/reel-fazer-acontecer.webp" alt="Reel: Se não fizer acontecer, vai ficar só me assistindo" width="370" height="380"><q>Se não fizer acontecer, vai ficar só me assistindo mostrando acontecendo.</q></a>
+    <a class="reel" data-ig href="#"><img loading="lazy" src="assets/instagram/reel-blindado.webp" alt="Reel: Pajero diesel 4x4, câmbio automático, blindado" width="370" height="380"><q>Diesel, 4x4, câmbio automático, blindado.</q></a>
+    <a class="reel" data-ig href="#"><img loading="lazy" src="assets/instagram/reel-bike-churrasco.webp" alt="Reel: troca de bike elétrica com a Casa di Carne" width="370" height="380"><q>O futuro é elétrico, mas o presente é na brasa.</q></a>
+  </div>
+
+  <div class="sold">
+    <div class="sold__head">
+      <h3 class="h3">Já repassados</h3>
+      <p>Alguns carros que saíram do pátio da Inter, com o preço do repasse e a FIPE da época do anúncio.</p>
+    </div>
+    <div class="sold__rail" id="soldRail"></div>
+  </div>
+
+  <div class="stats">
+    <div><b id="stSold">0</b><span>repasses listados nesta página</span></div>
+    <div><b id="stAvg">0%</b><span>de desconto médio sobre a FIPE</span></div>
+    <div><b id="stSum">R$ 0</b><span>de diferença somada para os lojistas</span></div>
+  </div>
+</section>
+
+<!-- além dos carros -->
+<section class="section extras" id="alem">
+  <div class="section__head">
+    <p class="eyebrow">Além dos carros</p>
+    <h2 class="h2">Também passa <em>pelo pátio</em></h2>
+    <p class="section__sub">Itens que aparecem no Instagram da Inter. Disponibilidade e preço: só pelo WhatsApp.</p>
+  </div>
+  <div class="extras__grid">
+    <article class="extra"><img loading="lazy" src="assets/instagram/reel-ebike.webp" alt="Bicicletas elétricas no pátio da Inter" width="370" height="380"><div><h3>Bikes elétricas</h3><p>Lotes de e-bikes para revenda.</p><a class="btn btn--wa btn--sm" data-wa="extra" data-item="as bikes elétricas" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Consultar</span></a></div></article>
+    <article class="extra"><img loading="lazy" src="assets/instagram/reel-yamaha.webp" alt="Duas Yamaha XTZ 250 Lander no pátio" width="370" height="380"><div><h3>Motos</h3><p>Da Lander à big trail, motos também entram no repasse.</p><a class="btn btn--wa btn--sm" data-wa="extra" data-item="as motos" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Consultar</span></a></div></article>
+    <article class="extra"><img loading="lazy" src="assets/instagram/post-confra-2026.webp" alt="Votação das camisas da Confra Inter 2026" width="370" height="380"><div><h3>Confra Inter 2026</h3><p>A camisa da confraternização foi escolhida pelos seguidores.</p><a class="btn btn--ghost btn--sm" data-ig href="#"><span>Ver no Instagram</span></a></div></article>
+  </div>
+</section>
+
+<!-- ============ 6. VENDER (segundo WhatsApp) ============ -->
+<section class="section sell" id="vender">
+  <div class="sell__grid">
+    <div class="sell__copy">
+      <p class="eyebrow">Compro seu carro, pago na hora</p>
+      <h2 class="h2">Quer <em>vender</em> o seu carro?</h2>
+      <p>Mande a placa e os dados básicos. A avaliação é feita pelo WhatsApp e, se fechar, o pagamento é na hora.</p>
+      <ul class="checks">
+        <li>Avaliação pela placa</li><li>Pagamento à vista</li><li>Documentação com a nossa equipe</li>
+      </ul>
+    </div>
+    <form class="sell__form" id="sellForm" novalidate>
+      <div class="plate" aria-hidden="true"><span class="plate__top">BRASIL</span><b id="plateView">ABC1D23</b></div>
+      <label class="field"><span>Placa</span><input id="sPlaca" name="placa" maxlength="8" autocomplete="off" placeholder="ABC1D23" inputmode="text"></label>
+      <label class="field"><span>Marca e modelo</span><input id="sModelo" name="modelo" placeholder="Ex.: Jeep Compass Longitude"></label>
+      <div class="field__row">
+        <label class="field"><span>Ano</span><input id="sAno" name="ano" inputmode="numeric" maxlength="9" placeholder="2020/2021"></label>
+        <label class="field"><span>Km</span><input id="sKm" name="km" inputmode="numeric" placeholder="65.000"></label>
+      </div>
+      <label class="field"><span>Seu nome</span><input id="sNome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?"></label>
+      <p class="sell__hint" id="sellHint" aria-live="polite">Comece pela placa: eu já formato pra você.</p>
+      <div class="bubble-preview" aria-label="Prévia da mensagem">
+        <span class="bubble-preview__label">Prévia da mensagem</span>
+        <p id="sellPreview"></p>
+      </div>
+      <button class="btn btn--wa btn--block" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Enviar para avaliação</span></button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ 4c. DESTAQUE "LOCALIZAÇÃO" ============ -->
+<section class="section where" id="localizacao">
+  <div class="where__grid">
+    <div class="where__map" aria-hidden="true">
+      <svg viewBox="0 0 400 300" class="map">
+        <rect width="400" height="300" fill="#0b1630"/>
+        <g stroke="#14254a" stroke-width="10" fill="none" stroke-linecap="round">
+          <path d="M-10 70 L410 120"/><path d="M60 -10 L120 310"/><path d="M260 -10 L300 310"/><path d="M-10 250 L410 210"/>
+        </g>
+        <path d="M-10 190 C 120 170, 220 150, 410 110" stroke="#1f4fd8" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <path class="map__route" d="M-10 190 C 120 170, 220 150, 410 110" stroke="#33d1c5" stroke-width="3" fill="none" stroke-dasharray="8 10"/>
+        <text x="300" y="104" fill="#93a3bf" font-size="12" font-family="Inter, sans-serif" transform="rotate(-11 300 104)">Av. Caxangá</text>
+        <g class="map__pin" transform="translate(205 148)"><circle r="26" fill="#33d1c5" opacity=".18"/><path d="M0 -30 C 14 -30 22 -20 22 -9 C 22 6 0 22 0 22 C 0 22 -22 6 -22 -9 C -22 -20 -14 -30 0 -30Z" fill="#33d1c5"/><circle cy="-9" r="8" fill="#050a14"/></g>
+      </svg>
+    </div>
+    <div class="where__info">
+      <p class="eyebrow">Destaque do Instagram · Localização</p>
+      <h2 class="h2">Estamos em <em>novo endereço</em></h2>
+      <address>Av. Caxangá, 284 · Madalena<br>Recife/PE · CEP 50610-230</address>
+      <div class="where__btns">
+        <a class="btn btn--primary" id="mapsLink" href="#" target="_blank" rel="noopener">Abrir no Google Maps</a>
+        <a class="btn btn--ghost" id="wazeLink" href="#" target="_blank" rel="noopener">Ir com o Waze</a>
+      </div>
+      <p class="muted small">Antes de vir, chame no WhatsApp para confirmar se o carro ainda está no pátio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- homenagem: desligada por padrão (CONFIG.homenagem.ativo) -->
+<section class="section tribute" id="homenagem" hidden></section>
+
+<!-- ============ 7. CHAMADA FINAL ============ -->
+<section class="final">
+  <div class="final__floor" aria-hidden="true"></div>
+  <h2 class="final__title">No repasse, o carro é detalhe.<br><em>A matemática é lei.</em></h2>
+  <p>Fale com a equipe, peça a lista do dia e faça a sua conta.</p>
+  <a class="btn btn--wa btn--lg" data-wa="geral" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Chamar no WhatsApp</span></a>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot__grid">
+    <div>
+      <img src="assets/logo-inter.webp" alt="Inter Automotiva" width="143" height="70" loading="lazy">
+      <p>Repasse de seminovos com venda exclusiva para lojistas, revendedores e investidores de todo o Brasil.</p>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <ul>
+        <li><a data-wa="geral" href="#">WhatsApp <span id="footWa"></span></a></li>
+        <li><a id="footMail" href="#"></a></li>
+        <li><a data-ig href="#">@interautomotiva no Instagram</a></li>
+        <li><a id="footSite" href="#" target="_blank" rel="noopener">interautomotiva.com.br</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Endereço</h4>
+      <p>Av. Caxangá, 284, Madalena<br>Recife/PE, 50610-230</p>
+    </div>
+    <div>
+      <h4>Importante</h4>
+      <p>Não trabalhamos com financiamento, carta de crédito ou troca. Apenas pagamento à vista.</p>
+    </div>
+  </div>
+  <p class="foot__legal">© <span id="year">2026</span> Inter Automotiva · RCF Veículos Ltda · CNPJ 42.070.741/0001-99 · Venda exclusiva para lojistas · Pagamento à vista</p>
+</footer>
+
+<!-- barra fixa no celular -->
+<nav class="dock" aria-label="Atalhos">
+  <a href="#estoque"><svg aria-hidden="true"><use href="#i-car"/></svg><span>Estoque</span></a>
+  <a href="#simulador"><svg aria-hidden="true"><use href="#i-gauge"/></svg><span>Simular</span></a>
+  <a href="#vender"><svg aria-hidden="true"><use href="#i-tag"/></svg><span>Vender</span></a>
+  <a class="dock__wa" data-wa="geral" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+</nav>
+
+<canvas id="shards" class="shards" aria-hidden="true"></canvas>
+
+<!-- ícones -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43a9.4 9.4 0 0 1 9.42 9.44c0 5.2-4.23 9.42-9.43 9.42m8.02-17.45A11.27 11.27 0 0 0 12.05.75C5.8.75.7 5.84.7 12.1c0 2 .52 3.95 1.52 5.67L.6 23.65l6.02-1.58a11.3 11.3 0 0 0 5.42 1.38h.01c6.25 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.33-8.03"/></symbol>
+  <symbol id="i-car" viewBox="0 0 48 20"><path fill="currentColor" d="M6 15a4 4 0 0 1 8 0h20a4 4 0 0 1 8 0h3.5c.8 0 1.5-.7 1.5-1.5V11c0-1.2-.8-2.2-2-2.5l-6-1.4L32.4 2.6A6 6 0 0 0 28.6 1H16.5a6 6 0 0 0-4.2 1.7L8.5 6.5 3 7.6A3.6 3.6 0 0 0 0 11.2V13.5C0 14.3.7 15 1.5 15Zm8.5-9.3 2.4-2.4c.5-.5 1.1-.8 1.8-.8H23v4h-8.2c-.4 0-.6-.5-.3-.8M25 2.5h3.6c.8 0 1.5.3 2.1.8L33.3 6H25Z"/><circle cx="10" cy="15.5" r="3.2" fill="currentColor"/><circle cx="38" cy="15.5" r="3.2" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15ZM16 16l5 5"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3.5 17a9 9 0 1 1 17 0M12 13l4-5"/><circle cx="12" cy="13" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9Z"/><circle cx="7.5" cy="7.5" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 2.5h8l4 4v15H6ZM14 2.5v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 3 9 4.5-9 4.5-9-4.5ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 11v6M12 7.2v.1"/></symbol>
+  <!-- tipos -->
+  <symbol id="t-suv" viewBox="0 0 64 28"><path fill="currentColor" d="M4 20v-6.5c0-1.4 1-2.6 2.4-2.9L14 9l6-6h24c1.4 0 2.7.6 3.6 1.6L52 9.5l6 1.5c1.2.3 2 1.4 2 2.6V20h-4.2a6 6 0 0 0-11.6 0H19.8a6 6 0 0 0-11.6 0Zm18-15.5L17 9.5h12v-5Zm10 0v5h16l-3.6-4c-.4-.6-1-.9-1.7-.9Z"/><circle cx="14" cy="21" r="4.5" fill="currentColor"/><circle cx="50" cy="21" r="4.5" fill="currentColor"/></symbol>
+  <symbol id="t-picape" viewBox="0 0 64 28"><path fill="currentColor" d="M2 20v-6c0-1.3.9-2.4 2.1-2.7L12 9.5 18 4h14c1 0 1.8.8 1.8 1.8V12H62v8h-6.2a6 6 0 0 0-11.6 0H19.8a6 6 0 0 0-11.6 0Zm17.8-14-4.6 4.5H30V6Z"/><circle cx="14" cy="21" r="4.5" fill="currentColor"/><circle cx="50" cy="21" r="4.5" fill="currentColor"/></symbol>
+  <symbol id="t-hatch" viewBox="0 0 64 28"><path fill="currentColor" d="M6 20v-5.5c0-1.3.9-2.4 2.2-2.7L16 10l7.5-6.4c.9-.7 2-1.1 3.1-1.1H42c1.4 0 2.6.7 3.4 1.8L50 11l4.4 1.4c1 .3 1.6 1.2 1.6 2.2V20h-2.2a6 6 0 0 0-11.6 0H21.8a6 6 0 0 0-11.6 0Zm19.3-15.2L19.5 10H32V4.6h-5.2c-.5 0-1 .1-1.5.2M35 4.6V10h12l-3.3-4.6c-.3-.5-.9-.8-1.5-.8Z"/><circle cx="16" cy="21" r="4.5" fill="currentColor"/><circle cx="48" cy="21" r="4.5" fill="currentColor"/></symbol>
+  <symbol id="t-seda" viewBox="0 0 64 28"><path fill="currentColor" d="M2 20v-5c0-1.2.8-2.2 2-2.5l10-2.5 8-6c.9-.7 1.9-1 3-1h13.5c1.2 0 2.3.5 3.1 1.4L48 10l10.5 2c1.4.3 2.5 1.5 2.5 3v5h-5.2a6 6 0 0 0-11.6 0H19.8a6 6 0 0 0-11.6 0Zm22.5-15.4L18 9.5h13V4.4h-5c-.5 0-1 .1-1.5.2M34 4.4v5.1h10.6l-3.8-4.3c-.4-.5-1-.8-1.6-.8Z"/><circle cx="14" cy="21" r="4.5" fill="currentColor"/><circle cx="50" cy="21" r="4.5" fill="currentColor"/></symbol>
+  <symbol id="t-minivan" viewBox="0 0 64 28"><path fill="currentColor" d="M4 20v-6c0-1.3.8-2.4 2-2.8L12 9l7-5.6c.7-.6 1.6-.9 2.5-.9H52c1.6 0 3 1.1 3.4 2.6L58 13v7h-2.2a6 6 0 0 0-11.6 0H19.8a6 6 0 0 0-11.6 0ZM21 5l-6 4.5h13V5Zm10 0v4.5h11V5Zm14 0v4.5h9.5l-1.2-3.6c-.2-.6-.7-.9-1.3-.9Z"/><circle cx="14" cy="21" r="4.5" fill="currentColor"/><circle cx="50" cy="21" r="4.5" fill="currentColor"/></symbol>
+  <symbol id="t-moto" viewBox="0 0 64 28"><circle cx="13" cy="19" r="7" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="51" cy="19" r="7" fill="none" stroke="currentColor" stroke-width="3.2"/><path fill="currentColor" d="M22 10h12l4 5H26Zm16-6h6l7 15h-3.6L41.5 7.5H38Z"/><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" d="M13 19l9-9M32 15l6-5h3"/></symbol>
+  <symbol id="t-premium" viewBox="0 0 64 28"><path fill="currentColor" d="m32 2 5.6 8.4L48 6l-3.6 14H19.6L16 6l10.4 4.4Z"/><rect x="19" y="22" width="26" height="4" rx="2" fill="currentColor"/></symbol>
+  <symbol id="t-todos" viewBox="0 0 64 28"><rect x="8" y="4" width="20" height="9" rx="2.5" fill="currentColor"/><rect x="36" y="4" width="20" height="9" rx="2.5" fill="currentColor"/><rect x="8" y="16" width="20" height="9" rx="2.5" fill="currentColor"/><rect x="36" y="16" width="20" height="9" rx="2.5" fill="currentColor"/></symbol>
+</svg>
+
+<!-- modal do carro -->
+<dialog class="modal" id="modal" aria-labelledby="mTitle">
+  <button class="modal__x" id="mClose" aria-label="Fechar">×</button>
+  <img id="mImg" src="" alt="" width="960" height="581">
+  <div class="modal__body">
+    <p class="eyebrow" id="mBrand"></p>
+    <h3 id="mTitle"></h3>
+    <p class="muted" id="mVer"></p>
+    <ul class="specs" id="mSpecs"></ul>
+    <div class="modal__price" id="mPrice"></div>
+    <a class="btn btn--wa btn--block" id="mWa" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Quero esse carro</span></a>
+    <button class="btn btn--ghost btn--block" id="mSim" type="button">Simular minha margem</button>
+  </div>
+</dialog>
+
+<script src="estoque.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Artes do feed · Inter Automotiva (1080 × 1350)</title>
+<style>
+@font-face{font-family:"BC";font-weight:800;font-style:italic;src:url(../assets/fonts/barlow-condensed-latin-800-italic.woff2) format("woff2")}
+@font-face{font-family:"BC";font-weight:600;font-style:italic;src:url(../assets/fonts/barlow-condensed-latin-600-italic.woff2) format("woff2")}
+@font-face{font-family:"In";font-weight:500;src:url(../assets/fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"In";font-weight:700;src:url(../assets/fonts/inter-latin-700-normal.woff2) format("woff2")}
+:root{--ink:#050a14;--navy:#081329;--royal:#1f4fd8;--teal:#33d1c5;--red:#ff3b3b;--green:#27e08a;--text:#eef3fb;--muted:#9fb0cc}
+*{box-sizing:border-box;margin:0}
+body{background:#222;padding:40px;display:flex;flex-wrap:wrap;gap:40px;font-family:In,sans-serif;color:var(--text)}
+.art{position:relative;width:1080px;height:1350px;overflow:hidden;background:radial-gradient(80% 60% at 70% 20%,rgba(31,79,216,.45),transparent 70%),var(--navy);flex:none}
+.art::before{content:"";position:absolute;left:-30%;right:-30%;bottom:-8%;height:46%;background:repeating-conic-gradient(from 45deg,#1a2a50 0 25%,#0c1732 0 50%) 0 0/110px 110px;transform:perspective(700px) rotateX(60deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(to top,#000 20%,transparent 90%);opacity:.9}
+.logo{position:absolute;top:56px;left:64px;width:190px;z-index:3}
+.handle{position:absolute;bottom:44px;left:64px;right:64px;display:flex;justify-content:space-between;font:700 26px In;color:var(--muted);z-index:3;letter-spacing:.02em}
+.handle b{color:var(--teal)}
+.kick{position:absolute;top:70px;right:64px;z-index:3;font:700 24px In;letter-spacing:.2em;text-transform:uppercase;padding:12px 20px;border-radius:999px;background:var(--teal);color:var(--ink)}
+.kick.red{background:var(--red);color:#fff}
+.kick.ghost{background:none;border:2px solid rgba(51,209,197,.6);color:var(--teal)}
+.big{font:800 italic 150px/.86 BC;text-transform:uppercase;letter-spacing:-.01em}
+.big em{font-style:inherit;color:var(--teal)}
+.car{position:absolute;z-index:2;filter:drop-shadow(0 40px 40px rgba(0,0,0,.7))}
+.title{position:absolute;left:64px;right:64px;z-index:3}
+.brand{font:700 30px In;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.model{font:800 italic 116px/.9 BC;text-transform:uppercase;margin-top:6px}
+.meta{font:500 30px In;color:var(--muted);margin-top:14px}
+.pricebox{position:absolute;left:64px;bottom:120px;z-index:3;padding:30px 36px;border-radius:30px;background:rgba(5,10,20,.85);border:2px solid rgba(150,180,235,.25)}
+.fipe{font:700 30px In;color:#ff8e8e;text-decoration:line-through;text-decoration-color:rgba(255,59,59,.8);text-decoration-thickness:3px}
+.price{font:800 italic 150px/.95 BC}
+.pill{display:inline-block;margin-top:10px;padding:10px 20px;border-radius:999px;background:rgba(39,224,138,.15);border:2px solid rgba(39,224,138,.45);color:var(--green);font:700 30px In}
+.cracks{position:absolute;inset:0;z-index:1;opacity:.55}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 80px;z-index:3}
+.sub{font:500 38px/1.35 In;color:#c9d5ea;margin-top:30px;max-width:860px}
+.list{list-style:none;padding:0;margin-top:40px;display:grid;gap:22px}
+.list li{display:flex;gap:24px;align-items:center;font:700 40px/1.2 In}
+.list i{flex:none;width:64px;height:64px;border-radius:18px;background:var(--teal);color:var(--ink);display:grid;place-items:center;font:800 italic 40px BC}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.mini div{border-radius:22px;overflow:hidden;background:#0d1a35;border:2px solid rgba(150,180,235,.2)}
+.mini img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.mini p{padding:12px 18px;font:800 italic 40px/1 BC;text-transform:uppercase;display:flex;justify-content:space-between}
+.mini span{color:var(--green)}
+.stamp{position:absolute;z-index:4;border:12px solid var(--red);color:var(--red);font:800 italic 190px/1 BC;padding:6px 40px;border-radius:24px;transform:rotate(-10deg);background:rgba(5,10,20,.6)}
+.plate{margin:50px 0 0;width:720px;border-radius:26px;background:#fff;border:8px solid #111;overflow:hidden;text-align:center}
+.plate span{display:block;background:#1d3fa8;color:#fff;font:700 30px In;letter-spacing:.4em;padding:12px 0}
+.plate b{display:block;color:#111;font:800 190px/1.1 BC;font-style:normal;letter-spacing:.06em}
+.cover{width:400px;height:400px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#1f4fd8,#081329 70%);position:relative;flex:none}
+.cover::after{content:"";position:absolute;inset:14px;border-radius:50%;border:4px solid rgba(51,209,197,.55)}
+.cover svg{width:170px;height:170px;color:#eef3fb}
+.cover b{position:absolute;bottom:70px;font:800 italic 44px BC;text-transform:uppercase;color:var(--teal)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="crk" viewBox="0 0 1080 1350"><g fill="none" stroke="#dff4ff" stroke-width="3" stroke-linecap="round"><path d="M640 560 L700 420 L760 300 L820 120 L860 0"/><path d="M640 560 L780 520 L930 470 L1080 430"/><path d="M640 560 L770 650 L900 760 L1080 900"/><path d="M640 560 L600 720 L560 880 L540 1050"/><path d="M640 560 L480 600 L300 660 L0 720"/><path d="M640 560 L520 450 L380 330 L220 160"/><path d="M640 560 L610 400 L600 260"/><path d="M700 420 L780 520 L770 650 L600 720 L480 600 L520 450 Z" stroke-width="2" opacity=".7"/></g></symbol>
+</svg>
+
+<!-- 1 fixado: como comprar -->
+<section class="art" data-name="01-fixado-como-comprar">
+  <img class="logo" src="../assets/logo-inter.webp" alt="">
+  <span class="kick ghost">Leia antes</span>
+  <div class="center">
+    <p class="brand">Informativo</p>
+    <h2 class="big">Como comprar<br>na <em>Inter</em></h2>
+    <ul class="list">
+      <li><i>1</i>Venda exclusiva para lojistas, revendedores e investidores</li>
+      <li><i>2</i>Pagamento à vista. Sem financiamento, carta ou troca</li>
+      <li><i>3</i>Carros abaixo da FIPE, com custo de preparação</li>
+      <li><i>4</i>Sem leilão, sem sinistro. Documentação garantida</li>
+    </ul>
+  </div>
+  <p class="handle"><span>@interautomotiva</span><b>interautomotiva.com.br</b></p>
+</section>
+
+<!-- 2 fixado: estoque do dia -->
+<section class="art" data-name="02-fixado-estoque-do-dia">
+  <img class="logo" src="../assets/logo-inter.webp" alt="">
+  <span class="kick">Link na bio</span>
+  <div class="center" style="justify-content:flex-start;padding-top:200px">
+    <h2 class="big" style="font-size:132px">Estoque <em>do dia</em></h2>
+    <p class="sub" style="margin-top:16px">Filtre por marca, tipo e preço. Veja a FIPE de cada carro e simule a sua margem.</p>
+    <div class="mini" id="mini"></div>
+  </div>
+  <p class="handle"><span>@interautomotiva</span><b>interautomotiva.com.br</b></p>
+</section>
+
+<!-- 3 fixado: endereço -->
+<section class="art" data-name="03-fixado-endereco">
+  <img class="logo" src="../assets/logo-inter.webp" alt="">
+  <span class="kick ghost">Localização</span>
+  <svg style="position:absolute;inset:0;z-index:1;opacity:.9" viewBox="0 0 1080 1350"><g stroke="#13244a" stroke-width="40" fill="none"><path d="M-20 300 L1100 420"/><path d="M200 -20 L330 1400"/><path d="M760 -20 L860 1400"/></g><path d="M-20 900 C 300 840 600 780 1100 640" stroke="#1f4fd8" stroke-width="60" fill="none"/><path d="M-20 900 C 300 840 600 780 1100 640" stroke="#33d1c5" stroke-width="8" stroke-dasharray="26 26" fill="none"/><g transform="translate(560 770)"><circle r="90" fill="#33d1c5" opacity=".2"/><path d="M0 -110 C 50 -110 80 -74 80 -34 C 80 22 0 80 0 80 C 0 80 -80 22 -80 -34 C -80 -74 -50 -110 0 -110Z" fill="#33d1c5"/><circle cy="-34" r="28" fill="#081329"/></g></svg>
+  <div class="title" style="top:220px">
+    <h2 class="big">Novo<br><em>endereço</em></h2>
+    <p class="sub" style="font-weight:700;color:#fff">Av. Caxangá, 284 · Madalena<br>Recife/PE</p>
+  </div>
+  <p class="handle"><span>@interautomotiva</span><b>Chame antes de vir</b></p>
+</section>
+
+<!-- 4..7, 10: carros (gerados pelo script) -->
+<div id="cars"></div>
+
+<!-- 6 frase -->
+<section class="art" data-name="06-frase-matematica">
+  <img class="logo" src="../assets/logo-inter.webp" alt="">
+  <svg class="cracks"><use href="#crk"/></svg>
+  <div class="center">
+    <p style="font:800 italic 300px/.6 BC;color:var(--teal)">“</p>
+    <h2 class="big" style="font-size:168px">No repasse,<br>o carro é<br>detalhe.</h2>
+    <h2 class="big" style="font-size:168px;color:var(--teal);margin-top:24px">A matemática<br>é lei.</h2>
+  </div>
+  <p class="handle"><span>@interautomotiva</span><b>Não é sobre carro, é sobre números</b></p>
+</section>
+
+<!-- 8 vendido -->
+<section class="art" data-name="08-vendido-commander">
+  <img class="logo" src="../assets/logo-inter.webp" alt="">
+  <img class="car" src="../assets/carros/recorte-jeep-commander.webp" style="width:1000px;left:40px;top:330px;filter:grayscale(.3) drop-shadow(0 40px 40px rgba(0,0,0,.7))" alt="">
+  <div class="stamp" style="left:250px;top:430px">VENDIDO</div>
+  <div class="title" style="bottom:130px">
+    <p class="brand">Jeep</p>
+    <h2 class="model">Commander Overland TD</h2>
+    <p class="meta">2024/2025 · repassado por R$ 176.900 · FIPE R$ 207.523</p>
+  </div>
+  <p class="handle"><span>@interautomotiva</span><b>Quem chega primeiro, leva</b></p>
+</section>
+
+<!-- 9 simulador -->
+<section class="art" data-name="09-simulador">
+  <img class="logo" src="../assets/logo-inter.webp" alt="">
+  <span class="kick">Novo no site</span>
+  <div class="center" style="align-items:center;text-align:center">
+    <svg viewBox="0 0 300 190" style="width:760px"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff3b3b"/><stop offset=".35" stop-color="#ffb02e"/><stop offset=".6" stop-color="#33d1c5"/><stop offset="1" stop-color="#27e08a"/></linearGradient></defs><path d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="#1a2a4a" stroke-width="18" stroke-linecap="round"/><path d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="url(#g)" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="22"/><path d="M150 160 L146 156 L218 76 L154 164 Z" fill="#eef3fb"/><circle cx="150" cy="160" r="11" fill="#0d1a35" stroke="#eef3fb" stroke-width="3"/></svg>
+    <h2 class="big" style="margin-top:20px">Simule a sua<br><em>margem</em></h2>
+    <p class="sub">Escolha o carro, coloque a preparação e o preço de revenda. O ponteiro faz a conta.</p>
+  </div>
+  <p class="handle"><span>@interautomotiva</span><b>interautomotiva.com.br</b></p>
+</section>
+
+<!-- 11 números -->
+<section class="art" data-name="11-ja-repassados">
+  <img class="logo" src="../assets/logo-inter.webp" alt="">
+  <span class="kick ghost">Prova real</span>
+  <div class="center">
+    <h2 class="big" style="font-size:130px">Já repassados<br>pela <em>Inter</em></h2>
+    <div style="display:grid;gap:26px;margin-top:50px">
+      <p style="font:800 italic 210px/.9 BC" id="nSold">25</p><p class="sub" style="margin:-10px 0 0">carros no histórico do site</p>
+      <p style="font:800 italic 210px/.9 BC;color:var(--green)" id="nAvg">−25%</p><p class="sub" style="margin:-10px 0 0">de desconto médio sobre a FIPE</p>
+    </div>
+  </div>
+  <p class="handle"><span>@interautomotiva</span><b>A matemática é lei</b></p>
+</section>
+
+<!-- 12 venda seu carro -->
+<section class="art" data-name="12-venda-seu-carro">
+  <img class="logo" src="../assets/logo-inter.webp" alt="">
+  <span class="kick">Pago na hora</span>
+  <div class="center" style="align-items:center;text-align:center">
+    <h2 class="big">Compro seu<br><em>carro</em></h2>
+    <div class="plate"><span>BRASIL</span><b>ABC1D23</b></div>
+    <p class="sub">Mande a placa no WhatsApp ou pelo site. Avaliação rápida, pagamento à vista.</p>
+  </div>
+  <p class="handle"><span>@interautomotiva</span><b>(81) 98468-5664</b></p>
+</section>
+
+<!-- capas dos destaques -->
+<div id="covers" style="display:flex;gap:30px;flex-wrap:wrap"></div>
+
+<script src="../estoque.js"></script>
+<script>
+const brl = n => "R$ " + n.toLocaleString("pt-BR");
+const E = window.ESTOQUE, by = id => E.find(c => c.id === id);
+const pct = c => "−" + ((c.fipe - c.preco) * 100 / c.fipe).toFixed(1).replace(".", ",") + "%";
+const carArts = [
+  ["04-disponivel-volvo-xc90", "volvo-xc90-t8", "recorte-volvo-xc90.webp"],
+  ["05-disponivel-bmw-x6", "bmw-x6-35i", "recorte-bmw-x6.webp"],
+  ["07-disponivel-ecosport", "ford-ecosport-se", "recorte-ford-ecosport.webp"],
+  ["10-disponivel-ktm-50", "ktm-50-sx", null]
+];
+document.getElementById("cars").outerHTML = carArts.map(([name, id, cut]) => {
+  const c = by(id);
+  const img = cut ? `<img class="car" src="../assets/carros/${cut}" style="width:1040px;left:30px;top:360px" alt="">`
+    : `<img class="car" src="../${c.foto}" style="width:1080px;left:0;top:430px;-webkit-mask-image:linear-gradient(#000 70%,transparent)" alt="">`;
+  return `<section class="art" data-name="${name}">
+    <img class="logo" src="../assets/logo-inter.webp" alt=""><span class="kick">Disponível</span>
+    <svg class="cracks"><use href="#crk"/></svg>${img}
+    <div class="title" style="top:180px"><p class="brand">${c.marca}${c.obs ? " · " + c.obs : ""}</p><h2 class="model">${c.modelo}</h2><p class="meta">${c.ano} · ${c.km.toLocaleString("pt-BR")} km · ${c.combustivel}</p></div>
+    <div class="pricebox"><p class="fipe">FIPE ${brl(c.fipe)}</p><p class="price">${brl(c.preco)}</p><span class="pill">${brl(c.fipe - c.preco)} abaixo · ${pct(c)}</span></div>
+    <p class="handle"><span>@interautomotiva</span><b>Chame no WhatsApp</b></p></section>`;
+}).join("");
+document.getElementById("mini").innerHTML = E.filter(c => c.status !== "vendido").slice(0, 4).map(c => `<div><img src="../${c.foto}" alt=""><p>${c.modelo.split(" ").slice(0, 2).join(" ")}<span>${pct(c)}</span></p></div>`).join("");
+const sold = E.filter(c => c.status === "vendido" && c.fipe);
+document.getElementById("nSold").textContent = sold.length;
+document.getElementById("nAvg").textContent = "−" + Math.round(sold.reduce((a, c) => a + (c.fipe - c.preco) / c.fipe, 0) / sold.length * 100) + "%";
+// capas dos destaques
+const ic = {
+  estoque: '<path fill="currentColor" d="M20 110v-22c0-5 3-9 8-10l26-6 20-22c4-4 9-6 14-6h54c6 0 11 3 15 7l18 21 24 6c5 1 8 5 8 10v22h-16a22 22 0 0 0-43 0H79a22 22 0 0 0-43 0Z"/><circle cx="57" cy="112" r="15" fill="currentColor"/><circle cx="143" cy="112" r="15" fill="currentColor"/>',
+  comprar: '<rect x="40" y="30" width="120" height="140" rx="16" fill="none" stroke="currentColor" stroke-width="12"/><path d="M68 80h64M68 110h64M68 140h40" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>',
+  simulador: '<path d="M30 140a70 70 0 1 1 140 0" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/><path d="M100 140l38-46" stroke="currentColor" stroke-width="14" stroke-linecap="round"/><circle cx="100" cy="140" r="14" fill="currentColor"/>',
+  vender: '<path d="M30 100V40a10 10 0 0 1 10-10h60l70 70-70 70Z" fill="none" stroke="currentColor" stroke-width="12" stroke-linejoin="round"/><circle cx="68" cy="68" r="12" fill="currentColor"/>',
+  local: '<path d="M100 175s-55-48-55-90a55 55 0 0 1 110 0c0 42-55 90-55 90Z" fill="none" stroke="currentColor" stroke-width="12"/><circle cx="100" cy="85" r="20" fill="currentColor"/>',
+  repassados: '<circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="12"/><path d="M66 102l24 24 46-50" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>',
+  bastidores: '<rect x="30" y="50" width="140" height="100" rx="18" fill="none" stroke="currentColor" stroke-width="12"/><path d="M88 78v44l36-22Z" fill="currentColor"/>'
+};
+const covers = [["estoque", "Estoque"], ["comprar", "Como comprar"], ["simulador", "Simulador"], ["vender", "Venda seu carro"], ["local", "Localização"], ["repassados", "Repassados"], ["bastidores", "Bastidores"]];
+document.getElementById("covers").innerHTML = covers.map(([k]) => `<div class="cover" data-name="destaque-${k}"><svg viewBox="0 0 200 200" style="margin-top:-30px">${ic[k]}</svg></div>`).join("");
+</script>
+</body>
+</html>
