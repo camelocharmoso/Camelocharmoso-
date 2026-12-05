@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Lembrete 6-7</title>
+<style>
+@font-face{font-family:Bungee;src:url(fonts/bungee.woff2) format("woff2")}
+@font-face{font-family:Fredoka;src:url(fonts/fredoka.woff2) format("woff2");font-weight:300 700}
+:root{--bg:#0a1238;--blue:#2b7bff;--blue-d:#1747b8;--cyan:#22b4ff;--yellow:#ffe14d;--yellow-d:#c9a800;--pink:#ff4fa3;--pink-d:#b8236d;--ink:#0a1238;--w:1080px;--h:1350px}
+html.story{--h:1920px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:var(--w);height:var(--h);overflow:hidden;background:var(--bg);color:#fff;font-family:Fredoka,sans-serif}
+.flyer{position:relative;width:100%;height:100%;padding:64px 64px 56px;display:flex;flex-direction:column;gap:26px;overflow:hidden}
+.bg{position:absolute;inset:0;background:url(img/confete.jpg) center/cover;filter:saturate(1.2);z-index:0}
+.bg::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle,rgba(255,255,255,.06) 0 6px,transparent 7px) 0 0/36px 36px,
+  linear-gradient(180deg,rgba(10,18,56,.9) 0%,rgba(10,18,56,.62) 45%,rgba(10,18,56,.92) 100%)}
+.flyer>*{position:relative;z-index:1}
+.flyer>.bg{position:absolute;z-index:0}
+.top{display:flex;justify-content:space-between;align-items:center}
+.chip{font-family:Bungee;font-size:34px;background:var(--pink);padding:12px 26px;border-radius:999px;transform:rotate(-3deg);box-shadow:0 8px 0 var(--pink-d)}
+.logo{font-family:Bungee;font-size:64px;line-height:1;letter-spacing:-2px}
+.logo span:first-child{color:var(--blue);text-shadow:0 6px 0 var(--blue-d)}
+.logo span:last-child{color:var(--cyan);text-shadow:0 6px 0 #0f74b3}
+.head h1{font-family:Bungee;font-weight:400;font-size:100px;line-height:.95;color:var(--yellow);text-shadow:0 9px 0 var(--yellow-d)}
+.head p{font-weight:700;font-size:58px;line-height:1.05;margin-top:16px}
+.head p b{color:var(--cyan)}
+.photos{flex:1;position:relative;min-height:0}
+.pol{position:absolute;background:#fff;padding:16px 16px 18px;border-radius:12px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.pol img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px}
+.pol.kids{left:0;top:4%;width:60%;height:92%;transform:rotate(-4deg)}
+.pol.bal{right:0;top:0;width:40%;height:84%;transform:rotate(5deg)}
+.pol.bal img{object-position:60% 30%}
+.badge{position:absolute;right:4%;bottom:0;width:250px;height:250px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-content:center;text-align:center;transform:rotate(-10deg);box-shadow:0 10px 0 var(--yellow-d),0 20px 40px rgba(0,0,0,.4);z-index:3}
+.badge .n{font-family:Bungee;font-size:120px;line-height:.9}
+.badge .t{font-family:Bungee;font-size:30px}
+.badge small{display:block;font-weight:700;font-size:22px;margin-top:2px}
+.names{font-family:Bungee;font-size:58px;line-height:1;text-align:center}
+.names i{font-style:normal;color:var(--pink)}
+.card{background:#fff;color:var(--ink);border-radius:26px;padding:28px 34px;text-align:center;box-shadow:0 10px 0 #9fb0dc}
+.card strong{display:block;font-family:Bungee;font-weight:400;font-size:44px;line-height:1.1;color:var(--blue-d)}
+.card span{display:block;font-weight:600;font-size:34px;line-height:1.2;margin-top:8px}
+.info{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:14px}
+.pill{flex:1;background:var(--blue);border-radius:18px;padding:16px 18px;text-align:center;font-family:Bungee;font-size:40px;box-shadow:0 8px 0 var(--blue-d)}
+.pill.c{background:var(--cyan);box-shadow:0 8px 0 #0f74b3;color:var(--ink)}
+.addr{font-weight:600;font-size:30px;text-align:center;line-height:1.25}
+.foot{text-align:center;font-family:Bungee;font-size:32px;color:var(--yellow)}
+html.story .flyer{padding:110px 70px 100px;gap:36px}
+html.story .head h1{font-size:104px}
+html.story .chip{font-size:38px}
+</style>
+<script>if(location.hash==="#story")document.documentElement.classList.add("story")</script>
+</head>
+<body>
+<div class="flyer">
+  <div class="bg"></div>
+  <div class="top">
+    <div class="chip">🔔 LEMBRETE</div>
+    <div class="logo"><span>6</span><span>7</span></div>
+  </div>
+  <div class="head">
+    <h1>SEGUNDA-FEIRA</h1>
+    <p>é aniversário dos <b>meninos!</b> 🎉</p>
+  </div>
+  <div class="photos">
+    <div class="pol bal"><img src="img/baloes.jpg" alt=""></div>
+    <div class="pol kids"><img src="../fotos/07-oculos-2.jpg" alt=""></div>
+    <div class="badge"><div class="n">7</div><div class="t">ANOS</div><small>tinham 6… 😏</small></div>
+  </div>
+  <div class="names">ELIAS <i>&amp;</i> JOÃO LUCAS</div>
+  <div class="card">
+    <strong>Você está convidado! 💙</strong>
+    <span>Sua presença é muito importante pra gente.</span>
+  </div>
+  <div class="info">
+    <div class="row"><div class="pill">SEG • 07/12</div><div class="pill c">⏰ 18H</div></div>
+    <div class="addr">📍 Rua Eligio Medeiros de Araújo, nº 6105<br>Candeias, Jaboatão dos Guararapes</div>
+  </div>
+  <div class="foot">Te esperamos! SIX SEVEN 🤲</div>
+</div>
+</body>
+</html>
