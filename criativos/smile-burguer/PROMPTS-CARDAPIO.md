@@ -11,7 +11,7 @@ PRODUCT: use the burger from image 1. Keep exactly the same ingredients, bun, pa
 
 BACKGROUND: matte deep black background with a dark brushed-metal panel (fine horizontal brushed steel grain, subtle, slightly out of focus). The logo from image 2 is centered behind the burger, debossed into the brushed metal with a thin metallic edge highlight; its red elements stay in the brand red. Logo partly hidden behind the burger, softly out of focus but legible. Do not redraw, alter or misspell the logo.
 
-SURFACE: the same rustic wooden board, with a few coarse salt flakes.
+SURFACE: a thick, rustic dark oak wooden serving board with deep natural grain, oiled warm-brown finish, slightly worn rounded edges and a few fine knife marks. The front edge of the board catches a soft warm highlight from the light, then falls into darkness. Coarse sea salt flakes, a little cracked black pepper and a few bun crumbs scattered naturally around the base of the burger, and one small glossy drop of sauce on the board. The board sits on a black surface that fades into the dark background.
 
 LIGHT: low-key studio lighting. Strong warm rim light from behind outlining the burger against the black and making the bun edges glow; large soft key light from the front-left at 45°; gentle fill from the right. Crisp specular highlights on the glossy brioche, the melted cheese and the juicy patty. A thin, subtle wisp of steam rising from the patty. Background stays dark so the burger pops.
 
@@ -21,6 +21,17 @@ COLOR: true-to-product, appetizing color: golden-brown glossy brioche, deep brow
 
 FINISH: real photograph, natural crumbs and small imperfections, realistic textures, fine grain. Not CGI, not plastic, not over-processed.
 ```
+
+## Acessórios opcionais (cole depois do bloco do hambúrguer)
+
+Use no máximo 1 ou 2, sempre desfocados e mais para trás: o hambúrguer é o herói.
+
+- Molho: `a small black ramekin of the same sauce, slightly behind and to the side, out of focus.`
+- Batata: `a few golden crispy fries in a small metal basket in the back corner, out of focus.`
+- Papel: `a sheet of crumpled black parchment paper partly under the burger, with a subtle sheen.`
+- Ingredientes: `a few loose ingredients of this burger (cheddar slice, pepperoni) casually placed on the board, out of focus.`
+
+Só use acessórios que a loja vende ou que vêm no lanche. Se a batata não acompanha, ponha "imagem ilustrativa" no cardápio.
 
 ## Por hambúrguer (cole embaixo da BASE)
 
