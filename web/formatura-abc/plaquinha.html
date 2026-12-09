@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plaquinhas — Formatura do ABC</title>
+<link rel="stylesheet" href="abc.css">
+<style>
+/* ---------- plaquinha (quadrada, dobra no meio) ---------- */
+.plaquinha{width:100em;height:100em}
+.metade{position:absolute;left:0;width:100em;height:50em}
+.lado-nome{top:0}
+.girar .lado-nome{transform:rotate(180deg)}
+.lado-abc{top:50em}
+.nome{position:absolute;left:6%;right:6%;top:50%;transform:translateY(-50%);text-align:center;
+  font-family:"Playwrite BR",cursive;color:var(--azul-txt);line-height:1.6;white-space:nowrap}
+.lado-nome .chapeu{position:absolute;left:50%;top:5em;transform:translateX(-50%);font-family:Fredoka;font-weight:600;
+  font-size:3.2em;letter-spacing:.14em;color:var(--azul);white-space:nowrap}
+
+/* ---------- tela ---------- */
+body{font-family:Fredoka,system-ui,sans-serif;background:#eef1f6;color:#1b1f2a}
+.painel{max-width:900px;margin:0 auto;padding:24px 16px;display:grid;gap:14px}
+.painel h1{font-size:26px;color:#1d4f9e}
+.painel p{font-size:16px;line-height:1.45}
+.painel textarea{width:100%;min-height:160px;font:500 17px Fredoka,sans-serif;padding:12px;border-radius:12px;border:2px solid #c9d3e6}
+.painel label{display:flex;gap:8px;align-items:center;font-size:16px}
+.painel button{justify-self:start;font:600 18px Fredoka,sans-serif;background:#3b86e3;color:#fff;border:0;border-radius:12px;padding:12px 22px;cursor:pointer}
+.folhas{display:grid;gap:24px;justify-content:center;padding:0 16px 40px}
+.folha{width:210mm;height:297mm;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.12);
+  display:grid;grid-template-columns:90mm 90mm;grid-auto-rows:90mm;column-gap:10mm;row-gap:6mm;
+  padding:7.5mm 10mm;align-content:start}
+.celula{position:relative;font-size:.9mm}
+.celula .peca{outline:.1mm solid #c8c8c8}
+.celula::before,.celula::after{content:"";position:absolute;top:50%;width:3.5mm;border-top:.2mm dashed #999}
+.celula::before{left:-4.5mm}.celula::after{right:-4.5mm}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .painel{display:none}
+  .folhas{padding:0;gap:0}
+  .folha{box-shadow:none;break-after:page;height:296mm;overflow:hidden}
+  .folha:last-child{break-after:auto}
+}
+/* modo imagem (usado pra gerar PNG) */
+body.png{background:#fff;margin:0}
+body.png .painel,body.png .folhas{display:none}
+body.png #unica{font-size:12px}
+</style>
+</head>
+<body>
+<div class="painel">
+  <h1>Plaquinhas de cadeira — Formatura do ABC</h1>
+  <p>Escreva um nome por linha. Cada folha A4 tem 6 plaquinhas de 9×9 cm. Recorte na linha cinza e dobre no meio (marquinhas tracejadas nas laterais).</p>
+  <textarea id="nomes">Mamãe
+Papai
+Vovó
+Vovô
+Titia
+Dindo</textarea>
+  <label><input type="checkbox" id="girar" checked> Nome de cabeça pra baixo (pra ficar em pé dos dois lados quando dobrar)</label>
+  <button id="imprimir">Imprimir / salvar PDF</button>
+</div>
+<div class="folhas" id="folhas"></div>
+<div id="unica"></div>
+
+<script>
+const DECO = (src, css) => `<img class="deco" src="img/${src}.png" alt="" style="${css}">`;
+function plaquinha(nome, girar){
+  return `<div class="peca plaquinha ${girar ? "girar" : ""}">
+    <div class="metade lado-nome">
+      <div class="estrela" style="left:7%;top:12%;font-size:5em">★</div>
+      <div class="estrela" style="right:9%;top:16%;font-size:3.6em">★</div>
+      <div class="estrela" style="left:14%;bottom:10%;font-size:3em">★</div>
+      <div class="estrela" style="right:7%;bottom:12%;font-size:4.4em">★</div>
+      <div class="nome"><span>${nome.replace(/</g,"&lt;")}</span></div>
+    </div>
+    <div class="metade lado-abc">
+      ${DECO("sol","left:-2em;top:.5em;width:28em")}
+      ${DECO("aviao","right:-2em;top:1em;width:28em")}
+      <div class="logo-abc" style="top:2.6em">
+        <div class="formatura" style="font-size:3.6em">FORMATURA DO</div>
+        <img src="img/abc.png" alt="ABC" style="width:56em;margin-top:.4em">
+        <div class="gemeos" style="font-size:6.6em;margin-top:.05em">João Lucas &amp; Elias</div>
+      </div>
+      ${DECO("mochila","left:-.5em;bottom:-1.5em;height:20em")}
+      ${DECO("livros","left:11.5em;bottom:-1em;height:13.5em")}
+      ${DECO("carro","right:9.5em;bottom:-.5em;width:18em")}
+      ${DECO("globo","right:-1.5em;bottom:-1.5em;height:19em")}
+    </div>
+  </div>`;
+}
+const FONTES = Promise.all(['40px "Playwrite BR"','40px "Gochi Hand"','600 40px Fredoka'].map(f => document.fonts.load(f)));
+function ajustar(raiz){
+  raiz.querySelectorAll(".nome").forEach(n => {
+    let s = 17; n.style.fontSize = s + "em";
+    const max = n.parentElement.clientWidth * .8;
+    const t = n.firstElementChild;
+    while (t.offsetWidth > max && s > 5){ s -= .25; n.style.fontSize = s + "em"; }
+  });
+}
+function lerNomes(){ return document.getElementById("nomes").value.split("\n").map(s => s.trim()).filter(Boolean); }
+function montar(){
+  const nomes = lerNomes(), girar = document.getElementById("girar").checked, box = document.getElementById("folhas");
+  let html = "";
+  for (let i = 0; i < nomes.length; i += 6){
+    html += `<div class="folha">${nomes.slice(i, i+6).map(n => `<div class="celula">${plaquinha(n, girar)}</div>`).join("")}</div>`;
+  }
+  box.innerHTML = html; FONTES.then(() => ajustar(box));
+}
+const q = new URLSearchParams(location.search);
+if (q.has("png")){
+  document.body.classList.add("png");
+  const u = document.getElementById("unica");
+  u.innerHTML = plaquinha(q.get("png"), q.get("girar") === "1");
+  FONTES.then(() => { ajustar(u); document.body.dataset.pronto = "1"; });
+} else {
+  if (q.has("nomes")) document.getElementById("nomes").value = q.get("nomes").split("|").join("\n");
+  if (q.get("girar") === "0") document.getElementById("girar").checked = false;
+  document.getElementById("nomes").addEventListener("input", montar);
+  document.getElementById("girar").addEventListener("change", montar);
+  document.getElementById("imprimir").onclick = () => window.print();
+  montar();
+}
+</script>
+</body>
+</html>
