@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sousplats — Formatura do ABC</title>
+<style>
+@font-face{font-family:Fredoka;src:url(fonts/fredoka.woff2) format("woff2");font-weight:300 700}
+@font-face{font-family:"Playwrite BR";src:url(fonts/playwrite-br.woff2) format("woff2")}
+@font-face{font-family:Clave;src:url(fonts/noto-music-clave.woff2) format("woff2")}
+@font-face{font-family:Notas;src:url(fonts/noto-music-notas.woff2) format("woff2")}
+html,body{margin:0;background:transparent}
+body{font-family:Fredoka,sans-serif}
+.grade{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;padding:24px;background:#eef1f6}
+.grade svg{width:min(460px,90vw);height:auto}
+body.png .grade{padding:0;gap:0;background:transparent}
+body.png svg{width:1000px;height:1000px;display:block}
+</style>
+</head>
+<body>
+<div class="grade" id="grade"></div>
+<script>
+/* Cada sousplat é um SVG 1000×1000 (círculo de raio 500). Aquarela = filtros SVG
+   (deslocamento por ruído, pigmento irregular e borda mais escura). */
+const AZUL = "#3b86e3", AZUL_ESC = "#1d4f9e", TINTA = "#22325c";
+
+function filtros(){
+  const wc = (id, seed, freq, scale, erode) => `
+  <filter id="${id}" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="3" seed="${seed}" result="n1"/>
+    <feDisplacementMap in="SourceGraphic" in2="n1" scale="${scale}" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="1" result="b"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="2" seed="${seed+11}" result="n2"/>
+    <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.5" result="var"/>
+    <feGaussianBlur in="var" stdDeviation="3" result="var2"/>
+    <feComposite in="b" in2="var2" operator="in" result="pig"/>
+    <feMorphology in="b" operator="erode" radius="${erode}" result="er"/>
+    <feComposite in="b" in2="er" operator="out" result="borda"/>
+    <feGaussianBlur in="borda" stdDeviation="1.2" result="borda2"/>
+    <feMerge><feMergeNode in="pig"/><feMergeNode in="borda2"/></feMerge>
+  </filter>`;
+  return `
+  ${wc("wc1", 3, 0.012, 24, 4)}
+  ${wc("wc2", 9, 0.016, 18, 3)}
+  ${wc("wc3", 21, 0.01, 30, 5)}
+  ${wc("wcLeve", 5, 0.02, 6, 2)}
+  <filter id="lavado" x="-30%" y="-30%" width="160%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="3" seed="2" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="80" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="22"/>
+  </filter>
+  <filter id="papel" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .40  0 0 0 -1.2 .75"/>
+  </filter>
+  <filter id="pintura" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="8" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="1" result="b"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="13" result="n2"/>
+    <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.35" result="v"/>
+    <feGaussianBlur in="v" stdDeviation="3" result="v2"/>
+    <feComposite in="b" in2="v2" operator="in" result="p"/>
+    <feComponentTransfer in="p" result="c"><feFuncR type="linear" slope=".8" intercept=".15"/><feFuncG type="linear" slope=".8" intercept=".15"/><feFuncB type="linear" slope=".78" intercept=".2"/></feComponentTransfer>
+    <feMorphology in="b" operator="erode" radius="2" result="er"/>
+    <feComposite in="b" in2="er" operator="out" result="borda"/>
+    <feComponentTransfer in="borda" result="borda2"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+    <feMerge><feMergeNode in="c"/><feMergeNode in="borda2"/></feMerge>
+  </filter>
+  <clipPath id="disco"><circle cx="500" cy="500" r="500"/></clipPath>
+  <linearGradient id="fadeBaixo" x1="0" y1="0" x2="0" y2="1"><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+  <mask id="mBonecos"><rect x="0" y="0" width="1" height="1" fill="url(#fadeBaixo)" transform="scale(1)"/></mask>`;
+}
+
+/* fundo: papel branco + manchas de aquarela clarinhas */
+function fundo(cores){
+  const manchas = cores.map((c,i) => `<ellipse cx="${c[1]}" cy="${c[2]}" rx="${c[3]}" ry="${c[4]}" fill="${c[0]}" opacity="${c[5] ?? .55}"/>`).join("");
+  return `<circle cx="500" cy="500" r="500" fill="#fdfdfb"/><g filter="url(#lavado)">${manchas}</g>`;
+}
+/* borda listrada com estrelinhas (como a do modelo) */
+function borda(cor){
+  const n = 64, r1 = 458, r2 = 500; let s = "";
+  const pt = (r,a) => [500 + r*Math.cos(a), 500 + r*Math.sin(a)];
+  for (let i = 0; i < n; i++){
+    const a0 = i/n*2*Math.PI, a1 = (i+1)/n*2*Math.PI, k = .045;
+    const p = [pt(r1,a0), pt(r1,a1), pt(r2,a1+k), pt(r2,a0+k)];
+    s += `<path d="M${p[0]}L${p[1]}L${p[2]}L${p[3]}Z" fill="${i%2 ? "#ffffff" : cor}"/>`;
+    if (i % 2){
+      const [x,y] = pt(479, (a0+a1)/2 + k/2);
+      s += `<text x="${x}" y="${y}" font-size="17" fill="#e5b33d" text-anchor="middle" dominant-baseline="central">★</text>`;
+    }
+  }
+  return `<g filter="url(#wcLeve)">${s}</g><circle cx="500" cy="500" r="457" fill="none" stroke="${cor}" stroke-width="2.5" opacity=".6"/>`;
+}
+const papel = () => `<rect width="1000" height="1000" filter="url(#papel)" style="mix-blend-mode:multiply" opacity=".35"/>`;
+const nuvem = (x, y, s, cor, f = "wc2", op = .75) =>
+  `<g transform="translate(${x} ${y}) scale(${s})" filter="url(#${f})" opacity="${op}">
+    <path d="M-120 40 Q-150 40 -150 10 Q-150 -25 -112 -28 Q-110 -72 -62 -74 Q-40 -110 5 -100 Q40 -128 78 -96 Q125 -98 128 -52 Q165 -45 160 -5 Q160 40 118 40 Z" fill="${cor}"/></g>`;
+const estrela = (x, y, s, cor = "#efc04a") => `<text x="${x}" y="${y}" font-size="${s}" fill="${cor}" text-anchor="middle" dominant-baseline="central" filter="url(#wcLeve)">★</text>`;
+const nota = (ch, x, y, s, cor, rot = 0, fam = "Notas") =>
+  `<text x="${x}" y="${y}" font-family="${fam}" font-size="${s}" fill="${cor}" text-anchor="middle" dominant-baseline="central" transform="rotate(${rot} ${x} ${y})" filter="url(#wcLeve)" opacity=".92">${ch}</text>`;
+
+/* letras ABC costuradas (azul aquarela + pesponto branco) */
+function abc(x, y, size){
+  const t = (extra) => `<text x="${x}" y="${y}" font-family="Fredoka" font-weight="700" font-size="${size}" text-anchor="middle" letter-spacing="${size*.02}" ${extra}>ABC</text>`;
+  return `<defs><clipPath id="cpABC">${t("")}</clipPath></defs>
+  <g filter="url(#wcLeve)">
+    ${t(`fill="${AZUL}"`)}
+    <g clip-path="url(#cpABC)">
+      ${t(`fill="none" stroke="#fff" stroke-width="${size*.095}" stroke-dasharray="${size*.05} ${size*.035}" stroke-linecap="round"`)}
+      ${t(`fill="none" stroke="${AZUL}" stroke-width="${size*.065}"`)}
+    </g>
+  </g>
+  <g filter="url(#wc1)" opacity=".55">${t(`fill="#1f5fbf"`)}</g>`;
+}
+function capelo(x, y, s){
+  return `<g transform="translate(${x} ${y}) scale(${s}) rotate(-8)">
+    <g filter="url(#wc2)"><path d="M-60 0 L60 0 L58 34 Q0 46 -58 34 Z" fill="#3a3942"/></g>
+    <g filter="url(#wc1)"><path d="M0 -42 L118 -6 L0 30 L-118 -6 Z" fill="#2f2e36"/></g>
+    <circle cx="0" cy="-6" r="7" fill="#e0a63a"/>
+    <g filter="url(#wcLeve)"><path d="M0 -6 Q40 6 62 30 L62 70" stroke="#e8b340" stroke-width="5" fill="none"/>
+    <path d="M55 66 L69 66 L74 100 L50 100 Z" fill="#e8b340"/></g></g>`;
+}
+
+const MODELOS = {
+  abc(){
+    return fundo([["#cfe2f6",330,300,260,180],["#e6defa",700,690,260,190],["#f8efd9",720,260,170,130,.45],["#d8eaf8",300,720,220,160]]) +
+      nuvem(500, 545, 2.55, "#c9e0f6", "wc3", .7) +
+      `<g filter="url(#wc2)" opacity=".55"><path transform="translate(500 545) scale(2.55)" d="M-120 40 Q-150 40 -150 10 Q-150 -25 -112 -28 Q-110 -72 -62 -74 Q-40 -110 5 -100 Q40 -128 78 -96 Q125 -98 128 -52 Q165 -45 160 -5 Q160 40 118 40 Z" fill="none" stroke="#5b95d8" stroke-width="1.6"/></g>` +
+      nuvem(205, 250, .55, "#d7e8f8") + nuvem(800, 770, .62, "#d7e8f8") +
+      `<text x="500" y="345" font-family="Playwrite BR" font-size="54" fill="${TINTA}" text-anchor="middle" filter="url(#wcLeve)">Formatura do</text>` +
+      abc(500, 560, 230) + capelo(560, 385, 1) +
+      `<text x="500" y="660" font-family="Playwrite BR" font-size="46" fill="${AZUL_ESC}" text-anchor="middle" filter="url(#wcLeve)">João Lucas &amp; Elias</text>` +
+      nota("𝄞", 175, 420, 150, "#e0573b", -10, "Clave") + nota("♪", 820, 330, 130, "#f0b33c", 12) +
+      nota("♫", 805, 580, 100, "#4b82d3", -8) + nota("♪", 235, 680, 110, "#f08a3c", -14) +
+      nota("♩", 650, 230, 95, "#8a6fd0", 10) + nota("♫", 330, 815, 80, "#5fb36b", 8) + nota("𝄞", 700, 845, 90, "#4b82d3", 8, "Clave") +
+      estrela(300, 175, 34) + estrela(760, 170, 26) + estrela(140, 560, 26) + estrela(880, 470, 30) + estrela(560, 880, 28);
+  },
+  bonecos(){
+    const mat = [["1+1=2",300,215,62,"#e0573b",-12],["+",165,400,110,"#3b86e3",0],["×",840,380,100,"#f0b33c",12],["÷",780,215,80,"#5fb36b",-6],
+                 ["=",200,620,90,"#8a6fd0",0],["3",560,165,80,"#4b82d3",14],["7",870,590,90,"#e0573b",-10],["2",120,520,70,"#f08a3c",8],
+                 ["A",690,140,62,"#e0573b",-10],["B",420,135,56,"#f0b33c",6],["C",225,320,58,"#5fb36b",-8],["5",780,700,64,"#3b86e3",10],
+                 ["−",880,470,90,"#5fb36b",0],["4",160,720,60,"#e0573b",-12],["2+3=5",640,280,46,"#8a6fd0",8]];
+    return fundo([["#d6e7f8",500,520,330,260],["#ece3fa",300,300,200,150],["#f9f0da",720,320,180,130,.5],["#dcecf9",500,820,300,140]]) +
+      `<ellipse cx="500" cy="560" rx="330" ry="230" fill="#c6def6" opacity=".55" filter="url(#wc3)"/>` +
+      mat.map(([t,x,y,s,c,r]) => `<text x="${x}" y="${y}" font-family="Fredoka" font-weight="700" font-size="${s}" fill="${c}" text-anchor="middle" dominant-baseline="central" transform="rotate(${r} ${x} ${y})" filter="url(#wc2)" opacity=".9">${t}</text>`).join("") +
+      `<defs><mask id="mB" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#fadeBaixo)"/></mask></defs>
+       <g filter="url(#pintura)" mask="url(#mB)"><image href="img/bonecos.png" x="170" y="360" width="660" height="407"/></g>` +
+      `<text x="500" y="835" font-family="Playwrite BR" font-size="50" fill="${AZUL_ESC}" text-anchor="middle" filter="url(#wcLeve)">João Lucas &amp; Elias</text>` +
+      estrela(470, 250, 26) + estrela(905, 300, 24) + estrela(95, 450, 24) + estrela(640, 900, 26) + estrela(330, 900, 22);
+  },
+  sol(){
+    let raios = "";
+    for (let i = 0; i < 18; i++){
+      const a = i * 20, longo = i % 2 === 0, r = longo ? 265 : 238, ry = longo ? 52 : 34;
+      raios += `<ellipse cx="500" cy="${500 - r}" rx="${longo ? 17 : 13}" ry="${ry}" fill="${longo ? "#f6ad3a" : "#f8c54d"}" transform="rotate(${a + 3} 500 500)"/>`;
+    }
+    return fundo([["#d3e5f8",320,330,280,220],["#e9e1f8",720,700,260,200],["#dbe9f8",720,280,200,160],["#f4ecdc",300,720,200,150,.5]]) +
+      `<g filter="url(#wc2)" opacity=".9">${raios}</g>` +
+      `<g filter="url(#wc3)"><circle cx="500" cy="500" r="178" fill="#f39a35"/></g>` +
+      `<g filter="url(#wc1)" opacity=".75"><circle cx="478" cy="478" r="132" fill="#f7b443"/></g>` +
+      `<g filter="url(#wc2)" opacity=".5"><circle cx="450" cy="445" r="70" fill="#fbd26a"/></g>` +
+      nuvem(240, 790, .75, "#d2e5f8") + nuvem(790, 210, .6, "#d2e5f8") +
+      nota("♪", 760, 760, 80, "#4b82d3", 10) + estrela(200, 230, 30) + estrela(840, 520, 26) + estrela(520, 860, 24);
+  },
+  globo(){
+    const cont = `
+      <path d="M380 290 Q420 260 450 300 Q470 340 440 370 Q470 420 430 450 Q400 500 410 560 Q380 580 360 530 Q330 470 350 420 Q320 380 340 330 Z" fill="#8cc63f"/>
+      <path d="M545 300 Q600 280 640 320 Q620 350 650 380 Q690 400 670 450 Q640 470 650 520 Q620 590 580 560 Q560 500 540 470 Q520 430 555 400 Q520 360 545 300 Z" fill="#7fbf3a"/>
+      <path d="M600 590 Q640 580 660 610 Q640 640 605 630 Z" fill="#94cc45"/>
+      <path d="M300 470 Q320 460 330 490 Q310 510 295 495 Z" fill="#94cc45"/>`;
+    return fundo([["#d4e6f8",330,300,260,200],["#eae2f8",710,720,240,190],["#f6eedb",260,740,180,130,.5],["#dceaf8",760,280,200,150]]) +
+      `<g filter="url(#wc3)"><ellipse cx="500" cy="815" rx="150" ry="38" fill="#b07a43"/></g>` +
+      `<g filter="url(#wc2)"><path d="M486 690 L514 690 L520 800 L480 800 Z" fill="#9c6936"/></g>` +
+      `<g filter="url(#wc1)"><path d="M500 200 A245 245 0 0 1 500 690" fill="none" stroke="#d29b3f" stroke-width="22" transform="rotate(22 500 445)"/></g>` +
+      `<defs><clipPath id="cpGlobo"><circle cx="500" cy="445" r="205"/></clipPath></defs>` +
+      `<g transform="rotate(-18 500 445)"><g filter="url(#wc3)"><circle cx="500" cy="445" r="205" fill="#5aa9e6"/></g>
+        <g clip-path="url(#cpGlobo)"><g filter="url(#wc2)" opacity=".95">${cont}</g></g>
+        <g filter="url(#wc1)" opacity=".28"><ellipse cx="440" cy="360" rx="80" ry="55" fill="#fff"/></g></g>` +
+      `<circle cx="${500 + 245*Math.sin(22*Math.PI/180)}" cy="${445 - 245*Math.cos(22*Math.PI/180)}" r="10" fill="#c58d35"/>` +
+      nuvem(215, 250, .6, "#d2e5f8") + nuvem(810, 640, .55, "#d2e5f8") +
+      `<g filter="url(#wcLeve)" opacity=".8"><path d="M150 560 Q190 470 260 520 T370 470" fill="none" stroke="#7a8db0" stroke-width="4" stroke-dasharray="12 10"/></g>` +
+      estrela(780, 220, 30) + estrela(170, 420, 24) + estrela(850, 470, 22) + estrela(300, 860, 26) + estrela(700, 870, 24);
+  },
+};
+
+function sousplat(nome){
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" id="s-${nome}">
+    <defs>${filtros()}</defs>
+    <g clip-path="url(#disco)">${MODELOS[nome]()}${papel()}${borda(AZUL)}</g>
+  </svg>`;
+}
+const q = new URLSearchParams(location.search);
+const lista = q.has("modelo") ? [q.get("modelo")] : Object.keys(MODELOS);
+if (q.has("modelo")) document.body.classList.add("png");
+document.getElementById("grade").innerHTML = lista.map(sousplat).join("");
+Promise.all(['40px "Playwrite BR"','700 40px Fredoka','40px Clave','40px Notas'].map(f => document.fonts.load(f)))
+  .then(() => document.body.dataset.pronto = "1");
+</script>
+</body>
+</html>
