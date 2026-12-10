@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Matuto do Queijo · capas dos destaques</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#111;font-family:"DM Sans",sans-serif}
+  .capa{position:relative;width:1080px;height:1920px;overflow:hidden;
+    background:radial-gradient(circle at 50% 50%,#7a4526 0%,#4A2A17 34%,#2E190C 62%,#170c06 100%)}
+  .capa::before{content:"";position:absolute;left:50%;top:50%;width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;
+    background:repeating-conic-gradient(from 0deg,rgba(255,226,150,.13) 0deg 5deg,rgba(255,226,150,0) 5deg 15deg);
+    -webkit-mask-image:radial-gradient(closest-side,#000 25%,transparent 62%)}
+  .brilho{position:absolute;left:50%;top:50%;width:1100px;height:1100px;margin:-620px 0 0 -550px;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(255,214,120,.55),rgba(242,150,60,.22) 45%,rgba(226,87,43,0))}
+  .sol{position:absolute;left:50%;top:50%;width:600px;height:600px;margin:-420px 0 0 -300px}
+  .adesivo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--r,0deg));
+    filter:drop-shadow(9px 0 0 #fff) drop-shadow(-9px 0 0 #fff) drop-shadow(0 9px 0 #fff) drop-shadow(0 -9px 0 #fff) drop-shadow(0 26px 30px rgba(0,0,0,.5))}
+  .adesivo img,.adesivo svg{display:block}
+  .foto-redonda{width:470px;height:470px;border-radius:50%;object-fit:cover;border:22px solid #fff;box-shadow:0 26px 40px rgba(0,0,0,.5)}
+  /* folha de prévia */
+  .previa{width:1080px;padding:70px 40px 60px;background:#fff;color:#111}
+  .previa h1{font:700 30px/1.2 "DM Sans";margin:0 0 6px 10px}
+  .previa p{font:500 22px/1.3 "DM Sans";color:#666;margin:0 0 40px 10px}
+  .fila{display:flex;flex-wrap:wrap;gap:34px 22px}
+  .item{width:180px;text-align:center;font:500 22px/1.2 "DM Sans"}
+  .anel{width:180px;height:180px;border-radius:50%;padding:6px;border:3px solid #ddd;margin-bottom:12px}
+  .anel div{width:100%;height:100%;border-radius:50%;overflow:hidden;position:relative}
+  .anel img{position:absolute;left:50%;top:50%;width:100%;transform:translate(-50%,-50%)}
+</style>
+</head>
+<body>
+<div id="capas"></div>
+<div class="previa" id="previa">
+  <h1>Destaques · Matuto do Queijo</h1>
+  <p>Como fica no perfil (ordem sugerida)</p>
+  <div class="fila" id="fila"></div>
+</div>
+<script>
+var preco = '<svg width="520" height="360" viewBox="0 0 520 360"><path d="M120 20h360a20 20 0 0 1 20 20v280a20 20 0 0 1-20 20H120L20 180Z" fill="#F2C14E"/><circle cx="118" cy="180" r="26" fill="#2E190C"/><text x="300" y="232" text-anchor="middle" font-family="Anton" font-size="170" fill="#2E190C">R$</text></svg>';
+var pin = '<svg width="400" height="520" viewBox="0 0 400 520"><path d="M200 10C95 10 20 90 20 190c0 140 160 300 172 312a12 12 0 0 0 16 0C220 490 380 330 380 190 380 90 305 10 200 10Z" fill="#E2572B"/><circle cx="200" cy="190" r="110" fill="#FFF6E5"/><path d="M128 220l66-92 82 44v48Z" fill="#F2C14E"/><circle cx="214" cy="190" r="13" fill="#D99A2B"/><circle cx="170" cy="208" r="9" fill="#D99A2B"/></svg>';
+var CAPAS = [
+  {id:'01-precos', nome:'Preços', html: preco, r:-10},
+  {id:'02-queijos', nome:'Queijos', img:'img/cut-queijo-esq.webp', w:430, r:-8},
+  {id:'03-coalho', nome:'Coalho', img:'img/cut-espetoa.webp', w:300, r:14},
+  {id:'04-carnes', nome:'Carnes', img:'img/cut-linguica.webp', w:560, r:-6},
+  {id:'05-manteiga', nome:'Manteiga', img:'img/cut-ghee.webp', w:470, r:6},
+  {id:'06-bolos', nome:'Bolos', img:'img/cut-bolo.webp', w:620, r:-4},
+  {id:'07-castanha', nome:'Castanha', img:'img/cut-castanha.webp', w:480, r:0},
+  {id:'08-clientes', nome:'Clientes', foto:'img/reel-15mil.webp'},
+  {id:'09-onde-fica', nome:'Onde fica', html: pin, r:0}
+];
+var cont = document.getElementById('capas'), fila = document.getElementById('fila');
+CAPAS.forEach(function(c){
+  var d = document.createElement('div'); d.className='capa'; d.id=c.id;
+  var dentro = c.html ? c.html : c.img ? '<img src="'+c.img+'" style="width:'+c.w+'px" alt="">' : '';
+  d.innerHTML = '<div class="brilho"></div><img class="sol" src="img/sol.webp" alt="">' +
+    (c.foto ? '<img class="foto-redonda" src="'+c.foto+'" alt="" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-38%)">'
+            : '<div class="adesivo" style="--r:'+(c.r||0)+'deg;top:'+(c.html?'54%':'55%')+'">'+dentro+'</div>');
+  cont.appendChild(d);
+  var it = document.createElement('div'); it.className='item';
+  it.innerHTML = '<div class="anel"><div><img data-capa="'+c.id+'" alt=""></div></div>'+c.nome;
+  fila.appendChild(it);
+});
+</script>
+</body>
+</html>

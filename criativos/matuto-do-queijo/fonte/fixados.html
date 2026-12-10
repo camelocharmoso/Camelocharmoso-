@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Matuto do Queijo · 3 posts fixados (panorama)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@500;700&family=Fraunces:ital,opsz,wght@1,9..144,700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#111}
+  .palco{position:relative;width:3240px;height:1440px;overflow:hidden;color:#FFF6E5;font-family:"DM Sans",sans-serif;
+    background:linear-gradient(180deg,#2a1530 0%,#5b2134 20%,#a8392b 40%,#df672d 54%,#f3a246 64%,#f7cd6b 72%)}
+  .raios{position:absolute;left:1620px;top:730px;width:3400px;height:3400px;margin:-1700px 0 0 -1700px;border-radius:50%;
+    background:repeating-conic-gradient(from 0deg,rgba(255,231,170,.2) 0deg 4deg,rgba(255,231,170,0) 4deg 12deg);
+    -webkit-mask-image:radial-gradient(closest-side,#000 16%,transparent 46%)}
+  .brilho{position:absolute;left:1620px;top:730px;width:1900px;height:1900px;margin:-950px 0 0 -950px;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(255,222,140,.75),rgba(247,170,70,.35) 42%,rgba(226,87,43,0))}
+  .sol{position:absolute;left:1170px;top:280px;width:900px;height:900px}
+  .fl{position:absolute;filter:drop-shadow(0 26px 26px rgba(30,10,5,.4))}
+  .morro{position:absolute;left:-1080px;top:369px;width:4320px}
+  .mandacaru{position:absolute;right:-150px;bottom:-60px;height:1220px}
+  .sombra{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(to top,rgba(14,8,5,.85),rgba(14,8,5,0))}
+  /* textos */
+  .logo{position:absolute;left:80px;top:90px;width:430px}
+  .t1{position:absolute;left:84px;top:600px;font:400 196px/.93 "Anton";text-transform:uppercase;letter-spacing:.005em;text-shadow:0 6px 40px rgba(0,0,0,.35)}
+  .t1 em,.t3 em{font-family:"Fraunces";font-style:italic;font-weight:700;text-transform:none;color:#F2C14E}
+  .t1 small{display:block;margin-top:34px;font:500 40px/1.3 "DM Sans";text-transform:none;letter-spacing:0;color:rgba(255,246,229,.9)}
+  .lista{position:absolute;left:1120px;width:1000px;top:1205px;text-align:center;font:400 64px/1.12 "Anton";text-transform:uppercase}
+  .lista span{color:#F2C14E}
+  .t3{position:absolute;left:2240px;top:120px;width:840px;font:400 150px/.95 "Anton";text-transform:uppercase}
+  .t3 .k{display:block;margin-bottom:26px;font:700 34px/1 "DM Sans";letter-spacing:.18em;color:#FCE7A6}
+  .t3 small{display:block;margin-top:26px;font:500 46px/1.3 "DM Sans";text-transform:none;color:rgba(255,246,229,.94)}
+  .horas{position:absolute;left:2240px;top:1010px;font:700 46px/1.45 "DM Sans"}
+  .horas b{color:#F2C14E}
+  .zap{position:absolute;left:2240px;top:1230px;display:inline-flex;align-items:center;gap:20px;padding:26px 44px;border-radius:999px;background:#148A3F;font:700 46px/1 "DM Sans";box-shadow:0 20px 40px -14px rgba(0,0,0,.6)}
+  .guia{position:absolute;top:0;bottom:0;width:0;border-left:4px dashed rgba(0,255,255,.0)}
+</style>
+</head>
+<body>
+<div class="palco" id="palco">
+  <div class="raios"></div>
+  <div class="brilho"></div>
+  <img class="sol" src="img/sol.webp" alt="">
+  <!-- satélites (só no post do meio) -->
+  <img class="fl" src="img/cut-queijo-dir.webp" style="left:1110px;top:140px;width:330px;transform:rotate(-14deg)" alt="">
+  <img class="fl" src="img/cut-espetoa.webp" style="left:1930px;top:70px;width:150px;transform:rotate(18deg)" alt="">
+  <img class="fl" src="img/cut-castanha.webp" style="left:1650px;top:40px;width:210px" alt="">
+  <img class="fl" src="img/cut-ghee.webp" style="left:1950px;top:520px;width:180px;transform:rotate(8deg)" alt="">
+  <img class="morro" src="img/morro-hd.webp" alt="">
+  <img class="mandacaru" src="img/mandacaru.webp" alt="">
+  <div class="sombra"></div>
+
+  <!-- post 1 -->
+  <img class="logo" src="img/logo.webp" alt="">
+  <h1 class="t1">O sol<br>do sertão<br>é de <em>queijo.</em><small>Produtos do sertão em Barra de Jangada.</small></h1>
+
+  <!-- post 2 -->
+  <p class="lista">Coalho <span>·</span> Manteiga <span>·</span> Furadinho<br>Carne de sol <span>·</span> Bolos</p>
+
+  <!-- post 3 -->
+  <p class="t3"><span class="k">ONDE ESTAMOS</span>Barra de<br><em>Jangada</em><small>Av. Criciúma, 776<br>Jaboatão dos Guararapes · PE</small></p>
+  <p class="horas"><b>Ter a sáb</b> · 8h às 19h<br><b>Domingo</b> · 7h às 12h</p>
+  <p class="zap"><svg width="50" height="50" viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>Peça pelo link da bio</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Matuto do Queijo · Diagnóstico do Instagram, SWOT e rebrand</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,700&display=swap" rel="stylesheet">
+<style>
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--cafe:#4A2A17;--cafe2:#2E190C;--cafe3:#6B3E22;--noite:#140B07;--queijo:#F2C14E;--queijo2:#FCE7A6;--dourado:#D99A2B;--creme:#FFF6E5;--papel:#F6EAD2;--folha:#7BA644;--brasa:#E2572B;--brasa-txt:#A63A17;--whats:#148A3F;--tinta:#2E190C;--tinta2:#4A2A17;--suave:#7B5E48;--linha:#EADCC6}
+html{background:#3b2a20}
+body{font:400 12.5px/1.5 "DM Sans",sans-serif;color:var(--tinta);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media screen{body{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0}}
+.pg{position:relative;width:794px;height:1123px;overflow:hidden;background:var(--creme);break-after:page;page-break-after:always}
+.pg:last-child{break-after:auto;page-break-after:auto}
+.in{position:absolute;left:56px;right:56px;top:88px;bottom:64px}
+.cab{position:absolute;top:32px;left:56px;right:56px;display:flex;justify-content:space-between;align-items:center;padding-bottom:11px;border-bottom:1px solid var(--linha);font:700 9px/1 "DM Sans";letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
+.cab b{color:var(--brasa-txt);margin-right:6px}
+.pe{position:absolute;bottom:26px;left:56px;right:56px;display:flex;justify-content:space-between;font:500 9.5px/1 "DM Sans";color:var(--suave)}
+.k{font:700 10.5px/1 "DM Sans";letter-spacing:.18em;text-transform:uppercase;color:var(--brasa-txt);margin-bottom:12px}
+h2{font:400 44px/.98 "Anton";text-transform:uppercase;letter-spacing:.004em;color:var(--tinta);margin-bottom:14px}
+h2 em,h3 em,.em{font-family:"Fraunces";font-style:italic;font-weight:700;text-transform:none;letter-spacing:0;color:var(--brasa)}
+h3{font:700 14px/1.25 "DM Sans";color:var(--tinta);margin-bottom:6px}
+.lead{font-size:14.5px;line-height:1.5;color:var(--tinta2);max-width:640px}
+.lead b{color:var(--tinta)}
+.mini{font-size:10.5px;line-height:1.45;color:var(--suave)}
+.card{background:var(--papel);border-radius:14px;padding:16px 18px}
+.borda{border:1px solid var(--linha);border-radius:14px}
+ul.l{list-style:none}
+ul.l li{position:relative;padding-left:16px;margin-bottom:7px}
+ul.l li::before{content:"";position:absolute;left:0;top:.52em;width:7px;height:7px;border-radius:2px;background:var(--dourado)}
+ul.l.br li::before{background:var(--brasa)}
+ul.l.fo li::before{background:var(--folha)}
+ol.n{list-style:none;counter-reset:n}
+ol.n>li{counter-increment:n;position:relative;padding-left:30px;margin-bottom:9px}
+ol.n>li::before{content:counter(n);position:absolute;left:0;top:-1px;width:20px;height:20px;border-radius:50%;background:var(--cafe);color:var(--creme);font:700 10.5px/20px "DM Sans";text-align:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+img{display:block}
+.foto{border-radius:12px;border:1px solid var(--linha)}
+table{border-collapse:collapse;width:100%}
+th{font:700 9.5px/1.2 "DM Sans";letter-spacing:.12em;text-transform:uppercase;color:var(--suave);text-align:left;padding:0 10px 8px 0;border-bottom:1.5px solid var(--cafe)}
+td{padding:8px 10px 8px 0;border-bottom:1px solid var(--linha);vertical-align:top;font-size:11.5px;line-height:1.42}
+td b{color:var(--tinta)}
+.st{display:inline-flex;align-items:center;gap:6px;font:700 10.5px/1 "DM Sans";color:var(--tinta);white-space:nowrap}
+.st i{width:10px;height:10px;border-radius:50%;display:block}
+.st.forte i{background:#5E8A2E}.st.medio i{background:var(--dourado);border-radius:2px;transform:rotate(45deg) scale(.85)}.st.fraco i{background:var(--brasa);border-radius:2px}.st.critico i{background:#B3261E;border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}.st.sem i{background:#fff;border:2px solid #A8957F}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--cafe);color:var(--creme);font:700 10px/1.2 "DM Sans";letter-spacing:.04em}
+.num{font:400 34px/1 "Anton";color:var(--tinta)}
+.chk{list-style:none}
+.chk li{position:relative;padding:7px 0 7px 24px;border-bottom:1px dashed #DCCAB0;font-size:11.8px;line-height:1.38}
+.chk li:last-child{border-bottom:0}
+.chk li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border:1.5px solid var(--cafe);border-radius:3px}
+
+/* ---------- capa ---------- */
+.capa{background:var(--noite);color:var(--creme)}
+.capa-cena{position:absolute;left:0;top:0;width:794px;height:660px;object-fit:cover;object-position:50% 40%}
+.capa-veu{position:absolute;left:0;right:0;top:420px;height:242px;background:linear-gradient(to bottom,rgba(20,11,7,0) 0%,rgba(20,11,7,.75) 55%,#140B07 100%)}
+.capa-logo{position:absolute;left:46px;top:40px;width:118px}
+.capa-txt{position:absolute;left:56px;right:56px;top:566px}
+.capa-k{font:700 10.5px/1 "DM Sans";letter-spacing:.2em;text-transform:uppercase;color:var(--queijo2);margin-bottom:16px}
+.capa h1{font:400 112px/.9 "Anton";text-transform:uppercase;letter-spacing:.004em}
+.capa-lema{font:700 36px/1.1 "Fraunces";font-style:italic;color:var(--queijo);margin:12px 0 20px}
+.capa-sub{font-size:15px;line-height:1.5;color:rgba(255,246,229,.86);max-width:540px}
+.capa-meta{position:absolute;left:56px;right:56px;bottom:46px;display:grid;grid-template-columns:1.1fr 1.7fr 1.2fr 1fr;gap:16px;padding-top:16px;border-top:1px solid rgba(255,246,229,.22)}
+.capa-meta dt{font:700 8.5px/1 "DM Sans";letter-spacing:.18em;text-transform:uppercase;color:rgba(252,231,166,.75);margin-bottom:6px}
+.capa-meta dd{font:500 11.5px/1.35 "DM Sans";color:var(--creme)}
+
+/* ---------- resumo ---------- */
+.kpi{background:var(--papel);border-radius:14px;padding:14px 14px 12px}
+.kpi .num{font-size:36px}
+.kpi p{font-size:11px;line-height:1.35;color:var(--tinta2);margin-top:6px}
+.frase{font:600 19px/1.36 "Fraunces";font-style:italic;color:var(--tinta);padding:14px 0 14px 20px;border-left:4px solid var(--brasa);margin:20px 0 20px}
+.col-t{font:700 10.5px/1 "DM Sans";letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px;padding-bottom:9px;border-bottom:1.5px solid var(--cafe)}
+
+/* ---------- perfil anotado ---------- */
+.anota{position:relative;width:330px;flex:none;align-self:flex-start}
+.anota img{width:330px;border-radius:14px}
+.mk{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--brasa);color:#fff;font:700 11px/22px "DM Sans";text-align:center;border:2px solid #fff}
+.mk.ok{background:#5E8A2E}
+.notas{list-style:none}
+.notas li{display:grid;grid-template-columns:24px 1fr;gap:10px;margin-bottom:12px;font-size:11.6px;line-height:1.42;color:var(--tinta2)}
+.notas li b{display:block;color:var(--tinta);font-size:12.5px;margin-bottom:1px}
+.notas .m{width:22px;height:22px;border-radius:50%;background:var(--brasa);color:#fff;font:700 11px/22px "DM Sans";text-align:center}
+.notas .m.ok{background:#5E8A2E}
+
+/* ---------- gráfico ---------- */
+.graf{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:16px 18px 12px}
+.graf h3{margin-bottom:2px}
+.graf svg{display:block;margin-top:8px}
+.graf text{font-family:"DM Sans"}
+
+/* ---------- swot ---------- */
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.q{border-radius:14px;padding:16px 18px 10px;position:relative}
+.q .letra{position:absolute;right:16px;top:8px;font:400 54px/1 "Anton";opacity:.9}
+.q h3{font:400 24px/1.1 "Anton";text-transform:uppercase;margin-bottom:7px}
+.q .tipo{font:700 9px/1 "DM Sans";letter-spacing:.16em;text-transform:uppercase;color:var(--suave);margin-bottom:12px}
+.q ul li{font-size:12px;line-height:1.42;margin-bottom:7px}
+.q.s{background:#E6EED5}.q.s .letra{color:#5E8A2E}
+.q.w{background:#F9DDD0}.q.w .letra{color:#C8471F}
+.q.o{background:#FBEBC0}.q.o .letra{color:#B97F14}
+.q.t{background:#EBDDCB}.q.t .letra{color:var(--cafe3)}
+.cruz{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.cruz div{border:1px solid var(--linha);border-radius:12px;padding:12px 13px;font-size:11.3px;line-height:1.4;color:var(--tinta2);background:#fff}
+.cruz b{display:block;font:700 9.5px/1.2 "DM Sans";letter-spacing:.1em;text-transform:uppercase;color:var(--brasa-txt);margin-bottom:5px}
+
+/* ---------- plano ---------- */
+.fase{border-radius:16px;padding:18px 18px 10px;background:#fff;border:1px solid var(--linha)}
+.fase .tag{font:700 9.5px/1 "DM Sans";letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
+.fase h3{font:400 30px/1 "Anton";text-transform:uppercase;margin:8px 0 4px}
+.fase .tempo{font-size:11px;color:var(--suave);margin-bottom:10px}
+.fase.f1{background:var(--cafe);border-color:var(--cafe);color:var(--creme)}
+.fase.f1 .tag,.fase.f1 .tempo{color:rgba(252,231,166,.8)}
+.fase.f1 h3{color:var(--queijo)}
+.fase.f1 .chk li{border-color:rgba(255,246,229,.18)}
+.fase.f1 .chk li::before{border-color:var(--queijo)}
+
+/* ---------- rebrand ---------- */
+.toque{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10.5px;color:var(--suave);text-align:center}
+.toque b{color:var(--tinta);font-size:11.5px}
+.sw{border-radius:12px;overflow:hidden;border:1px solid var(--linha);background:#fff}
+.sw i{display:block;height:54px}
+.sw div{padding:7px 9px 8px;font-size:10px;line-height:1.3;color:var(--suave)}
+.sw div b{display:block;color:var(--tinta);font-size:11px}
+.tipo-l{display:grid;grid-template-columns:150px 1fr;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid var(--linha)}
+.tipo-l span{font-size:10.5px;color:var(--suave)}
+
+/* ---------- perfil novo (simulação) ---------- */
+.ig{width:300px;flex:none;background:#0C0C0D;border-radius:26px;padding:16px 14px 14px;color:#F5F5F5;font-family:"DM Sans",sans-serif}
+.ig-top{display:flex;justify-content:center;font:700 13px/1 "DM Sans";margin-bottom:14px}
+.ig-head{display:flex;gap:14px;align-items:center}
+.ig-av{width:78px;height:78px;border-radius:50%;padding:3px;background:conic-gradient(#F2C14E,#E2572B,#D99A2B,#F2C14E)}
+.ig-av img{width:72px;height:72px;border-radius:50%;border:2px solid #0C0C0D}
+.ig-nome{font:700 12.5px/1.2 "DM Sans";margin-bottom:8px}
+.ig-n{display:flex;gap:14px;font-size:10px;color:#ddd}
+.ig-n b{display:block;font-size:13px;color:#fff}
+.ig-cat{font-size:10.5px;color:#A8A8A8;margin:12px 0 2px}
+.ig-bio{font-size:10.5px;line-height:1.45}
+.ig-link{font-size:10.5px;color:#9DB8FF;margin-top:4px}
+.ig-link span{border:1px dashed #6E86C8;border-radius:4px;padding:0 5px}
+.ig-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 14px}
+.ig-btns span{background:#26272B;border-radius:8px;padding:7px 0;text-align:center;font:700 10px/1 "DM Sans"}
+.ig-btns span:first-child{background:#1877F2}
+.ig-dest{display:flex;gap:8px;margin-bottom:14px}
+.ig-dest div{width:48px;text-align:center;font-size:8.5px;color:#ddd}
+.ig-dest img{width:48px;height:48px;border-radius:50%;padding:2px;border:1.5px solid #3A3A3D;margin-bottom:4px}
+.ig-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:0 -14px -14px;border-radius:0 0 26px 26px;overflow:hidden}
+.ig-grade div{position:relative}
+.ig-grade img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.ig-grade svg{position:absolute;top:5px;right:5px}
+.spec{border-bottom:1px solid var(--linha);padding:11px 0}
+.spec:first-child{padding-top:0}
+.spec .k{margin-bottom:6px;font-size:9.5px}
+.spec p{font-size:11.6px;line-height:1.45;color:var(--tinta2)}
+.spec .val{font:700 15px/1.35 "DM Sans";color:var(--tinta);margin-bottom:3px}
+.bio-box{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:10px 12px;font:500 12.5px/1.55 "DM Sans";color:var(--tinta);margin:4px 0 5px}
+
+/* ---------- conteúdo ---------- */
+.pilar{border-radius:14px;padding:14px 16px;background:#fff;border:1px solid var(--linha)}
+.pilar .tag{font:700 9px/1 "DM Sans";letter-spacing:.16em;text-transform:uppercase;color:var(--brasa-txt)}
+.pilar h3{font:400 21px/1.05 "Anton";text-transform:uppercase;margin:7px 0 6px}
+.pilar p{font-size:11.2px;line-height:1.42;color:var(--tinta2)}
+.pilar p+p{margin-top:5px}
+.pilar.top{background:var(--cafe);border-color:var(--cafe);color:var(--creme)}
+.pilar.top .tag{color:var(--queijo)}
+.pilar.top p{color:rgba(255,246,229,.86)}
+.pilar.top h3{color:var(--queijo)}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dia{border-radius:10px;padding:9px 8px 10px;background:var(--papel);min-height:108px}
+.dia b{display:block;font:400 17px/1 "Anton";text-transform:uppercase;margin-bottom:6px}
+.dia p{font-size:10px;line-height:1.35;color:var(--tinta2)}
+.dia.reel{background:#B5401A;color:#fff}
+.dia.reel p{color:#fff}
+.dia.off{background:transparent;border:1px dashed #CDB89C}
+.capas{display:flex;gap:14px}
+.cv{position:relative;width:162px;height:216px;border-radius:10px;overflow:hidden;flex:none}
+.cv img{width:100%;height:100%;object-fit:cover}
+.cv .veu{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,11,7,0) 30%,rgba(20,11,7,.92) 100%)}
+.cv .t{position:absolute;left:11px;right:11px;bottom:12px;color:#FFF6E5;font:400 21px/.95 "Anton";text-transform:uppercase}
+.cv .t em{display:block;font:700 13px/1.2 "Fraunces";font-style:italic;text-transform:none;color:var(--queijo);margin-bottom:3px}
+.cv .selo{position:absolute;left:10px;top:10px;width:30px;height:30px;border-radius:50%;background:#FFF6E5 url(img/pdf/logo.png) center/86% no-repeat}
+
+/* ---------- extras ---------- */
+.sumario{display:grid;grid-template-columns:repeat(3,1fr);column-gap:26px;row-gap:0;margin-top:10px}
+.sumario div{display:grid;grid-template-columns:24px 1fr auto;gap:6px;padding:5px 0;border-bottom:1px dashed #DCCAB0;font-size:11.2px;color:var(--tinta2)}
+.sumario b{font:700 10px/1.6 "DM Sans";color:var(--brasa-txt)}
+.sumario span:last-child{color:var(--suave)}
+.faixa-escura{background:var(--cafe);color:var(--creme);border-radius:16px;padding:18px 22px}
+.faixa-escura b{color:var(--queijo)}
+.pronto{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pronto div{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:10px;font-size:10.5px;line-height:1.35;color:var(--suave)}
+.pronto div b{display:block;color:var(--tinta);font-size:11.5px}
+.pronto img{width:52px;height:52px;object-fit:cover;border-radius:8px}
+.roteiro{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--linha);border-radius:14px;overflow:hidden;background:#fff}
+.roteiro div{padding:12px 12px 13px;border-right:1px solid var(--linha);font-size:10.8px;line-height:1.4;color:var(--tinta2)}
+.roteiro div:last-child{border-right:0}
+.roteiro .t{font:400 19px/1 "Anton";color:var(--brasa);display:block;margin-bottom:5px}
+.roteiro b{display:block;color:var(--tinta);font-size:11.6px;margin-bottom:3px}
+.stories{display:flex;gap:9px}
+.story{width:86px;height:156px;border-radius:12px;padding:12px 10px;display:flex;flex-direction:column;justify-content:flex-end;color:#FFF6E5;font:400 17px/1 "Anton";text-transform:uppercase;flex:none}
+.story small{display:block;font:500 9.5px/1.3 "DM Sans";text-transform:none;margin-top:6px;opacity:.9}
+.fluxo{display:flex;align-items:stretch;gap:0}
+.fluxo div{flex:1;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:10px 10px 11px;font-size:10.5px;line-height:1.35;color:var(--suave);text-align:center}
+.fluxo div b{display:block;color:var(--tinta);font-size:11.5px;margin-bottom:2px}
+.fluxo i{flex:none;width:22px;display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--brasa);font-weight:700}
+.fluxo div.fim{background:var(--whats);border-color:var(--whats);color:rgba(255,255,255,.88)}
+.fluxo div.fim b{color:#fff}
+.fecho{display:grid;grid-template-columns:110px 1fr;gap:24px;align-items:center;background:var(--noite);color:var(--creme);border-radius:18px;padding:22px 26px}
+.fecho p{font:700 26px/1.15 "Fraunces";font-style:italic;color:var(--queijo)}
+.fecho small{display:block;font:500 11px/1.45 "DM Sans";color:rgba(255,246,229,.8);margin-top:8px}
+/* ---------- site ---------- */
+.cels{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.cel{border-radius:14px;overflow:hidden;border:3px solid var(--cafe2);background:var(--cafe2)}
+.cel img{width:100%}
+.cel-l{font-size:9.5px;line-height:1.3;color:var(--suave);text-align:center;margin-top:6px}
+.navegador{border-radius:12px;overflow:hidden;border:1px solid var(--linha);background:#fff}
+.navegador .barra{height:22px;background:#EFE3CF;display:flex;align-items:center;gap:5px;padding:0 10px}
+.navegador .barra i{width:7px;height:7px;border-radius:50%;background:#CDB89C}
+</style>
+</head>
+<body>
+
+<!-- 1 · CAPA -->
+<section class="pg capa">
+  <img class="capa-cena" src="img/pdf/capa-cena.jpg" alt="">
+  <div class="capa-veu"></div>
+  <img class="capa-logo" src="img/pdf/logo.png" alt="Logo Matuto do Queijo">
+  <div class="capa-txt">
+    <p class="capa-k">Diagnóstico do Instagram · Análise SWOT · Rebrand</p>
+    <h1>Matuto<br>do Queijo</h1>
+    <p class="capa-lema">O sol do sertão é de queijo.</p>
+    <p class="capa-sub">O que o perfil já faz bem, o que impede quem chega de virar pedido e o plano dos próximos 30 dias: perfil, destaques, posts fixados, conteúdo e site.</p>
+  </div>
+  <dl class="capa-meta">
+    <div><dt>Perfil</dt><dd>@matutodoqueij0</dd></div>
+    <div><dt>Onde</dt><dd>Av. Criciúma, 776 · Barra de Jangada<br>Jaboatão dos Guararapes (PE)</dd></div>
+    <div><dt>Base</dt><dd>Prints do perfil<br>enviados em dez/2026</dd></div>
+    <div><dt>Data</dt><dd>Dezembro<br>de 2026</dd></div>
+  </dl>
+</section>
+
+<!-- 2 · RESUMO -->
+<section class="pg">
+  <header class="cab"><span>Matuto do Queijo · Diagnóstico e rebrand</span><span><b>01</b>Resumo</span></header>
+  <div class="in">
+    <p class="k">01 · Resumo</p>
+    <h2>Alcance de sobra.<br>Falta o caminho <em>até o pedido.</em></h2>
+    <p class="lead">O perfil já chega em muita gente. O que falta é quem chega entender em 2 segundos o que a barraca vende, onde fica e como pedir.</p>
+    <div class="g4" style="margin-top:22px">
+      <div class="kpi"><div class="num">7.063</div><p>seguidores</p></div>
+      <div class="kpi"><div class="num">26</div><p>posts publicados</p></div>
+      <div class="kpi"><div class="num">589,9 mil</div><p>visualizações nos últimos 30 dias</p></div>
+      <div class="kpi"><div class="num" style="color:var(--brasa)">270 mil</div><p>visualizações no reel mais visto da grade</p></div>
+    </div>
+    <p class="mini" style="margin-top:8px">Fonte: prints do perfil enviados em dezembro de 2026 (painel profissional e grade).</p>
+    <p class="frase">“Com 7 mil seguidores, o perfil fez quase 590 mil visualizações em 30 dias. O Instagram já está entregando o Matuto para quem não segue. O problema é o que essa pessoa encontra quando abre o perfil.”</p>
+    <div class="g3" style="gap:22px">
+      <div>
+        <p class="col-t" style="color:#3F6A1B">O que já funciona</p>
+        <ul class="l fo">
+          <li><b>O dono em vídeo, com o produto na mão.</b> O reel da chegada de mercadoria fez 270 mil, 37 vezes a mediana dos outros.</li>
+          <li><b>História forte:</b> produto que vem do interior, do sertão. Supermercado não tem isso.</li>
+          <li><b>Alcance maior que a base:</b> o algoritmo já mostra os vídeos para quem não segue.</li>
+          <li><b>Endereço e horário</b> já estão na bio.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-t" style="color:var(--brasa-txt)">O que trava</p>
+        <ul class="l br">
+          <li>Nome do perfil é <b>“Barraca do Queijo”</b>, mas a marca é Matuto do Queijo.</li>
+          <li>A bio <b>abre com o lema</b>, não com o que vende. O endereço fica cortado no “… mais”.</li>
+          <li>O link vai para o <b>Apple Maps</b>. Não existe caminho para pedir.</li>
+          <li><b>Destaques e capas sem padrão:</b> o perfil não parece uma marca.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-t">Faça primeiro</p>
+        <ol class="n">
+          <li>Trocar nome, categoria, bio e foto (30 min, pág. 10).</li>
+          <li>Pôr o site ou o WhatsApp no link da bio.</li>
+          <li>Subir os 9 destaques e fixar os 3 posts novos.</li>
+          <li>Anunciar as encomendas de Natal e Réveillon.</li>
+          <li>Transformar o vídeo da chegada em série semanal.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="k" style="margin:20px 0 0">Neste documento</p>
+    <div class="sumario">
+      <div><b>01</b><span>Resumo</span><span>2</span></div><div><b>06</b><span>Nota por área</span><span>7</span></div><div><b>11</b><span>Posts fixados</span><span>12</span></div>
+      <div><b>02</b><span>Perfil hoje</span><span>3</span></div><div><b>07</b><span>Plano de ação</span><span>8</span></div><div><b>12</b><span>Conteúdo: séries e ritmo</span><span>13</span></div>
+      <div><b>03</b><span>Grade e números</span><span>4</span></div><div><b>08</b><span>Rebrand: conceito</span><span>9</span></div><div><b>13</b><span>Capas e calendário</span><span>14</span></div>
+      <div><b>04</b><span>Referência</span><span>5</span></div><div><b>09</b><span>Perfil novo</span><span>10</span></div><div><b>14</b><span>Site</span><span>15</span></div>
+      <div><b>05</b><span>Análise SWOT</span><span>6</span></div><div><b>10</b><span>Destaques</span><span>11</span></div><div><b>15</b><span>Medir e confirmar</span><span>16</span></div>
+    </div>
+  </div>
+  <footer class="pe"><span>Matuto do Queijo · Dezembro de 2026</span><span>2</span></footer>
+</section>
+
+<!-- 3 · PERFIL HOJE -->
+<section class="pg">
+  <header class="cab"><span>Matuto do Queijo · Diagnóstico e rebrand</span><span><b>02</b>Perfil hoje</span></header>
+  <div class="in">
+    <p class="k">02 · Perfil hoje</p>
+    <h2>O que a pessoa vê<br>nos <em>primeiros 2 segundos.</em></h2>
+    <p class="lead">Quem chega por um reel abre o perfil para decidir se segue, se salva ou se vai até a barraca. Hoje, o topo do perfil responde mal a três perguntas: <b>o que vende, onde fica e como pedir.</b></p>
+    <div style="display:flex;gap:30px;margin-top:22px">
+      <div class="anota">
+        <img src="img/pdf/perfil-topo.jpg" alt="Print do topo do perfil hoje">
+        <span class="mk" style="left:83%;top:13.9%">1</span>
+        <span class="mk" style="left:38%;top:31.4%">2</span>
+        <span class="mk" style="left:91.5%;top:34.7%">3</span>
+        <span class="mk" style="left:98%;top:44.4%">4</span>
+        <span class="mk" style="left:91.5%;top:51.6%">5</span>
+        <span class="mk" style="left:3%;top:20%">6</span>
+        <span class="mk" style="left:98%;top:88.4%">7</span>
+        <span class="mk ok" style="left:83%;top:68.6%">✓</span>
+      </div>
+      <ul class="notas">
+        <li><span class="m">1</span><div><b>Nome diferente da marca</b>“Barraca do Queijo” no perfil, “Matuto do Queijo” no logo. O nome é o campo que a busca do Instagram lê: quem procura “Matuto” ou “queijo coalho” precisa achar.</div></li>
+        <li><span class="m">2</span><div><b>Categoria genérica</b>“Empreendedor(a)” não diz o que é. “Loja de queijos” (ou “Loja de alimentos”) aparece logo abaixo do nome e ajuda na busca local.</div></li>
+        <li><span class="m">3</span><div><b>A bio começa pelo lema</b>“A porta que Deus abre ninguém fecha” é bonito e é a cara do dono, mas ocupa a primeira linha. O lema vai para o post fixado e para o rodapé do site.</div></li>
+        <li><span class="m">4</span><div><b>Endereço cortado</b>O “… mais” esconde a cidade. Quem não conhece Barra de Jangada não sabe que é em Jaboatão.</div></li>
+        <li><span class="m">5</span><div><b>Link sem pedido</b>O link do Apple Maps leva só ao mapa (e no Android abre uma página da Apple). Não tem WhatsApp, produtos nem preço.</div></li>
+        <li><span class="m">6</span><div><b>Foto de perfil cortando o nome</b>O círculo corta o “MATUTO do QUEIJO” do logo. No tamanho pequeno dos comentários, não dá para ler.</div></li>
+        <li><span class="m">7</span><div><b>Destaques sem padrão</b>Fotos soltas e nomes cortados (“Carne de so…”, “Mante…”). O destaque é a vitrine fixa e hoje parece rascunho.</div></li>
+        <li><span class="m ok">✓</span><div><b>Alcance alto</b>589,9 mil visualizações em 30 dias. O problema não é ser visto, é converter quem vê.</div></li>
+      </ul>
+    </div>
+    <div class="faixa-escura" style="margin-top:24px;display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center">
+      <p style="font:400 25px/1.02 'Anton';text-transform:uppercase">7 ajustes,<br><b>30 minutos.</b></p>
+      <p style="font-size:12.5px;line-height:1.5;color:rgba(255,246,229,.88)">Tudo isso se resolve no celular, em <b>Perfil → Editar perfil</b>. Os textos prontos estão na página 10; a foto de perfil, as capas dos destaques e os posts fixados já estão feitos (páginas 11 e 12).</p>
+    </div>
+  </div>
+  <footer class="pe"><span>Fonte: print do perfil, dezembro de 2026</span><span>3</span></footer>
+</section>
+
+<!-- 4 · GRADE E NÚMEROS -->
+<section class="pg">
+  <header class="cab"><span>Matuto do Queijo · Diagnóstico e rebrand</span><span><b>03</b>Grade e números</span></header>
+  <div class="in">
+    <p class="k">03 · Grade e números</p>
+    <h2>Um vídeo fez <em>37 vezes</em><br>a mediana dos outros.</h2>
+    <p class="lead">Nos 10 reels que aparecem nos prints, o da <b>chegada de mercadoria</b> fez 270 mil visualizações. A mediana dos outros nove é 7.342. O que esse vídeo tem é fácil de repetir.</p>
+    <div class="graf" style="margin-top:20px">
+      <h3>Visualizações dos 10 reels visíveis na grade</h3>
+      <p class="mini">Número que aparece na capa de cada reel, do maior para o menor.</p>
+      <svg id="grafico" width="644" height="266" role="img" aria-label="Barras horizontais: Chegou mercadoria 270 mil visualizações; os outros nove reels ficam entre 4.638 e 18,1 mil."></svg>
+      <p class="mini" id="valores" style="margin-top:4px"></p>
+      <p class="mini" style="margin-top:3px">Fonte: prints da grade em dezembro de 2026. Só os reels visíveis nos prints entram. Amostra pequena: use como pista e confirme no painel profissional.</p>
+    </div>
+    <div style="display:flex;gap:22px;margin-top:18px">
+      <img class="foto" src="img/pdf/grade.jpg" alt="Print da grade do perfil" style="width:196px;height:318px;object-fit:cover;object-position:top">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start">
+        <div class="card"><h3>Produto na mão, dentro da barraca</h3><p style="font-size:11.3px;color:var(--tinta2)">Os 4 reels mais vistos mostram alguém pegando, cortando ou provando o produto na barraca (270 mil, 18,1 mil, 15 mil e 10,9 mil).</p></div>
+        <div class="card"><h3>Vídeo no carro rende menos</h3><p style="font-size:11.3px;color:var(--tinta2)">Os dois gravados dentro do carro estão entre os quatro menos vistos (6.158 e 4.638). Sem produto na tela, a pessoa passa.</p></div>
+        <div class="card"><h3>Arte de oferta sozinha não viraliza</h3><p style="font-size:11.3px;color:var(--tinta2)">A arte da Black Friday, com preço, fez 5.730. Oferta funciona melhor em vídeo, com o dono mostrando o produto. A arte fica para os stories.</p></div>
+        <div class="card" style="background:var(--cafe);color:var(--creme)"><h3 style="color:var(--queijo)">O que fazer com isso</h3><p style="font-size:11.3px;color:rgba(255,246,229,.88)">Transformar a chegada de mercadoria em série: <b style="color:#fff">“Chegou do interior”</b>, toda semana, com o mesmo começo e a mesma capa (pág. 13).</p></div>
+      </div>
+    </div>
+  </div>
+  <footer class="pe"><span>Fonte: prints do perfil, dezembro de 2026</span><span>4</span></footer>
+</section>
+
+<!-- 5 · REFERÊNCIA -->
+<section class="pg">
+  <header class="cab"><span>Matuto do Queijo · Diagnóstico e rebrand</span><span><b>04</b>Referência</span></header>
+  <div class="in">
+    <p class="k">04 · Referência: @flatpaivahome</p>
+    <h2>Copiar o método,<br><em>não a cara.</em></h2>
+    <p class="lead">O perfil de referência é de outro ramo (hospedagem), mas resolve bem o topo do perfil: <b>quem chega entende o que é, vê o que comprar agora e tem um botão para falar.</b></p>
+    <div style="display:flex;gap:28px;margin-top:20px">
+      <img class="foto" src="img/pdf/referencia.jpg" alt="Print do perfil de referência" style="width:252px;height:477px;object-fit:cover;object-position:top">
+      <div style="flex:1">
+        <ol class="n" style="font-size:11.8px;line-height:1.45;color:var(--tinta2)">
+          <li><b style="color:var(--tinta)">Destaques todos iguais.</b> Mesma cor, mesmo ícone, nome curto e inteiro (Flat, Clientes, Parcerias, Vista). Parece empresa.</li>
+          <li><b style="color:var(--tinta)">Bio em 4 linhas de benefício.</b> Cada linha com um emoji, e a última é a chamada: “Faça sua reserva agora 👇”.</li>
+          <li><b style="color:var(--tinta)">Link direto para o WhatsApp.</b> O toque no link vira conversa, sem passos no meio.</li>
+          <li><b style="color:var(--tinta)">Fixados vendem.</b> Os posts fixados são ofertas com data e preço (Réveillon, Natal R$ 300). Quem chega vê o que comprar agora.</li>
+          <li><b style="color:var(--tinta)">Nome diz o que é.</b> “Paiva Home Stay”: marca e categoria no mesmo campo.</li>
+        </ol>
+        <div class="card" style="margin-top:12px">
+          <h3>O que fica só do Matuto</h3>
+          <p style="font-size:11.4px;color:var(--tinta2)">Nada de azul-marinho e dourado de hotel. O Matuto tem cor própria (café, queijo e brasa) e uma vantagem que a referência não tem: <b>o dono em cena</b>, que é o que dá visualização.</p>
+        </div>
+      </div>
+    </div>
+    <table style="margin-top:22px">
+      <thead><tr><th style="width:17%">Item</th><th style="width:27%">Matuto hoje</th><th style="width:27%">Referência</th><th>Proposta para o Matuto</th></tr></thead>
+      <tbody>
+        <tr><td><b>Nome</b></td><td>Barraca do Queijo 🧀</td><td>Paiva Home Stay 🌴</td><td>Matuto do Queijo | Coalho</td></tr>
+        <tr><td><b>Bio</b></td><td>Lema, horários, endereço cortado</td><td>4 benefícios + chamada</td><td>O que vende, onde, quando, como pedir</td></tr>
+        <tr><td><b>Link</b></td><td>Apple Maps</td><td>WhatsApp (wa.me)</td><td>Site com WhatsApp, produtos e mapa</td></tr>
+        <tr><td><b>Destaques</b></td><td>4, fotos soltas, nomes cortados</td><td>4, todos no mesmo padrão</td><td>9 capas no padrão do sol de queijo</td></tr>
+        <tr><td><b>Fixados</b></td><td>1 (o logo)</td><td>3 ofertas com preço e data</td><td>Painel de 3 posts que formam uma cena</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <footer class="pe"><span>Fonte: print público do perfil @flatpaivahome, dezembro de 2026</span><span>5</span></footer>
+</section>
+
+<!-- 6 · SWOT -->
+<section class="pg">
+  <header class="cab"><span>Matuto do Queijo · Diagnóstico e rebrand</span><span><b>05</b>Análise SWOT</span></header>
+  <div class="in">
+    <p class="k">05 · Análise SWOT</p>
+    <h2>Forças, fraquezas,<br><em>oportunidades e ameaças.</em></h2>
+    <div class="swot" style="margin-top:18px">
+      <div class="q s"><span class="letra">S</span><h3>Forças</h3><p class="tipo">Interno · a favor</p>
+        <ul class="l fo">
+          <li>Produto do sertão com história: o “matuto” que traz do interior.</li>
+          <li>O dono funciona em vídeo: os reels com ele e o produto na mão são os mais vistos.</li>
+          <li>Alcance alto para o tamanho: 589,9 mil visualizações em 30 dias com 7 mil seguidores.</li>
+          <li>Ponto fixo numa avenida de Barra de Jangada, aberto 6 dias por semana.</li>
+          <li>Mix que vira cesta: queijos, carne de sol, linguiça, manteiga e bolo.</li>
+          <li>Aceita todos os cartões.</li>
+        </ul></div>
+      <div class="q w"><span class="letra">W</span><h3>Fraquezas</h3><p class="tipo">Interno · contra</p>
+        <ul class="l br">
+          <li>Dois nomes para a mesma marca (Barraca do Queijo e Matuto do Queijo) e um @ com zero no lugar do “o”.</li>
+          <li>Bio e link não levam a pedido: sem WhatsApp, sem produtos, sem preço.</li>
+          <li>Visual sem padrão: destaques, capas e artes, cada um de um jeito.</li>
+          <li>Histórico curto (26 posts) e alcance que depende de poucos vídeos.</li>
+          <li>Preço quase nunca aparece no perfil (só na arte da Black Friday).</li>
+        </ul></div>
+      <div class="q o"><span class="letra">O</span><h3>Oportunidades</h3><p class="tipo">Externo · a favor</p>
+        <ul class="l">
+          <li>Natal e Réveillon agora: tábua de queijos e kit presente por encomenda.</li>
+          <li>Verão e Carnaval (6 a 9 de fevereiro de 2027): churrasco, praia, coalho no espeto.</li>
+          <li>São João em junho: a época mais forte da comida do sertão.</li>
+          <li>Busca local: Perfil da Empresa no Google e nome pesquisável no Instagram.</li>
+          <li>Parcerias com barracas de praia, restaurantes e churrasqueiros do litoral sul.</li>
+        </ul></div>
+      <div class="q t"><span class="letra">T</span><h3>Ameaças</h3><p class="tipo">Externo · contra</p>
+        <ul class="l" style="--x:0">
+          <li>Supermercados e atacarejos com queijo industrial mais barato.</li>
+          <li>Outras barracas e feiras com produto parecido, disputando no preço.</li>
+          <li>Alcance instável: um viral não se repete sozinho.</li>
+          <li>Perfil falso usando o nome e pedindo Pix. O @ com zero facilita a confusão.</li>
+          <li>Produto perecível: calor e transporte pedem cuidado com conservação e procedência.</li>
+        </ul></div>
+    </div>
+    <p class="k" style="margin:20px 0 0">Como usar a SWOT</p>
+    <div class="cruz">
+      <div><b>Força + oportunidade · atacar</b>Dono em cena + datas fortes: a série “Chegou do interior” anuncia os kits de Natal, verão e São João.</div>
+      <div><b>Fraqueza + oportunidade · corrigir</b>Sem caminho de pedido + busca local: site com WhatsApp no link da bio e Perfil da Empresa no Google.</div>
+      <div><b>Força + ameaça · defender</b>Procedência contra preço baixo: mostrar de onde vem, quem faz e o preço do dia, sem esconder.</div>
+      <div><b>Fraqueza + ameaça · proteger</b>@ com zero + golpe: avisar que o único WhatsApp é o do site e, se der, registrar @matutodoqueijo.</div>
+    </div>
+  </div>
+  <footer class="pe"><span>Matuto do Queijo · Dezembro de 2026</span><span>6</span></footer>
+</section>
+
+<!-- 7 · NOTA POR ÁREA -->
+<section class="pg">
+  <header class="cab"><span>Matuto do Queijo · Diagnóstico e rebrand</span><span><b>06</b>Nota por área</span></header>
+  <div class="in">
+    <p class="k">06 · Nota por área</p>
+    <h2>Onde está forte,<br>onde <em>está perdendo venda.</em></h2>
+    <p class="lead">Cada parte do perfil avaliada pelo que ela faz pela venda. A nota vem escrita e com um símbolo, para ler também em impressão preto e branco.</p>
+    <table style="margin-top:20px">
+      <thead><tr><th style="width:19%">Área</th><th style="width:32%">Como está</th><th style="width:13%">Nota</th><th>O que fazer</th></tr></thead>
+      <tbody>
+        <tr><td><b>Caminho até o pedido</b></td><td>Não existe: nem WhatsApp, nem lista de produtos</td><td><span class="st critico"><i></i>Crítico</span></td><td>Site com sacola que monta a mensagem pronta para o WhatsApp</td></tr>
+        <tr><td><b>Link da bio</b></td><td>Apple Maps</td><td><span class="st critico"><i></i>Crítico</span></td><td>Link do site (ou wa.me com mensagem pronta até o site subir)</td></tr>
+        <tr><td><b>Nome do perfil</b></td><td>“Barraca do Queijo”, diferente do logo</td><td><span class="st fraco"><i></i>Fraco</span></td><td>“Matuto do Queijo | Coalho”</td></tr>
+        <tr><td><b>Categoria</b></td><td>Empreendedor(a)</td><td><span class="st fraco"><i></i>Fraco</span></td><td>Loja de queijos (ou Loja de alimentos)</td></tr>
+        <tr><td><b>Bio</b></td><td>Lema na primeira linha, endereço cortado</td><td><span class="st fraco"><i></i>Fraco</span></td><td>4 linhas: o que vende, onde, quando, como pedir</td></tr>
+        <tr><td><b>Destaques</b></td><td>4 capas soltas, nomes cortados</td><td><span class="st fraco"><i></i>Fraco</span></td><td>9 capas no padrão, nomes de até 9 letras</td></tr>
+        <tr><td><b>Posts fixados</b></td><td>Só o logo</td><td><span class="st fraco"><i></i>Fraco</span></td><td>Painel de 3 posts: marca, produtos, endereço</td></tr>
+        <tr><td><b>@ (usuário)</b></td><td>matutodoqueij0, com zero</td><td><span class="st medio"><i></i>Médio</span></td><td>Ver se @matutodoqueijo está livre</td></tr>
+        <tr><td><b>Foto de perfil</b></td><td>Logo cortado no círculo</td><td><span class="st medio"><i></i>Médio</span></td><td>Logo inteiro, centralizado, sobre o pôr do sol</td></tr>
+        <tr><td><b>Capas da grade</b></td><td>Cada reel de um jeito</td><td><span class="st medio"><i></i>Médio</span></td><td>Capa padrão por série, título no centro (3:4)</td></tr>
+        <tr><td><b>Reels</b></td><td>Dono + produto: até 270 mil</td><td><span class="st forte"><i></i>Forte</span></td><td>Virar série semanal com o mesmo começo</td></tr>
+        <tr><td><b>Alcance</b></td><td>589,9 mil visualizações em 30 dias</td><td><span class="st forte"><i></i>Forte</span></td><td>Converter: link, fixados e destaques que vendem</td></tr>
+        <tr><td><b>Stories</b></td><td>Não aparecem nos prints</td><td><span class="st sem"><i></i>Sem dados</span></td><td>Preço do dia e chegada, todo dia</td></tr>
+      </tbody>
+    </table>
+    <div style="display:flex;gap:18px;margin-top:14px" class="mini">
+      <span class="st critico"><i></i>Crítico: perde venda hoje</span><span class="st fraco"><i></i>Fraco: atrapalha</span><span class="st medio"><i></i>Médio: dá para melhorar</span><span class="st forte"><i></i>Forte: manter</span>
+    </div>
+    <div class="faixa-escura" style="margin-top:22px">
+      <p class="k" style="color:var(--queijo2);margin-bottom:8px">Leitura</p>
+      <p style="font-size:12.5px;line-height:1.55;color:rgba(255,246,229,.9)">Os dois pontos <b>críticos</b> se resolvem juntos: o site novo no link da bio cria o caminho até o pedido. Os <b>fracos</b> se resolvem com os textos e as artes desta entrega, sem custo. O que já é <b>forte</b> (reels e alcance) só precisa de constância: série semanal e capa padrão.</p>
+    </div>
+  </div>
+  <footer class="pe"><span>Matuto do Queijo · Dezembro de 2026</span><span>7</span></footer>
+</section>
+
+<!-- 8 · PLANO DE AÇÃO -->
+<section class="pg">
+  <header class="cab"><span>Matuto do Queijo · Diagnóstico e rebrand</span><span><b>07</b>Plano de ação</span></header>
+  <div class="in">
+    <p class="k">07 · Plano de ação</p>
+    <h2>Hoje, esta semana<br><em>e os próximos 30 dias.</em></h2>
+    <p class="lead">A ordem importa: primeiro o que faz quem chega entender e pedir. Depois, o conteúdo que traz gente nova. Tudo o que precisa de arte já está pronto nesta entrega.</p>
+    <div class="g3" style="margin-top:22px;align-items:start">
+      <div class="fase f1"><p class="tag">Passo 1</p><h3>Hoje</h3><p class="tempo">Cerca de 30 minutos, no celular</p>
+        <ul class="chk">
+          <li>Nome: <b>Matuto do Queijo | Coalho</b></li>
+          <li>Categoria: <b>Loja de queijos</b></li>
+          <li>Colar a bio nova (pág. 10)</li>
+          <li>Trocar a foto de perfil</li>
+          <li>Link da bio: site, ou WhatsApp com mensagem pronta</li>
+          <li>Ver se o @matutodoqueijo (com “o”) está livre</li>
+        </ul></div>
+      <div class="fase"><p class="tag">Passo 2</p><h3>Esta semana</h3><p class="tempo">Algumas horas, espalhadas</p>
+        <ul class="chk">
+          <li>Subir os 9 destaques com as capas novas</li>
+          <li>Postar e fixar os 3 posts (ordem 3, 2, 1)</li>
+          <li>Publicar o site com o número do WhatsApp</li>
+          <li>Anunciar encomendas de Natal e Réveillon, com prazo</li>
+          <li>Criar ou atualizar o Perfil da Empresa no Google</li>
+          <li>Gravar o 1º episódio de “Chegou do interior”</li>
+        </ul></div>
+      <div class="fase"><p class="tag">Passo 3</p><h3>30 dias</h3><p class="tempo">Rotina</p>
+        <ul class="chk">
+          <li>3 reels por semana e stories todo dia</li>
+          <li>Capa padrão em todo reel</li>
+          <li>Séries fixas: Chegou do interior, Prova na barraca, Na brasa</li>
+          <li>Toda sexta: preço do dia e caixa de perguntas para o fim de semana</li>
+          <li>Anotar os pedidos que chegam com “(Vim pelo site)”</li>
+          <li>Revisão no dia 30: repetir o que trouxe pedido</li>
+        </ul></div>
+    </div>
+    <div class="card" style="margin-top:22px;display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:center">
+      <p style="font:400 26px/1 'Anton';text-transform:uppercase;color:var(--tinta)">Natal é <span class="em" style="font-size:28px">agora.</span></p>
+      <p style="font-size:12px;color:var(--tinta2)">Faltam duas semanas para o Natal. Vale abrir já as encomendas de tábua de queijos e kit presente (coalho, manteiga, furadinho, castanha e bolo), com um prazo claro nos stories, por exemplo até o dia 23. Os kits e os preços dependem do que a barraca consegue montar: confirmar antes de anunciar.</p>
+    </div>
+    <p class="k" style="margin:24px 0 10px">Já está pronto nesta entrega</p>
+    <div class="pronto">
+      <div><img src="img/pdf/avatar.jpg" alt="" style="border-radius:50%"><span><b>Foto de perfil</b>pasta avatar</span></div>
+      <div><img src="img/pdf/d-03.jpg" alt="" style="border-radius:50%"><span><b>9 destaques</b>pasta destaques</span></div>
+      <div><img src="img/pdf/fixado-1.jpg" alt="" style="object-position:top"><span><b>3 posts fixados</b>pasta fixados</span></div>
+      <div><img src="img/pdf/site-1.jpg" alt="" style="object-position:top"><span><b>Site</b>pronto para publicar</span></div>
+    </div>
+  </div>
+  <footer class="pe"><span>Matuto do Queijo · Dezembro de 2026</span><span>8</span></footer>
+</section>
+
+<!-- 9 · REBRAND: CONCEITO -->
+<section class="pg">
+  <header class="cab"><span>Matuto do Queijo · Diagnóstico e rebrand</span><span><b>08</b>Rebrand</span></header>
+  <div class="in">
+    <p class="k">08 · Rebrand · Conceito</p>
+    <h2>O sol do sertão<br>é <em>de queijo.</em></h2>
+    <p class="lead">O logo já conta a história: vacas pastando na frente de uma fatia de queijo. O rebrand tira essa cena do carimbo e faz dela uma paisagem com fotos reais: <b>vacas de verdade no pôr do sol, na frente de um sol feito de queijo furadinho.</b> A mesma cena aparece em tudo, e quem vê uma peça reconhece as outras.</p>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;padding:22px 26px 16px;background:var(--papel);border-radius:16px">
+      <div class="toque"><img src="img/pdf/avatar.jpg" alt="" style="width:112px;height:112px;border-radius:50%"><b>Foto de perfil</b>logo inteiro no pôr do sol</div>
+      <div class="toque"><img src="img/pdf/destaque-inteiro.jpg" alt="" style="width:104px;height:185px;border-radius:10px"><b>Destaques</b>sol + produto em adesivo</div>
+      <div class="toque"><img src="img/pdf/fixado-1.jpg" alt="" style="width:139px;height:185px;border-radius:6px"><b>Posts fixados</b>um panorama em 3 partes</div>
+      <div class="toque"><div class="cel" style="width:92px"><img src="img/pdf/site-1.jpg" alt=""></div><b>Site</b>o sol se põe ao rolar</div>
+    </div>
+    <p class="k" style="margin:22px 0 10px">Paleta</p>
+    <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:8px">
+      <div class="sw"><i style="background:#4A2A17"></i><div><b>Café</b>#4A2A17<br>fundo, texto</div></div>
+      <div class="sw"><i style="background:#140B07"></i><div><b>Noite</b>#140B07<br>fundo escuro</div></div>
+      <div class="sw"><i style="background:#F2C14E"></i><div><b>Queijo</b>#F2C14E<br>destaque</div></div>
+      <div class="sw"><i style="background:#D99A2B"></i><div><b>Dourado</b>#D99A2B<br>brilho, linhas</div></div>
+      <div class="sw"><i style="background:#FFF6E5;border-bottom:1px solid var(--linha)"></i><div><b>Creme</b>#FFF6E5<br>fundo claro</div></div>
+      <div class="sw"><i style="background:#E2572B"></i><div><b>Brasa</b>#E2572B<br>chamada, preço</div></div>
+      <div class="sw"><i style="background:#7BA644"></i><div><b>Folha</b>#7BA644<br>detalhe</div></div>
+      <div class="sw"><i style="background:#148A3F"></i><div><b>WhatsApp</b>#148A3F<br>só no botão</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:20px">
+      <div>
+        <p class="k" style="margin-bottom:2px">Letras</p>
+        <div class="tipo-l"><span>Anton · títulos</span><b style="font:400 26px/1 'Anton';text-transform:uppercase">Queijo coalho</b></div>
+        <div class="tipo-l"><span>Fraunces itálico · a palavra que tempera</span><b style="font:700 25px/1 'Fraunces';font-style:italic;color:var(--brasa)">de queijo.</b></div>
+        <div class="tipo-l" style="border:0"><span>DM Sans · texto, preço, horário</span><b style="font:500 15px/1.3 'DM Sans'">Ter a sáb, 8h às 19h</b></div>
+      </div>
+      <div>
+        <p class="k" style="margin-bottom:10px">Regras</p>
+        <ul class="l" style="font-size:11.4px;line-height:1.4;color:var(--tinta2)">
+          <li>Foto real de produto, sempre.</li>
+          <li>Produto recortado com contorno branco, como adesivo.</li>
+          <li>Uma palavra em itálico por título, em amarelo ou brasa.</li>
+          <li>Fundo café ou pôr do sol, nunca branco chapado.</li>
+          <li>Verde só no botão do WhatsApp.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="pe"><span>Matuto do Queijo · Dezembro de 2026</span><span>9</span></footer>
+</section>
+
+<!-- 10 · PERFIL NOVO -->
+<section class="pg">
+  <header class="cab"><span>Matuto do Queijo · Diagnóstico e rebrand</span><span><b>09</b>Perfil novo</span></header>
+  <div class="in">
+    <p class="k">09 · Perfil novo</p>
+    <h2>O topo do perfil,<br><em>pronto para copiar.</em></h2>
+    <div style="display:flex;gap:30px;margin-top:22px;align-items:flex-start">
+      <div>
+        <div class="ig">
+          <div class="ig-top">matutodoqueij0</div>
+          <div class="ig-head">
+            <div class="ig-av"><img src="img/pdf/avatar.jpg" alt=""></div>
+            <div><p class="ig-nome">Matuto do Queijo | Coalho</p>
+              <div class="ig-n"><span><b>26</b>posts</span><span><b>7.063</b>seguidores</span><span><b>261</b>seguindo</span></div></div>
+          </div>
+          <p class="ig-cat">Loja de queijos</p>
+          <p class="ig-bio">🧀 Queijo coalho, manteiga e carne de sol do sertão<br>📍 Av. Criciúma, 776 · Barra de Jangada<br>🕗 Ter–Sáb 8h–19h · Dom 7h–12h<br>👇 Peça no WhatsApp</p>
+          <p class="ig-link">🔗 <span>link do site</span></p>
+          <div class="ig-btns"><span>Seguir</span><span>Mensagem</span><span>Contato</span></div>
+          <div class="ig-dest">
+            <div><img src="img/pdf/d-01.jpg" alt="">Preços</div><div><img src="img/pdf/d-02.jpg" alt="">Queijos</div><div><img src="img/pdf/d-03.jpg" alt="">Coalho</div><div><img src="img/pdf/d-04.jpg" alt="">Carnes</div><div><img src="img/pdf/d-05.jpg" alt="">Manteiga</div>
+          </div>
+          <div class="ig-grade">
+            <div><img src="img/pdf/fixado-1.jpg" alt=""><svg width="13" height="13" viewBox="0 0 24 24"><path fill="#fff" d="M16 3l5 5-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg></div>
+            <div><img src="img/pdf/fixado-2.jpg" alt=""><svg width="13" height="13" viewBox="0 0 24 24"><path fill="#fff" d="M16 3l5 5-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg></div>
+            <div><img src="img/pdf/fixado-3.jpg" alt=""><svg width="13" height="13" viewBox="0 0 24 24"><path fill="#fff" d="M16 3l5 5-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg></div>
+          </div>
+        </div>
+        <p class="mini" style="margin-top:8px;width:300px">Simulação. Números de hoje; o @ fica como está até confirmar.</p>
+      </div>
+      <div style="flex:1">
+        <div class="spec"><p class="k">Nome · o campo que a busca lê</p><p class="val">Matuto do Queijo | Coalho</p><p>25 caracteres. Junta a marca com a palavra que as pessoas buscam. A maioria dos guias aponta limite de 30 caracteres, e o Instagram só deixa trocar o nome 2 vezes em 14 dias: confira antes de salvar.</p></div>
+        <div class="spec"><p class="k">Categoria</p><p class="val">Loja de queijos</p><p>Se não aparecer na lista, use “Loja de alimentos”.</p></div>
+        <div class="spec"><p class="k">Bio · 138 de 150 caracteres</p>
+          <div class="bio-box">🧀 Queijo coalho, manteiga e carne de sol do sertão<br>📍 Av. Criciúma, 776 · Barra de Jangada<br>🕗 Ter–Sáb 8h–19h · Dom 7h–12h<br>👇 Peça no WhatsApp</div>
+          <p>O lema “A porta que Deus abre ninguém fecha” continua: vai para a legenda do post fixado 1 e para o rodapé do site.</p></div>
+        <div class="spec"><p class="k">Link</p><p class="val">O site (tem WhatsApp, produtos e mapa)</p><p>Até o site subir: link do WhatsApp (wa.me) com a mensagem pronta. Nos contatos do perfil profissional, cadastre o WhatsApp e o endereço.</p></div>
+        <div class="spec" style="border:0"><p class="k">Foto e @</p><p>Foto nova: o logo inteiro, centralizado, sobre o pôr do sol (arquivo <b>avatar/foto-de-perfil.png</b>). O @ tem um zero no lugar do “o” (matutodoqueij0). Se @matutodoqueijo estiver livre, vale trocar: é o que as pessoas digitam.</p></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <p class="k" style="margin-bottom:10px">Onde trocar, no celular</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px 22px;font-size:11.4px;line-height:1.42;color:var(--tinta2)">
+        <p><b style="color:var(--tinta)">1.</b> Perfil → <b style="color:var(--tinta)">Editar perfil</b>.</p>
+        <p><b style="color:var(--tinta)">2.</b> Nome e bio: colar os textos acima. As quebras de linha funcionam.</p>
+        <p><b style="color:var(--tinta)">3.</b> Links: adicionar o link do site, com o título “Peça pelo WhatsApp”.</p>
+        <p><b style="color:var(--tinta)">4.</b> Categoria: na mesma tela, na parte do perfil profissional.</p>
+        <p><b style="color:var(--tinta)">5.</b> Foto: “Editar foto” e escolher foto-de-perfil.png.</p>
+        <p><b style="color:var(--tinta)">6.</b> Conferir no perfil, pelo celular de outra pessoa.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="pe"><span>Matuto do Queijo · Dezembro de 2026</span><span>10</span></footer>
+</section>
+
+<!-- 11 · DESTAQUES -->
+<section class="pg">
+  <header class="cab"><span>Matuto do Queijo · Diagnóstico e rebrand</span><span><b>10</b>Destaques</span></header>
+  <div class="in">
+    <p class="k">10 · Destaques</p>
+    <h2>Nove capas,<br><em>uma vitrine.</em></h2>
+    <p class="lead">Cada capa tem o sol de queijo ao fundo e um produto real na frente. Os arquivos estão em <b>destaques/01 a 09</b> (1080 × 1920). Ao subir, o Instagram pede o enquadramento: deixe o produto no centro do círculo.</p>
+    <img class="foto" src="img/pdf/destaques-previa.jpg" alt="Prévia das 9 capas de destaque no perfil" style="width:682px;margin-top:18px;background:#fff;padding:16px 10px 8px">
+    <table style="margin-top:18px">
+      <thead><tr><th style="width:16%">Destaque</th><th style="width:56%">O que colocar</th><th>Quando atualizar</th></tr></thead>
+      <tbody>
+        <tr><td><b>Preços</b></td><td>Foto da placa de preços do dia e o que acabou</td><td>Sempre que mudar</td></tr>
+        <tr><td><b>Queijos</b></td><td>Coalho, manteiga e furadinho: foto e para que serve cada um</td><td>A cada lote novo</td></tr>
+        <tr><td><b>Coalho</b></td><td>Na brasa: espeto, ponto certo, clientes assando</td><td>Toda semana</td></tr>
+        <tr><td><b>Carnes</b></td><td>Carne de sol e linguiça artesanal</td><td>Quando chegar</td></tr>
+        <tr><td><b>Manteiga</b></td><td>Manteiga (pote de 200 g) e onde usar: cuscuz, macaxeira, pão</td><td>Todo mês</td></tr>
+        <tr><td><b>Bolos</b></td><td>Bolos do dia, em fatia e inteiros</td><td>Toda semana</td></tr>
+        <tr><td><b>Castanha</b></td><td>Castanha, amendoim e bolacha</td><td>Todo mês</td></tr>
+        <tr><td><b>Clientes</b></td><td>Prova na barraca, marcações e depoimentos (só de quem autorizar)</td><td>Toda semana</td></tr>
+        <tr><td><b>Onde fica</b></td><td>Vídeo do caminho, fachada, horário e cartões</td><td>Quando algo mudar</td></tr>
+      </tbody>
+    </table>
+    <p class="mini" style="margin-top:10px">Nomes com até 9 letras e sem emoji: assim não cortam no perfil, como hoje acontece com “Carne de so…”.</p>
+  </div>
+  <footer class="pe"><span>Matuto do Queijo · Dezembro de 2026</span><span>11</span></footer>
+</section>
+
+<!-- 12 · FIXADOS -->
+<section class="pg">
+  <header class="cab"><span>Matuto do Queijo · Diagnóstico e rebrand</span><span><b>11</b>Posts fixados</span></header>
+  <div class="in">
+    <p class="k">11 · Posts fixados</p>
+    <h2>Três posts,<br><em>um pôr do sol.</em></h2>
+    <p class="lead">Os 3 fixados formam uma cena só: o sol de queijo atravessa os três quadros. O primeiro apresenta a marca, o do meio mostra os produtos e o último diz onde fica e como pedir.</p>
+    <img class="foto" src="img/pdf/grade-nova.jpg" alt="Prévia dos 3 posts fixados na grade" style="width:682px;margin-top:20px">
+    <div class="g4" style="margin-top:16px;gap:10px">
+      <div class="card" style="padding:12px 14px"><p class="k" style="margin-bottom:6px">1 · Formato</p><p style="font-size:11px;line-height:1.4">Post de foto em 3:4 (1080 × 1440), um de cada vez. Não é carrossel.</p></div>
+      <div class="card" style="padding:12px 14px"><p class="k" style="margin-bottom:6px">2 · Postar</p><p style="font-size:11px;line-height:1.4">Primeiro o 3 (Onde estamos), depois o 2, por último o 1.</p></div>
+      <div class="card" style="padding:12px 14px"><p class="k" style="margin-bottom:6px">3 · Fixar</p><p style="font-size:11px;line-height:1.4">Na mesma ordem: 3, 2, 1. O último fixado aparece primeiro.</p></div>
+      <div class="card" style="padding:12px 14px"><p class="k" style="margin-bottom:6px">4 · Conferir</p><p style="font-size:11px;line-height:1.4">O sol tem que continuar de um quadro para o outro.</p></div>
+    </div>
+    <div class="faixa-escura" style="margin-top:14px;display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:center">
+      <p style="font:400 22px/1.02 'Anton';text-transform:uppercase">Por que<br><b>um painel</b></p>
+      <p style="font-size:11.8px;line-height:1.5;color:rgba(255,246,229,.88)">Quem chega por um reel vê primeiro os fixados. Três quadros que se completam mostram uma marca cuidada, e cada um responde a uma pergunta: <b>quem é, o que vende e onde fica.</b> Os posts novos entram abaixo, sem quebrar a cena.</p>
+    </div>
+    <p class="k" style="margin:18px 0 8px">Legendas prontas</p>
+    <div class="g3" style="gap:12px">
+      <div class="borda" style="padding:13px 15px;font-size:11.2px;line-height:1.5;background:#fff"><b>Post 1 · Marca</b><br>O sol do sertão é de queijo. ☀️🧀<br>Queijo coalho, queijo manteiga, furadinho, carne de sol, linguiça artesanal e bolo caseiro: a gente traz do interior e você leva pra casa, aqui em Barra de Jangada.<br>A porta que Deus abre ninguém fecha. 🙏🏼<br>#queijocoalho #carnedesol #barradejangada #jaboatao</div>
+      <div class="borda" style="padding:13px 15px;font-size:11.2px;line-height:1.5;background:#fff"><b>Post 2 · Produtos</b><br>Coalho pra brasa, manteiga pro cuscuz, furadinho pro café, carne de sol e linguiça pro almoço e bolo pra fechar. 🔥<br>Monte seu pedido pelo link da bio: a mensagem já vai pronta pro nosso WhatsApp e a gente separa pra você retirar.<br>#queijomanteiga #produtosdosertao #recife</div>
+      <div class="borda" style="padding:13px 15px;font-size:11.2px;line-height:1.5;background:#fff"><b>Post 3 · Onde estamos</b><br>📍 Av. Criciúma, 776 · Barra de Jangada, Jaboatão dos Guararapes (PE)<br>🕗 Terça a sábado, 8h às 19h<br>🕗 Domingo, 7h às 12h<br>💳 Aceitamos todos os cartões<br>Salva este post e manda pra quem vai fazer o churrasco do fim de semana. 😉</div>
+    </div>
+  </div>
+  <footer class="pe"><span>Matuto do Queijo · Dezembro de 2026</span><span>12</span></footer>
+</section>
+
+<!-- 13 · CONTEÚDO: SÉRIES E RITMO -->
+<section class="pg">
+  <header class="cab"><span>Matuto do Queijo · Diagnóstico e rebrand</span><span><b>12</b>Conteúdo</span></header>
+  <div class="in">
+    <p class="k">12 · Conteúdo · Séries e ritmo</p>
+    <h2>Transformar o viral<br>em <em>série.</em></h2>
+    <p class="lead">O vídeo de 270 mil tinha o dono, a caixa chegando e o produto na mão. Repetir isso toda semana, com o mesmo começo e a mesma capa, faz o público esperar o próximo episódio.</p>
+    <div class="g3" style="margin-top:20px;gap:12px">
+      <div class="pilar top"><p class="tag">Série principal</p><h3>Chegou do interior</h3><p>O dono abre a caixa que chegou do sertão e mostra o que veio, com o preço do dia.</p><p><b style="color:#fff">Começo:</b> “Chegou! Olha o que veio hoje…”. Base: o reel de 270 mil.</p></div>
+      <div class="pilar"><p class="tag">Prova social</p><h3>Prova na barraca</h3><p>Cliente prova e reage. Filmar só quem topar.</p><p><b>Base:</b> o reel de 15 mil.</p></div>
+      <div class="pilar"><p class="tag">Receita</p><h3>Na brasa</h3><p>Como assar o coalho, o ponto certo e o que combina: coalho com goiabada, cuscuz com manteiga, carne de sol acebolada.</p><p><b>Base:</b> queijo com goiabada, 18,1 mil.</p></div>
+      <div class="pilar"><p class="tag">Stories, todo dia</p><h3>Preço do dia</h3><p>Placa de preços, o que chegou e o que acabou. Não precisa ser bonito, precisa ser todo dia.</p></div>
+      <div class="pilar"><p class="tag">Confiança</p><h3>Gente e bastidor</h3><p>A estrada, o fornecedor, a família, o movimento da barraca. É o que separa o Matuto do supermercado.</p></div>
+      <div class="pilar" style="background:var(--papel);border-color:var(--papel)"><p class="tag">Regras do vídeo</p>
+        <ul class="l" style="font-size:10.8px;line-height:1.38;margin-top:8px">
+          <li>Começar na ação: caixa abrindo, faca cortando, queijo chiando.</li>
+          <li>Texto na tela, para quem vê sem som.</li>
+          <li>Terminar com “Pede pelo link da bio”.</li>
+        </ul></div>
+    </div>
+    <p class="k" style="margin:22px 0 10px">Semana-modelo · 3 reels e stories todo dia</p>
+    <div class="semana">
+      <div class="dia off"><b>Seg</b><p>Barraca fechada (a confirmar). Dia de gravar e editar.</p></div>
+      <div class="dia reel"><b>Ter</b><p>Reel: Chegou do interior</p></div>
+      <div class="dia"><b>Qua</b><p>Stories: preço do dia e chegada</p></div>
+      <div class="dia reel"><b>Qui</b><p>Reel: Na brasa, receita para o fim de semana</p></div>
+      <div class="dia"><b>Sex</b><p>Stories: caixa de perguntas “o que vai pro fim de semana?”</p></div>
+      <div class="dia reel"><b>Sáb</b><p>Reel: Prova na barraca</p></div>
+      <div class="dia"><b>Dom</b><p>Stories: aberto até 12h</p></div>
+    </div>
+    <p class="mini" style="margin-top:10px">Stories de todo dia: abriu, chegou, preço do dia, pedido separado, fechou. Repostar nos stories cada reel novo.</p>
+    <p class="k" style="margin:24px 0 10px">Roteiro de um episódio de “Chegou do interior” · até 40 segundos</p>
+    <div class="roteiro">
+      <div><span class="t">0–2 s</span><b>Gancho</b>“Chegou!” e a caixa abrindo. Na tela: CHEGOU DO INTERIOR.</div>
+      <div><span class="t">2–12 s</span><b>Abre e mostra</b>Tira o queijo, corta e mostra por dentro, bem perto.</div>
+      <div><span class="t">12–25 s</span><b>O que veio</b>2 ou 3 produtos, um de cada vez, com o preço do dia na tela.</div>
+      <div><span class="t">25–35 s</span><b>Prova</b>Alguém prova e reage. Pode ser o próprio dono.</div>
+      <div><span class="t">35–40 s</span><b>Chamada</b>“Separa o seu pelo link da bio” e o endereço na tela.</div>
+    </div>
+    <p class="mini" style="margin-top:8px">Gravar na vertical, com luz do dia, perto do produto. Mesmo começo em todo episódio: é isso que faz virar série.</p>
+  </div>
+  <footer class="pe"><span>Matuto do Queijo · Dezembro de 2026</span><span>13</span></footer>
+</section>
+
+<!-- 14 · CAPAS E CALENDÁRIO -->
+<section class="pg">
+  <header class="cab"><span>Matuto do Queijo · Diagnóstico e rebrand</span><span><b>13</b>Capas e calendário</span></header>
+  <div class="in">
+    <p class="k">13 · Capa padrão dos reels</p>
+    <h2>Uma capa por série,<br><em>sempre igual.</em></h2>
+    <div style="display:flex;gap:26px;margin-top:18px;align-items:center">
+      <div class="capas">
+        <div class="cv"><img src="img/pdf/capa-reel-1.jpg" alt=""><div class="veu"></div><span class="selo"></span><p class="t"><em>ep. 01</em>Chegou do interior</p></div>
+        <div class="cv"><img src="img/pdf/capa-reel-2.jpg" alt=""><div class="veu"></div><span class="selo"></span><p class="t"><em>o cliente aprovou</em>Prova na barraca</p></div>
+        <div class="cv"><img src="img/pdf/capa-reel-3.jpg" alt=""><div class="veu"></div><span class="selo"></span><p class="t"><em>receita</em>Coalho na brasa</p></div>
+      </div>
+      <ul class="l" style="font-size:11.4px;line-height:1.42;color:var(--tinta2)">
+        <li>Título em <b>Anton</b>, 2 a 4 palavras, no centro da capa: a grade corta em 3:4.</li>
+        <li>Uma linha em itálico amarelo: episódio, receita, reação.</li>
+        <li>Selo do logo no canto, sempre no mesmo lugar.</li>
+        <li>Foto real do vídeo, com o produto aparecendo.</li>
+      </ul>
+    </div>
+    <p class="mini" style="margin-top:8px">Simulação com fotos dos reels do perfil e de banco de imagem (a terceira).</p>
+    <p class="k" style="margin:26px 0 4px">Calendário · dezembro de 2026 a agosto de 2027</p>
+    <table>
+      <thead><tr><th style="width:15%">Quando</th><th style="width:26%">Data</th><th>Ideia para o Matuto</th></tr></thead>
+      <tbody>
+        <tr><td><b>Dezembro</b></td><td>Natal (25/12) e Réveillon (31/12)</td><td>Tábua de queijos e kit presente por encomenda, com prazo nos stories. Horário de fim de ano fixado nos destaques.</td></tr>
+        <tr><td><b>Jan e fev</b></td><td>Verão</td><td>Coalho no espeto para a praia. Kit churrasco: coalho, linguiça e carne de sol.</td></tr>
+        <tr><td><b>Fevereiro</b></td><td>Carnaval (6 a 9/2/2027)</td><td>Kit churrasco de Carnaval e horário especial avisado antes.</td></tr>
+        <tr><td><b>Março</b></td><td>Semana Santa (Páscoa em 28/3/2027)</td><td>Mesa sem carne vermelha: queijos, manteiga, bolos e castanha.</td></tr>
+        <tr><td><b>Maio</b></td><td>Dia das Mães (9/5/2027)</td><td>Cesta de café da manhã: bolo, queijo manteiga, manteiga e castanha.</td></tr>
+        <tr><td><b>Junho</b></td><td>São João (24/6)</td><td>O mês do sertão: série especial “São João do Matuto”, barraca decorada, kits juninos.</td></tr>
+        <tr><td><b>Agosto</b></td><td>Dia dos Pais (8/8/2027)</td><td>Kit churrasco do pai.</td></tr>
+      </tbody>
+    </table>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin-top:22px">
+      <div class="stories">
+        <div class="story" style="background:linear-gradient(to top,#4A2A17,#D99A2B)">Abriu!<small>Foto da barraca abrindo</small></div>
+        <div class="story" style="background:linear-gradient(to top,#2E190C,#6B3E22)">Chegou<small>A caixa do interior</small></div>
+        <div class="story" style="background:linear-gradient(to top,#A63A17,#E2572B)">Preço do dia<small>A placa da parede</small></div>
+        <div class="story" style="background:linear-gradient(to top,#0F7434,#148A3F)">Separado<small>Pedido pronto para retirar</small></div>
+        <div class="story" style="background:linear-gradient(to top,#140B07,#2E190C)">Fechou<small>Amanhã tem mais</small></div>
+      </div>
+      <div><p class="k" style="margin-bottom:8px">Stories de todo dia</p><p style="font-size:11.6px;line-height:1.45;color:var(--tinta2)">Cinco quadros, sempre na mesma ordem. Não precisa de arte: foto do celular e um texto curto. Quem vê os stories todo dia sabe que a barraca está aberta e o que tem.</p><p class="mini" style="margin-top:6px">Esquema, sem fotos.</p></div>
+    </div>
+  </div>
+  <footer class="pe"><span>Matuto do Queijo · Dezembro de 2026</span><span>14</span></footer>
+</section>
+
+<!-- 15 · SITE -->
+<section class="pg">
+  <header class="cab"><span>Matuto do Queijo · Diagnóstico e rebrand</span><span><b>14</b>Site</span></header>
+  <div class="in">
+    <p class="k">14 · Site para o link da bio</p>
+    <h2>O pôr do sol que<br><em>vira pedido.</em></h2>
+    <p class="lead">Quem toca no link vê o sol de queijo se pôr atrás das vacas enquanto rola a tela. Depois escolhe os produtos, e o site monta a mensagem pronta para o WhatsApp da barraca.</p>
+    <div class="cels" style="margin-top:20px">
+      <div><div class="cel"><img src="img/pdf/site-1.jpg" alt=""></div><p class="cel-l">Abertura</p></div>
+      <div><div class="cel"><img src="img/pdf/site-2.jpg" alt=""></div><p class="cel-l">O sol se põe</p></div>
+      <div><div class="cel"><img src="img/pdf/site-3.jpg" alt=""></div><p class="cel-l">Noite e brasa</p></div>
+      <div><div class="cel"><img src="img/pdf/site-4.jpg" alt=""></div><p class="cel-l">Coalho no espeto</p></div>
+      <div><div class="cel"><img src="img/pdf/site-5.jpg" alt=""></div><p class="cel-l">Produtos e filtro</p></div>
+      <div><div class="cel"><img src="img/pdf/site-6.jpg" alt=""></div><p class="cel-l">Pedido no WhatsApp</p></div>
+    </div>
+    <div style="display:grid;grid-template-columns:330px 1fr;gap:24px;margin-top:20px;align-items:start">
+      <div class="navegador"><div class="barra"><i></i><i></i><i></i></div><img src="img/pdf/site-desktop.jpg" alt="" style="width:100%"></div>
+      <ul class="l" style="font-size:11.4px;line-height:1.42;color:var(--tinta2)">
+        <li><b>Sacola de pedido:</b> a pessoa escolhe, diz se retira ou encomenda, e a mensagem sai pronta, terminando em “(Vim pelo site)”.</li>
+        <li><b>Aberto agora / fechado</b> pelo horário de Recife, com a linha de hoje marcada na tabela.</li>
+        <li><b>Mapa e “Como chegar”</b> abrem no Google Maps, em qualquer celular.</li>
+        <li><b>Leve e feito para o navegador do Instagram:</b> cerca de 2 MB, sem nada para instalar.</li>
+        <li><b>Medição pronta:</b> cliques no WhatsApp, itens na sacola e cliques no mapa.</li>
+      </ul>
+    </div>
+    <div class="card" style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div><h3>Para publicar</h3><p style="font-size:11.2px;color:var(--tinta2)">Colocar o número do WhatsApp no arquivo app.js (CONFIG.whatsapp) e subir a pasta do site no Netlify Drop, na Vercel ou no GitHub Pages. O passo a passo está no README do site.</p></div>
+      <div><h3>Antes de divulgar</h3><p style="font-size:11.2px;color:var(--tinta2)">Algumas fotos de produto são de banco de imagem (Unsplash, com créditos no rodapé). Trocar por fotos da barraca assim que houver.</p></div>
+    </div>
+    <p class="k" style="margin:22px 0 10px">Do reel ao pedido</p>
+    <div class="fluxo">
+      <div><b>Reel</b>alguém vê o vídeo</div><i>→</i>
+      <div><b>Perfil</b>entende o que é</div><i>→</i>
+      <div><b>Link da bio</b>abre o site</div><i>→</i>
+      <div><b>Sacola</b>escolhe os produtos</div><i>→</i>
+      <div class="fim"><b>WhatsApp</b>mensagem pronta</div><i>→</i>
+      <div><b>Barraca</b>separa e entrega</div>
+    </div>
+  </div>
+  <footer class="pe"><span>Matuto do Queijo · Dezembro de 2026</span><span>15</span></footer>
+</section>
+
+<!-- 16 · MEDIR E PRÓXIMOS PASSOS -->
+<section class="pg">
+  <header class="cab"><span>Matuto do Queijo · Diagnóstico e rebrand</span><span><b>15</b>Medir e confirmar</span></header>
+  <div class="in">
+    <p class="k">15 · Como medir</p>
+    <h2>Medir o que<br><em>vira pedido.</em></h2>
+    <p class="lead">Nada de meta inventada. <b>As duas primeiras semanas viram a linha de base;</b> da terceira em diante, a meta é passar a base. A pergunta de todo mês: o que trouxe pedido?</p>
+    <table style="margin-top:18px">
+      <thead><tr><th style="width:30%">Número</th><th style="width:33%">Onde ver</th><th>Por que importa</th></tr></thead>
+      <tbody>
+        <tr><td><b>Toques no link da bio</b></td><td>Painel profissional do Instagram</td><td>Mostra se o topo do perfil leva ao pedido</td></tr>
+        <tr><td><b>Cliques no WhatsApp do site</b></td><td>Evento whatsapp_clique (Google Analytics)</td><td>Intenção de compra</td></tr>
+        <tr><td><b>Conversas com “(Vim pelo site)”</b></td><td>WhatsApp da barraca</td><td>Pedido que veio do Instagram</td></tr>
+        <tr><td><b>Visualizações por série</b></td><td>Painel profissional, aba de conteúdo</td><td>Qual série puxa gente nova</td></tr>
+        <tr><td><b>Salvamentos e compartilhamentos</b></td><td>Estatísticas de cada reel</td><td>Sinal de conteúdo útil (receita, preço)</td></tr>
+        <tr><td><b>Pedidos separados por semana</b></td><td>Caderno ou planilha na barraca</td><td>O número que paga a conta</td></tr>
+      </tbody>
+    </table>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px">
+      <div>
+        <p class="k" style="margin-bottom:10px">Próximos passos</p>
+        <ol class="n" style="font-size:11.6px;line-height:1.42;color:var(--tinta2)">
+          <li>Conversar 10 minutos com o dono e confirmar a lista ao lado.</li>
+          <li>Aplicar nome, categoria, bio, foto e link (hoje).</li>
+          <li>Subir destaques e fixados (esta semana).</li>
+          <li>Publicar o site com o número do WhatsApp.</li>
+          <li>Abrir as encomendas de Natal e gravar o 1º “Chegou do interior”.</li>
+          <li>Revisar os números em 30 dias e ajustar o plano.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <p class="k" style="margin-bottom:6px">Confirmar com o cliente</p>
+        <ul class="chk">
+          <li>Número do WhatsApp da barraca (vai no site e no link)</li>
+          <li>O @ é mesmo matutodoqueij0, com zero? Dá para usar matutodoqueijo?</li>
+          <li>Segunda-feira é fechado?</li>
+          <li>A barraca separa pedido para retirar? (o site e as legendas oferecem)</li>
+          <li>Aceita Pix? Hoje o site fala só de cartões</li>
+          <li>Preços: o site mostra “preço do dia”. Mostrar preço fixo de algum produto?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fecho" style="margin-top:26px">
+      <img src="img/pdf/logo.png" alt="Logo Matuto do Queijo" style="width:110px">
+      <div><p>O sol do sertão é de queijo.<br>Agora o perfil conta essa história.</p><small>Matuto do Queijo · Av. Criciúma, 776 · Barra de Jangada · Jaboatão dos Guararapes (PE)<br>Ter a sáb, 8h às 19h · Domingo, 7h às 12h · Aceita todos os cartões</small></div>
+    </div>
+  </div>
+  <footer class="pe"><span>Matuto do Queijo · Dezembro de 2026</span><span>16</span></footer>
+</section>
+
+<script>
+// Gráfico: barras horizontais, destaque em brasa e o resto em cinza de contexto (dados dos prints)
+(function(){
+  var dados=[
+    ['Chegou mercadoria',270000,'270 mil'],
+    ['Queijo com goiabada',18100,'18,1 mil'],
+    ['Prova na barraca',15000,'15 mil'],
+    ['Bolo cortado',10900,'10,9 mil'],
+    ['R$ 100 em Barra de Jangada',10700,'10,7 mil'],
+    ['Inauguração',7342,'7.342'],
+    ['No carro (1)',6158,'6.158'],
+    ['Black Friday (arte)',5730,'5.730'],
+    ['Rua à noite',5394,'5.394'],
+    ['No carro (2)',4638,'4.638']
+  ];
+  var svg=document.getElementById('grafico'),NS='http://www.w3.org/2000/svg';
+  var W=644,G=168,D=58,topo=6,passo=23,alt=14,maxV=270000,pw=W-G-D;
+  function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;svg.appendChild(e);return e}
+  var base=topo+dados.length*passo;
+  [0,50000,100000,150000,200000,250000].forEach(function(v){
+    var x=G+v/maxV*pw;
+    el('line',{x1:x,x2:x,y1:topo-2,y2:base,stroke:'#EADCC6','stroke-width':1});
+    el('text',{x:x,y:base+16,'text-anchor':v?'middle':'start','font-size':10,fill:'#7B5E48'},v?(v/1000)+' mil':'0');
+  });
+  dados.forEach(function(d,i){
+    var y=topo+i*passo+(passo-alt)/2,w=Math.max(2,d[1]/maxV*pw),r=Math.min(4,w/2),x0=G,x1=G+w;
+    el('text',{x:G-10,y:y+alt/2+4,'text-anchor':'end','font-size':11,'font-weight':i?400:700,fill:'#2E190C'},d[0]);
+    el('path',{d:'M'+x0+' '+y+'H'+(x1-r)+'A'+r+' '+r+' 0 0 1 '+x1+' '+(y+r)+'V'+(y+alt-r)+'A'+r+' '+r+' 0 0 1 '+(x1-r)+' '+(y+alt)+'H'+x0+'Z',fill:i?'#94806C':'#E2572B'});
+    if(i<2) el('text',{x:x1+7,y:y+alt/2+4,'font-size':i?11:12,'font-weight':700,fill:i?'#4A2A17':'#2E190C'},d[2]);
+  });
+  el('line',{x1:G,x2:G,y1:topo-2,y2:base,stroke:'#7B5E48','stroke-width':1});
+  document.getElementById('valores').textContent='Todos os valores: '+dados.map(function(d){return d[0]+' '+d[2]}).join(' · ')+'.';
+})();
+</script>
+</body>
+</html>
