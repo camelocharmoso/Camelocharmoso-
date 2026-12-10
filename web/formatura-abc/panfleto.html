@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panfleto de mesa — Formatura do ABC</title>
+<style>
+@font-face{font-family:Fredoka;src:url(fonts/fredoka.woff2) format("woff2");font-weight:300 700}
+@font-face{font-family:"Gochi Hand";src:url(fonts/gochi.woff2) format("woff2")}
+:root{--azul:#2f68c4;--azul-esc:#1d3f7e;--tinta:#23324f;--verde:#7cbf5a;--amarelo:#f2b632}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Fredoka,system-ui,sans-serif;background:#eef1f6;color:var(--tinta)}
+
+/* peça 10 × 21 cm */
+.panfleto{position:relative;width:100mm;height:210mm;background:#fff;overflow:hidden}
+.topo{position:absolute;left:0;top:0;width:100mm;display:block}
+.rodape{position:absolute;left:0;bottom:0;width:100mm;display:block}
+.texto{position:absolute;left:9mm;right:9mm;top:64mm;bottom:28mm;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;text-align:center;font-size:3.4mm}
+.costura{width:62%;border-top:.5mm dashed var(--azul);opacity:.7;margin:.6em auto}
+h2{font-weight:700;font-size:1.75em;line-height:1.05;color:var(--azul)}
+.intro{font-weight:400;font-size:.98em;line-height:1.3;margin-top:.35em}
+h3{font-weight:700;font-size:.9em;letter-spacing:.12em;text-transform:uppercase;color:var(--azul-esc)}
+ul{list-style:none;text-align:left;display:grid;gap:.5em;width:100%}
+li{position:relative;padding-left:1.35em;font-weight:400;font-size:.98em;line-height:1.3}
+li::before{content:"★";position:absolute;left:0;top:-.08em;color:var(--amarelo);font-size:1.15em}
+.obrigado{font-weight:500;font-size:1.02em;line-height:1.3;color:var(--azul-esc)}
+.assina{font-family:"Gochi Hand",cursive;font-size:2em;line-height:1;color:var(--tinta);margin-top:.15em}
+.bloco{width:100%}
+
+/* tela */
+.painel{max-width:900px;margin:0 auto;padding:24px 16px 12px;display:grid;gap:10px}
+.painel h1{font-size:24px;color:var(--azul-esc)}
+.painel p{font-size:16px;line-height:1.45}
+.painel button{justify-self:start;font:600 17px Fredoka,sans-serif;background:var(--azul);color:#fff;border:0;border-radius:12px;padding:12px 22px;cursor:pointer}
+.tela{display:flex;justify-content:center;padding:12px 16px 40px}
+.tela .panfleto{box-shadow:0 6px 24px rgba(0,0,0,.14);zoom:var(--z,1)}
+@media (max-width:420px){.tela .panfleto{--z:.85}}
+
+/* impressão: uma folha 10×21 por cartão (?a4=1 → 2 por A4) */
+@page{size:100mm 210mm;margin:0}
+@media print{body{background:#fff}.painel{display:none}.tela{padding:0;display:block}.tela .panfleto{box-shadow:none;zoom:1}}
+body.a4 .tela{display:none}
+body.a4 .folha{width:210mm;height:296mm;display:flex;justify-content:center;align-items:center;gap:4mm;background:#fff}
+body.a4 .folha .panfleto{outline:.1mm solid #c8c8c8}
+</style>
+</head>
+<body>
+<div class="painel">
+  <h1>Panfleto de mesa · 10 × 21 cm</h1>
+  <p>Para imprimir, use papel 10×21 cm sem margens. Para imprimir 2 por folha A4, abra com <code>?a4=1</code>.</p>
+  <button onclick="print()">Imprimir / salvar PDF</button>
+</div>
+<div class="tela"></div>
+
+<template id="modelo">
+<div class="panfleto">
+  <img class="topo" src="img/panfleto-topo.jpg" alt="ABC — João Lucas &amp; Elias">
+  <div class="texto">
+    <div class="bloco">
+      <h2>Que bom que você veio!</h2>
+      <p class="intro">Momentos especiais merecem a presença de pessoas extraordinárias, por isso você está aqui.</p>
+    </div>
+    <div class="bloco">
+      <div class="costura"></div>
+      <h3>Se liga nas dicas e divirta-se</h3>
+      <div class="costura"></div>
+    </div>
+    <ul>
+      <li>Hoje é dia de sorrir: só pode chorar se for de alegria.</li>
+      <li>Faça muito barulho quando a gente for chamado, queremos encontrar todo mundo esperando por nós.</li>
+      <li>Tire muitas fotos com a gente para eternizar esse momento.</li>
+      <li>Esquece a dieta! A vida não é um morango, mas pode ser doce, e a mesa está cheia.</li>
+      <li>Aproveite bastante, foi tudo feito com muito amor.</li>
+    </ul>
+    <div class="bloco">
+      <div class="costura"></div>
+      <p class="obrigado">Obrigado pela presença,<br>você faz parte da nossa história.</p>
+      <div class="assina">João Lucas &amp; Elias</div>
+    </div>
+  </div>
+  <img class="rodape" src="img/panfleto-rodape.jpg" alt="">
+</div>
+</template>
+
+<script>
+const modelo = document.getElementById("modelo").innerHTML;
+const q = new URLSearchParams(location.search);
+if (q.has("a4")){
+  document.body.classList.add("a4");
+  const st = document.createElement("style"); st.textContent = "@page{size:A4;margin:0}"; document.head.append(st);
+  const f = document.createElement("div"); f.className = "folha"; f.innerHTML = modelo + modelo;
+  document.body.append(f);
+} else {
+  document.querySelector(".tela").innerHTML = modelo;
+}
+Promise.all(['40px "Gochi Hand"','400 40px Fredoka','500 40px Fredoka','700 40px Fredoka'].map(f => document.fonts.load(f)))
+  .then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))))
+  .then(() => {
+    document.querySelectorAll(".texto").forEach(t => {
+      let s = 3.6; t.style.fontSize = s + "mm";
+      while (t.scrollHeight > t.clientHeight + 1 && s > 2.4){ s -= .05; t.style.fontSize = s + "mm"; }
+    });
+    document.body.dataset.pronto = "1";
+  });
+</script>
+</body>
+</html>
