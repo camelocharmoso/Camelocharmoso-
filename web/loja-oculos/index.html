@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loja de Óculos</title>
+<meta name="description" content="Óculos originais, peças únicas. Pedido direto pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f1ec; --ink:#111; --muted:#6b665e; --line:#dcd6cc;
+    --card:#fff; --accent:#b8893a; --dark:#0f0f0f; --ok:#1f9d55;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+  .topbar{background:var(--dark);color:#e9e3d8;font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:9px 12px}
+  header{position:sticky;top:0;z-index:20;background:rgba(244,241,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hwrap{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:14px 20px}
+  .logo{font-family:"Archivo Narrow";font-weight:700;font-size:26px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+  .search{flex:1;max-width:420px;margin-left:auto;position:relative}
+  .search input{width:100%;padding:11px 14px 11px 38px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:14px}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.5}
+  .cartbtn{position:relative;padding:10px;border-radius:999px;border:1px solid var(--line);background:#fff;display:flex}
+  .badge{position:absolute;top:-4px;right:-4px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;min-width:19px;height:19px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
+  .badge:empty{display:none}
+
+  nav.cats{max-width:1200px;margin:0 auto;display:flex;gap:6px;padding:0 20px 12px;overflow-x:auto;scrollbar-width:none}
+  nav.cats::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:500;background:#fff;transition:.15s}
+  .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .hero{max-width:1200px;margin:22px auto 8px;padding:0 20px}
+  .hero-in{background:var(--dark);color:#f3efe7;border-radius:20px;padding:48px 36px;position:relative;overflow:hidden}
+  .hero h1{font-family:"Archivo Narrow";font-size:clamp(34px,6vw,64px);line-height:.95;text-transform:uppercase;letter-spacing:.01em;max-width:12ch}
+  .hero p{margin-top:14px;color:#b9b2a5;max-width:40ch}
+  .hero .tags{display:flex;gap:18px;margin-top:22px;font-size:13px;color:#d8cfbf;flex-wrap:wrap}
+  .hero .tags span::before{content:"— ";color:var(--accent)}
+  .hero svg.deco{position:absolute;right:-30px;bottom:-20px;width:min(52%,460px);opacity:.9}
+
+  main{max-width:1200px;margin:0 auto;padding:18px 20px 60px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 14px}
+  .sec-head h2{font-family:"Archivo Narrow";font-size:22px;text-transform:uppercase;letter-spacing:.04em}
+  .sec-head small{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .card{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #ebe6dd;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 30px -16px rgba(0,0,0,.25)}
+  .ph{aspect-ratio:1;background:#efebe4;position:relative;display:grid;place-items:center}
+  .ph img{width:100%;height:100%;object-fit:cover}
+  .ph svg{width:70%}
+  .tag{position:absolute;top:10px;left:10px;background:#fff;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:5px 8px;border-radius:6px}
+  .tag.u{background:var(--ink);color:#fff}
+  .info{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .info .cat{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+  .info h3{font-size:15px;font-weight:600;line-height:1.3}
+  .price{font-size:20px;font-weight:800;margin-top:auto;padding-top:6px}
+  .parc{font-size:12px;color:var(--muted)}
+  .add{margin-top:10px;background:var(--ink);color:#fff;border-radius:10px;padding:11px;font-weight:600;font-size:14px;transition:.15s}
+  .add:hover{background:#333}
+  .add.in{background:var(--ok)}
+  .card.off{opacity:.5}
+  .empty{padding:50px 0;text-align:center;color:var(--muted)}
+
+  footer{background:var(--dark);color:#bdb5a7;padding:40px 20px;font-size:14px}
+  .fwrap{max-width:1200px;margin:0 auto;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  footer h4{color:#fff;font-family:"Archivo Narrow";text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+  footer a{display:block;margin:4px 0}
+  footer a:hover{color:#fff}
+
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:30;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 24px -6px rgba(0,0,0,.35)}
+
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:50;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+  body.open .overlay{opacity:1;pointer-events:auto}
+  body.open .drawer{transform:none}
+  .dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+  .dh h3{font-family:"Archivo Narrow";text-transform:uppercase;font-size:20px}
+  .items{flex:1;overflow:auto;padding:10px 20px}
+  .it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f0ece5}
+  .it .mini{width:58px;height:58px;border-radius:8px;background:#efebe4;flex-shrink:0;overflow:hidden;display:grid;place-items:center}
+  .it .mini img{width:100%;height:100%;object-fit:cover}
+  .it .mini svg{width:80%}
+  .it .t{flex:1;font-size:14px}
+  .it .t b{display:block;margin-top:3px}
+  .qty{display:flex;align-items:center;gap:8px;font-size:14px}
+  .qty button{width:26px;height:26px;border:1px solid var(--line);border-radius:6px}
+  .df{padding:18px 20px;border-top:1px solid var(--line)}
+  .df .tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin-bottom:12px}
+  .df input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:10px}
+  .send{width:100%;background:#25d366;color:#fff;font-weight:700;padding:14px;border-radius:12px;display:flex;justify-content:center;gap:8px;align-items:center}
+  .send:disabled{opacity:.5;cursor:not-allowed}
+
+  @media (max-width:640px){
+    .hwrap{flex-wrap:wrap}
+    .search{order:3;max-width:none;flex-basis:100%}
+    .logo{font-size:22px}
+    .hero-in{padding:34px 22px 150px}
+    .hero svg.deco{width:80%;right:-20px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .info{padding:10px}.info h3{font-size:13px}.price{font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar" id="topbar"></div>
+
+<header>
+  <div class="hwrap">
+    <a href="#" class="logo" id="logo"></a>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscar produto…" aria-label="Buscar produto">
+    </label>
+    <button class="cartbtn" id="openCart" aria-label="Abrir carrinho">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="badge" id="badge"></span>
+    </button>
+  </div>
+  <nav class="cats" id="cats" aria-label="Categorias"></nav>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <h1>Óculos originais. Peças únicas.</h1>
+    <p>Cada modelo tem uma unidade só. Escolha, monte seu pedido e finalize direto com a gente no WhatsApp.</p>
+    <div class="tags"><span>Originais</span><span>Envio para todo o Brasil</span><span>Pix ou cartão</span></div>
+    <svg class="deco" viewBox="0 0 400 160" fill="none" stroke="#b8893a" stroke-width="3">
+      <path d="M20 60 Q20 40 45 40 H150 Q175 40 172 65 L165 105 Q160 130 130 130 H70 Q35 130 28 100 Z"/>
+      <path d="M380 60 Q380 40 355 40 H250 Q225 40 228 65 L235 105 Q240 130 270 130 H330 Q365 130 372 100 Z"/>
+      <path d="M172 58 Q200 44 228 58"/>
+      <path d="M45 52 L80 52" stroke-opacity=".5"/><path d="M255 52 L290 52" stroke-opacity=".5"/>
+    </svg>
+  </div>
+</section>
+
+<main id="vitrine"></main>
+
+<footer>
+  <div class="fwrap">
+    <div><h4 id="fnome"></h4><p>Óculos originais, peças únicas. Atendimento pelo WhatsApp.</p></div>
+    <div><h4>Como comprar</h4><p>1. Adicione ao carrinho<br>2. Envie o pedido pelo WhatsApp<br>3. Pague via Pix ou cartão</p></div>
+    <div><h4>Contato</h4><a id="fwa" target="_blank" rel="noopener">WhatsApp</a><a id="fig" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+</a>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" aria-label="Carrinho">
+  <div class="dh"><h3>Seu pedido</h3><button id="closeCart" aria-label="Fechar">✕</button></div>
+  <div class="items" id="items"></div>
+  <div class="df">
+    <div class="tot"><span>Total</span><span id="total">R$ 0,00</span></div>
+    <input id="cliente" placeholder="Seu nome (opcional)">
+    <button class="send" id="send">Finalizar pelo WhatsApp</button>
+  </div>
+</aside>
+
+<script src="produtos.js"></script>
+<script>
+  const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+  const preco = p => p.custo + LOJA.margem;
+  const catNome = id => (CATEGORIAS.find(c=>c.id===id)||{}).nome || "";
+  const desenho = `<svg viewBox="0 0 200 80" fill="none" stroke="#9c958a" stroke-width="3"><path d="M10 30Q10 18 24 18H76Q88 18 86 32L82 52Q79 66 64 66H36Q18 66 14 50Z"/><path d="M190 30Q190 18 176 18H124Q112 18 114 32L118 52Q121 66 136 66H164Q182 66 186 50Z"/><path d="M86 28Q100 20 114 28"/></svg>`;
+  const foto = p => p.foto ? `<img src="${p.foto}" alt="${p.nome}" loading="lazy">` : desenho;
+  const wa = txt => `https://wa.me/${LOJA.whatsapp}${txt?`?text=${encodeURIComponent(txt)}`:""}`;
+
+  // textos da loja
+  document.title = `${LOJA.nome} · Óculos originais`;
+  logo.textContent = fnome.textContent = LOJA.nome;
+  topbar.textContent = LOJA.slogan;
+  fwa.href = waFloat.href = wa(`Olá! Vim pelo site da ${LOJA.nome}.`);
+  fig.href = `https://instagram.com/${LOJA.instagram}`; fig.textContent = "@"+LOJA.instagram;
+
+  let filtro = "todos", busca = "";
+  const carrinho = JSON.parse(localStorage.getItem("carrinho-oculos")||"{}");
+  const salvar = () => localStorage.setItem("carrinho-oculos", JSON.stringify(carrinho));
+
+  // menu de categorias
+  cats.innerHTML = [{id:"todos",nome:"Todos"},...CATEGORIAS]
+    .map(c=>`<button class="chip" data-c="${c.id}" aria-pressed="${c.id===filtro}">${c.nome}</button>`).join("");
+  cats.onclick = e => {
+    const b = e.target.closest(".chip"); if(!b) return;
+    filtro = b.dataset.c;
+    cats.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed", x===b));
+    render(); window.scrollTo({top: document.querySelector("main").offsetTop-140, behavior:"smooth"});
+  };
+  q.oninput = () => { busca = q.value.trim().toLowerCase(); render(); };
+
+  function card(p){
+    const no = !!carrinho[p.id];
+    return `<article class="card${p.esgotado?" off":""}">
+      <div class="ph">${foto(p)}${p.esgotado?`<span class="tag">Esgotado</span>`:p.unica?`<span class="tag u">Peça única</span>`:""}</div>
+      <div class="info">
+        <span class="cat">${catNome(p.categoria)}</span>
+        <h3>${p.nome}</h3>
+        <div class="price">${brl(preco(p))}</div>
+        <div class="parc">ou 3x de ${brl(preco(p)/3)} sem juros</div>
+        ${p.esgotado?"":`<button class="add${no?" in":""}" data-id="${p.id}">${no?"✓ No carrinho":"Adicionar"}</button>`}
+      </div></article>`;
+  }
+
+  function render(){
+    const lista = PRODUTOS.filter(p =>
+      (filtro==="todos"||p.categoria===filtro) &&
+      (!busca || p.nome.toLowerCase().includes(busca) || catNome(p.categoria).toLowerCase().includes(busca)));
+    if(!lista.length){ vitrine.innerHTML = `<p class="empty">Nenhum produto encontrado.</p>`; return; }
+    const grupos = filtro==="todos" && !busca ? CATEGORIAS.map(c=>[c, lista.filter(p=>p.categoria===c.id)]).filter(g=>g[1].length)
+                                              : [[{nome: filtro==="todos"?"Resultados":catNome(filtro)}, lista]];
+    vitrine.innerHTML = grupos.map(([c,ps]) =>
+      `<div class="sec-head"><h2>${c.nome}</h2><small>${ps.length} ${ps.length>1?"produtos":"produto"}</small></div>
+       <div class="grid">${ps.map(card).join("")}</div>`).join("");
+  }
+
+  vitrine.onclick = e => {
+    const b = e.target.closest(".add"); if(!b) return;
+    const id = b.dataset.id;
+    if(carrinho[id]) delete carrinho[id]; else carrinho[id] = 1;
+    salvar(); render(); renderCart();
+  };
+
+  function renderCart(){
+    const ids = Object.keys(carrinho).filter(id=>PRODUTOS.some(p=>p.id==id));
+    const n = ids.reduce((s,id)=>s+carrinho[id],0);
+    badge.textContent = n || "";
+    let tot = 0;
+    items.innerHTML = ids.length ? ids.map(id=>{
+      const p = PRODUTOS.find(x=>x.id==id); tot += preco(p)*carrinho[id];
+      return `<div class="it"><div class="mini">${foto(p)}</div>
+        <div class="t">${p.nome}<b>${brl(preco(p))}</b></div>
+        <div class="qty">${p.unica?"":`<button data-d="${id}" data-v="-1">−</button>`}
+          <span>${carrinho[id]}</span>
+          ${p.unica?`<button data-d="${id}" data-v="-1" aria-label="Remover">✕</button>`:`<button data-d="${id}" data-v="1">+</button>`}</div></div>`;
+    }).join("") : `<p class="empty">Seu carrinho está vazio.</p>`;
+    total.textContent = brl(tot);
+    send.disabled = !ids.length;
+  }
+  items.onclick = e => {
+    const b = e.target.closest("[data-d]"); if(!b) return;
+    const id = b.dataset.d; carrinho[id] += +b.dataset.v;
+    if(carrinho[id] <= 0) delete carrinho[id];
+    salvar(); renderCart(); render();
+  };
+
+  send.onclick = () => {
+    const ids = Object.keys(carrinho);
+    let tot = 0;
+    const linhas = ids.map(id=>{ const p = PRODUTOS.find(x=>x.id==id); tot += preco(p)*carrinho[id];
+      return `• ${carrinho[id]}x ${p.nome} — ${brl(preco(p))}`; });
+    const nome = cliente.value.trim();
+    const msg = `Olá! ${nome?`Sou ${nome}. `:""}Quero fazer este pedido pelo site:\n\n${linhas.join("\n")}\n\nTotal: ${brl(tot)}`;
+    window.open(wa(msg), "_blank");
+  };
+
+  const abrir = v => document.body.classList.toggle("open", v);
+  openCart.onclick = () => abrir(true);
+  closeCart.onclick = overlay.onclick = () => abrir(false);
+  document.onkeydown = e => e.key==="Escape" && abrir(false);
+
+  render(); renderCart();
+</script>
+</body>
+</html>
