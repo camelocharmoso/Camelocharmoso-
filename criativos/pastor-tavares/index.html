@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Proposta + Roteiro · Um dia com o Pastor Tavares · House do Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --y:#F5CF47; --k:#0e0e0e; --c:#1b1b1b; --c2:#262626; --mut:#9a9a9a; }
+  body { font-family: 'Poppins', sans-serif; color:#fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width:210mm; height:297mm; position:relative; overflow:hidden; padding:12mm 15mm 18mm; page-break-after:always; }
+  .page:last-child { page-break-after:auto; }
+  .dark { background:var(--k); color:#fff; }
+  .yel { background:var(--y); color:#111; }
+  .logo { display:block; margin:0 auto 4mm; height:12mm; }
+  .pill { display:table; margin:0 auto 4mm; font-size:8.5pt; font-weight:700; letter-spacing:.12em; padding:1.6mm 4.5mm; border-radius:99px; text-transform:uppercase; }
+  .dark .pill { background:var(--y); color:#111; }
+  .yel .pill { background:#111; color:var(--y); }
+  h1 { font-size:24pt; line-height:1.08; font-weight:800; text-align:center; letter-spacing:-.02em; }
+  h1 .hl { color:var(--y); }
+  .yel h1 .hl { color:#111; }
+  .tick { display:inline-block; width:7mm; height:2.2mm; border-radius:2mm; background:var(--y); vertical-align:middle; margin:0 3mm; }
+  .tick.l { transform:rotate(25deg); } .tick.r { transform:rotate(-25deg); }
+  .yel .tick { background:#111; }
+  .sub { text-align:center; font-size:10pt; margin:3.5mm auto 0; max-width:150mm; opacity:.8; }
+  .foot { position:absolute; left:15mm; right:15mm; bottom:9mm; display:flex; justify-content:space-between; font-size:7.5pt; font-weight:700; }
+  .foot span:nth-child(2){ opacity:.55; }
+  .dark .foot span:nth-child(3){ opacity:.55; }
+
+  /* cover */
+  .cover { display:flex; flex-direction:column; padding-top:24mm; }
+  .cover .logo { height:20mm; margin-bottom:10mm; }
+  .cover h1 { font-size:40pt; }
+  .cover .sub { font-size:11.5pt; max-width:140mm; }
+  .glow { position:absolute; left:50%; top:62%; width:240mm; height:160mm; transform:translate(-50%,-50%); background:radial-gradient(ellipse at center, rgba(245,207,71,.22) 0%, rgba(245,207,71,0) 62%); }
+  .bigq { position:relative; margin:20mm auto 0; width:150mm; text-align:center; }
+  .bigq .q { font-size:18pt; font-weight:700; line-height:1.3; }
+  .bigq .q b { color:var(--y); }
+  .bigq .by { margin-top:4mm; font-size:9pt; color:var(--mut); }
+  .infos { position:absolute; left:15mm; right:15mm; bottom:24mm; display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; }
+  .info { background:rgba(40,40,40,.85); border-radius:4mm; padding:4.5mm 5mm; }
+  .info small { display:block; font-size:7.5pt; color:var(--mut); }
+  .info b { display:block; font-size:11pt; margin-top:.5mm; }
+  .info span { font-size:8pt; color:#ccc; }
+
+  /* cards */
+  .card { background:var(--c); border-radius:4mm; padding:5mm 6mm; }
+  .yel .card { background:#111; color:#fff; }
+  .card h3 { color:var(--y); font-size:11.5pt; margin-bottom:2mm; }
+  .card p, .card li { font-size:8.8pt; line-height:1.5; color:#d7d7d7; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:4mm; }
+
+  /* proposta */
+  .deliv { margin-top:8mm; display:grid; grid-template-columns:1fr 1fr 1fr; gap:4mm; }
+  .deliv .card { padding:5.5mm 5mm; }
+  .deliv .n { font-size:24pt; font-weight:800; color:var(--y); line-height:1; }
+  .deliv .t { font-size:11pt; font-weight:700; margin:2mm 0 1.5mm; }
+  .deliv p { font-size:8.5pt; color:#c9c9c9; line-height:1.45; }
+  .price { margin-top:5mm; background:#111; border-radius:5mm; padding:7mm 8mm; display:flex; align-items:center; justify-content:space-between; color:#fff; }
+  .price .l small { font-size:8pt; letter-spacing:.12em; font-weight:700; color:var(--y); }
+  .price .l h2 { font-size:17pt; margin:1mm 0; }
+  .price .l p { font-size:8.8pt; color:#bbb; max-width:95mm; line-height:1.45; }
+  .price .r { text-align:right; }
+  .price .r s { font-size:10pt; color:#888; font-weight:600; }
+  .price .r .v { font-size:38pt; font-weight:800; color:var(--y); line-height:1; }
+  .price .r .e { font-size:8pt; color:#bbb; margin-top:1mm; }
+  .ref { margin-top:4mm; font-size:8pt; line-height:1.5; text-align:center; opacity:.75; }
+  .terms { margin-top:5mm; display:grid; grid-template-columns:1fr 1fr 1fr; gap:4mm; }
+  .terms .card { padding:4.5mm 5mm; }
+  .terms h3 { font-size:10pt; }
+  .terms p { font-size:8.2pt; }
+
+  /* timeline */
+  .tl { margin-top:5mm; }
+  .row { display:grid; grid-template-columns:22mm 1fr; gap:4mm; margin-bottom:1.7mm; }
+  .row .h { background:var(--y); color:#111; font-weight:800; font-size:11pt; border-radius:3mm; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.1; padding:2mm 0; }
+  .row .h small { display:block; font-size:6.5pt; margin-top:.5mm; font-weight:600; }
+  .row .b { background:var(--c); border-radius:3mm; padding:2mm 5mm; }
+  .row .b b { font-size:10pt; }
+  .row .b p { font-size:8pt; color:#bdbdbd; line-height:1.4; margin-top:.5mm; }
+  .row.key .h { background:#fff; }
+  .row.key .b { border:1px solid var(--y); }
+  .tag { display:inline-block; font-size:6.8pt; font-weight:700; letter-spacing:.08em; background:var(--c2); color:var(--y); padding:.6mm 2.2mm; border-radius:99px; margin-left:2mm; vertical-align:middle; text-transform:uppercase; }
+
+  /* roteiro */
+  .acts { margin-top:5mm; display:flex; flex-direction:column; gap:2.2mm; }
+  .act { background:#111; color:#fff; border-radius:4mm; padding:3mm 6mm; display:grid; grid-template-columns:26mm 1fr; gap:5mm; }
+  .act .num { color:var(--y); font-weight:800; font-size:9pt; letter-spacing:.1em; }
+  .act .num b { display:block; font-size:22pt; line-height:1; letter-spacing:0; }
+  .act .num span { display:block; font-size:7.5pt; color:#999; font-weight:500; letter-spacing:0; margin-top:1mm; }
+  .act h4 { font-size:11pt; margin-bottom:1mm; }
+  .act p { font-size:8.1pt; line-height:1.45; color:#cfcfcf; }
+  .act .shots { margin-top:1.5mm; font-size:8pt; color:#fff; }
+  .act .shots em { font-style:normal; color:var(--y); font-weight:600; }
+  .act .fala { margin-top:1.5mm; font-size:8.2pt; color:var(--y); font-style:italic; }
+
+  ol.qs { counter-reset:q; list-style:none; }
+  ol.qs li { counter-increment:q; position:relative; padding-left:8mm; margin-bottom:1.8mm; font-size:8.8pt; line-height:1.4; color:#e2e2e2; }
+  ol.qs li::before { content:counter(q,decimal-leading-zero); position:absolute; left:0; color:var(--y); font-weight:800; font-size:8.5pt; }
+  ul.ck { list-style:none; }
+  ul.ck li { font-size:8.6pt; line-height:1.45; color:#d7d7d7; position:relative; padding-left:5mm; margin-bottom:1.3mm; }
+  ul.ck li::before { content:""; position:absolute; left:0; top:1.6mm; width:2mm; height:2mm; border-radius:50%; background:var(--y); }
+  .warn { border:1.5px solid var(--y); }
+
+  .edit { margin-top:6mm; display:flex; gap:2mm; }
+  .edit div { flex:1; background:#111; color:#fff; border-radius:3mm; padding:3mm 3mm; text-align:center; }
+  .edit div b { display:block; color:var(--y); font-size:8.5pt; }
+  .edit div span { font-size:7.3pt; color:#bbb; line-height:1.35; display:block; margin-top:.8mm; }
+
+  .sign { margin-top:8mm; display:grid; grid-template-columns:1fr 1fr; gap:12mm; }
+  .sign div { border-top:1.5px solid #111; padding-top:2mm; font-size:8.5pt; font-weight:600; text-align:center; }
+  .contact { margin-top:7mm; background:#111; color:#fff; border-radius:5mm; padding:6mm 8mm; display:flex; justify-content:space-between; align-items:center; }
+  .contact small { color:#aaa; font-size:8.5pt; }
+  .contact .tel { font-size:22pt; font-weight:800; color:var(--y); line-height:1.1; }
+  .contact .ig { font-size:9pt; }
+  .contact h3 { font-size:15pt; line-height:1.2; max-width:70mm; }
+  .contact h3 span { color:var(--y); }
+</style>
+</head>
+<body>
+
+<!-- 1 · CAPA -->
+<section class="page dark cover">
+  <div class="glow"></div>
+  <img class="logo" src="logo-white.png" alt="House do Creator">
+  <div class="pill">Proposta + roteiro · Projeto especial</div>
+  <h1><span class="tick l"></span>Um dia com o<span class="tick r"></span><br><span class="hl">Pastor Tavares.</span></h1>
+  <p class="sub">Da primeira xícara de café até a hora de dormir: academia, almoço, quatro horas na hemodiálise e a fé que segura tudo isso. Uma quarta-feira inteira, gravada e editada.</p>
+  <div class="bigq">
+    <div class="q">16 horas de rotina.<br><b>1 história</b> que vale ser contada.</div>
+    <div class="by">Fotografia · captação de vídeo · edição completa</div>
+  </div>
+  <div class="infos">
+    <div class="info"><small>Cliente</small><b>Pastor Tavares</b><span>Documentário de rotina</span></div>
+    <div class="info"><small>Gravação</small><b>Quarta · 16/12</b><span>Encontro às 7h da manhã</span></div>
+    <div class="info"><small>Produção</small><b>Ryan Coimbra</b><span>CEO · House do Creator</span></div>
+  </div>
+  <div class="foot"><span>HOUSE DO CREATOR</span><span>Proposta + roteiro</span><span>01</span></div>
+</section>
+
+<!-- 2 · PROPOSTA -->
+<section class="page yel">
+  <img class="logo" src="logo-black.png" alt="">
+  <div class="pill">O projeto</div>
+  <h1><span class="tick l"></span>Tudo num pacote<span class="tick r"></span><br>só, preço fechado.</h1>
+  <p class="sub">Eu dedico a quarta-feira inteira a você: acompanho a rotina do começo ao fim, fotografo, filmo e entrego o vídeo pronto para postar.</p>
+
+  <div class="deliv">
+    <div class="card"><div class="n">1</div><div class="t">Diária completa</div><p>Acompanhamento das <b style="color:#fff">7h às 23h</b>: casa, academia, almoço, clínica e noite. Captação de foto e vídeo com áudio de lapela.</p></div>
+    <div class="card"><div class="n">40</div><div class="t">Fotos tratadas</div><p>Retratos e momentos da rotina, tratados em cores, em alta resolução para redes, site e materiais da igreja.</p></div>
+    <div class="card"><div class="n">1</div><div class="t">Vídeo editado</div><p>Mini documentário de <b style="color:#fff">até 10 min</b>, com cortes, legendas, trilha e correção de cor. 1 rodada de ajustes inclusa.</p></div>
+  </div>
+
+  <div class="price">
+    <div class="l">
+      <small>INVESTIMENTO DO PROJETO</small>
+      <h2>Diária + fotos + vídeo editado</h2>
+      <p>Valor especial para este projeto. Deslocamento em Recife e Jaboatão já incluso.</p>
+    </div>
+    <div class="r">
+      <s>R$ 2.400</s>
+      <div class="v">R$ 500</div>
+      <div class="e">economia de R$ 1.900</div>
+    </div>
+  </div>
+  <p class="ref">Valor de referência pelo catálogo House do Creator 2026/27: diária foto + vídeo 8h (R$ 1.700) + diária de edição (R$ 700) = R$ 2.400.<br>Uma jornada de 16 horas, pela tabela de hora, passaria desse valor.</p>
+
+  <div class="terms">
+    <div class="card"><h3>Pagamento</h3><p>R$ 250 de sinal para reservar a quarta-feira e R$ 250 na entrega. Pix ou cartão (com taxa da maquininha).</p></div>
+    <div class="card"><h3>Prazos</h3><p>Fotos em até 5 dias úteis. Vídeo editado em até 7 dias úteis após a gravação.</p></div>
+    <div class="card"><h3>Uso das imagens</h3><p>Liberado nas redes, no site e nos canais da igreja. A House pode usar no portfólio, salvo pedido em contrário.</p></div>
+  </div>
+  <div class="foot"><span>HOUSE DO CREATOR</span><span>Proposta + roteiro</span><span>02</span></div>
+</section>
+
+<!-- 3 · CRONOGRAMA -->
+<section class="page dark">
+  <img class="logo" src="logo-white.png" alt="">
+  <div class="pill">Cronograma da gravação · Quarta-feira</div>
+  <h1><span class="tick l"></span>O dia, hora<span class="tick r"></span><br><span class="hl">por hora.</span></h1>
+  <p class="sub">A rotina é a do Pastor; a câmera só acompanha. Horários das paradas podem mudar alguns minutos sem problema.</p>
+
+  <div class="tl">
+    <div class="row key"><div class="h">07:00</div><div class="b"><b>Encontro na casa do Pastor</b><span class="tag">chegada</span><p>Apresentação do plano do dia, lapela, luz e enquadramentos. Conversa leve para ele se acostumar com a câmera.</p></div></div>
+    <div class="row"><div class="h">07:30</div><div class="b"><b>Café da manhã + entrevista principal</b><span class="tag">entrevista</span><p>Café, oração ou leitura (se fizer parte do dia). A entrevista sentada é gravada aqui, quando ele ainda está descansado.</p></div></div>
+    <div class="row"><div class="h">10:00</div><div class="b"><b>Saída para a academia</b><p>Imagens no carro, conversa espontânea no caminho.</p></div></div>
+    <div class="row"><div class="h" style="flex-direction:column">10:30<small>até 12:30</small></div><div class="b"><b>Academia</b><span class="tag">ação</span><p>Treino, detalhes de esforço, câmera lenta. Pedir autorização da academia antes de filmar.</p></div></div>
+    <div class="row"><div class="h">13:00</div><div class="b"><b>Almoço</b><p>Detalhes do prato e da alimentação controlada. Momento bom para fotos de retrato.</p></div></div>
+    <div class="row"><div class="h">14:00</div><div class="b"><b>Descanso / preparo</b><span class="tag">backup</span><p>Backup dos cartões, troca de baterias, algumas fotos posadas em casa.</p></div></div>
+    <div class="row"><div class="h">15:00</div><div class="b"><b>Indo para a clínica</b><p>A preparação, a bolsa, a saída de casa e o trajeto. Falas curtas: “como você se sente indo agora?”</p></div></div>
+    <div class="row key"><div class="h">16:20</div><div class="b"><b>Entrando na máquina de hemodiálise</b><span class="tag">momento-chave</span><p>Só com autorização da clínica. Câmera discreta, sem expor outros pacientes. Quatro horas de sessão.</p></div></div>
+    <div class="row key"><div class="h">20:20</div><div class="b"><b>Saindo da máquina</b><p>O cansaço real, o caminho até o carro. Uma frase dele na saída.</p></div></div>
+    <div class="row"><div class="h">21:30</div><div class="b"><b>Jantar</b><p>Clima calmo, família (se ele quiser), luz quente.</p></div></div>
+    <div class="row"><div class="h">23:00</div><div class="b"><b>Indo dormir</b><span class="tag">encerramento</span><p>Fala final de reflexão, a luz apagando. Fim da gravação.</p></div></div>
+  </div>
+  <div class="foot"><span>HOUSE DO CREATOR</span><span>Proposta + roteiro</span><span>03</span></div>
+</section>
+
+<!-- 4 · ROTEIRO -->
+<section class="page yel">
+  <img class="logo" src="logo-black.png" alt="">
+  <div class="pill">Roteiro do vídeo</div>
+  <h1><span class="tick l"></span>A história em<span class="tick r"></span><br>seis atos.</h1>
+  <p class="sub">Linha do filme: <b>um homem que encara a hemodiálise três vezes por semana e não deixa de treinar, cuidar da família e pastorear.</b> Sem pena, com verdade.</p>
+
+  <div class="acts">
+    <div class="act"><div class="num">ATO<b>01</b><span>Gancho · 0:00–0:30</span></div><div>
+      <h4>“Toda segunda, quarta e sexta…”</h4>
+      <p>Abre no som da máquina de hemodiálise, sem mostrar onde estamos. Corte seco para o café da manhã às 7h. Título na tela.</p>
+      <div class="shots"><em>Planos:</em> close do monitor da máquina · xícara de café · rosto do Pastor olhando para a janela.</div>
+      <div class="fala">“Três vezes por semana eu passo quatro horas ligado a uma máquina. E nos outros minutos do dia eu escolho viver.”</div>
+    </div></div>
+    <div class="act"><div class="num">ATO<b>02</b><span>Manhã · 1–2 min</span></div><div>
+      <h4>Quem é o Pastor Tavares</h4>
+      <p>Café, momento devocional e a entrevista apresentando a vida, o ministério e quando a doença chegou.</p>
+      <div class="shots"><em>Planos:</em> Bíblia aberta · mãos · entrevista em plano médio e close · casa acordando.</div>
+    </div></div>
+    <div class="act"><div class="num">ATO<b>03</b><span>Academia · 1–2 min</span></div><div>
+      <h4>O corpo que não para</h4>
+      <p>Treino com ritmo: trilha mais forte, cortes rápidos, câmera lenta no esforço. Mostra disciplina, não exibição.</p>
+      <div class="shots"><em>Planos:</em> amarrando o tênis · peso subindo · respiração · suor · olhar no espelho.</div>
+    </div></div>
+    <div class="act"><div class="num">ATO<b>04</b><span>Almoço e preparo · 1 min</span></div><div>
+      <h4>A pausa antes da clínica</h4>
+      <p>Almoço com alimentação controlada e o clima mudando: a hora de ir chegando. Trilha mais baixa.</p>
+      <div class="shots"><em>Planos:</em> prato em detalhe · relógio marcando 15h · porta de casa fechando · estrada.</div>
+    </div></div>
+    <div class="act"><div class="num">ATO<b>05</b><span>Hemodiálise · 2–3 min</span></div><div>
+      <h4>Quatro horas na máquina</h4>
+      <p>O coração do vídeo. Entrada às 16h20, a espera, as conversas com a equipe, a saída às 20h20. Silêncio e respiração valem mais que trilha aqui.</p>
+      <div class="shots"><em>Planos:</em> braço e equipamento (se ele permitir) · relógio da parede · rosto em repouso · saída cansada.</div>
+      <div class="fala">“O que passa pela sua cabeça nessas quatro horas?”</div>
+    </div></div>
+    <div class="act"><div class="num">ATO<b>06</b><span>Noite · 1–2 min</span></div><div>
+      <h4>Voltar pra casa e agradecer</h4>
+      <p>Jantar às 21h30, a fala final de reflexão e a luz apagando às 23h. Fecha com uma mensagem dele para quem está passando pelo mesmo.</p>
+      <div class="shots"><em>Planos:</em> mesa posta · família · oração · interruptor desligando · tela preta com assinatura.</div>
+    </div></div>
+  </div>
+  <div class="foot"><span>HOUSE DO CREATOR</span><span>Proposta + roteiro</span><span>04</span></div>
+</section>
+
+<!-- 5 · ENTREVISTA + CUIDADOS -->
+<section class="page dark">
+  <img class="logo" src="logo-white.png" alt="">
+  <div class="pill">Bastidores da gravação</div>
+  <h1><span class="tick l"></span>Perguntas, cuidados<span class="tick r"></span><br><span class="hl">e equipamento.</span></h1>
+
+  <div class="grid2" style="margin-top:8mm">
+    <div class="card" style="grid-row:span 2">
+      <h3>Entrevista principal · 7h30</h3>
+      <p style="margin-bottom:3mm;color:#999;font-size:8pt">Sentado, luz da janela, lapela. Respostas longas e sem pressa; ninguém precisa decorar nada.</p>
+      <ol class="qs">
+        <li>Quem é o Tavares fora do púlpito?</li>
+        <li>Como e quando você recebeu o diagnóstico? Qual foi a primeira reação?</li>
+        <li>Como é a rotina de segunda, quarta e sexta?</li>
+        <li>Por que continuar treinando mesmo com a hemodiálise?</li>
+        <li>O que passa pela sua cabeça durante as quatro horas na máquina?</li>
+        <li>Teve algum dia em que pensou em desistir? O que te levantou?</li>
+        <li>Como a fé mudou depois da doença?</li>
+        <li>Quem são as pessoas que caminham com você nisso?</li>
+        <li>O que você faz nas terças e quintas, fora da clínica?</li>
+        <li>Que mensagem você deixaria para quem acabou de começar a hemodiálise?</li>
+      </ol>
+    </div>
+    <div class="card warn">
+      <h3>Na clínica · cuidado redobrado</h3>
+      <ul class="ck">
+        <li>Autorização da clínica <b>por escrito</b>, pedida antes da quarta.</li>
+        <li>Nenhum outro paciente identificável: rosto, nome ou prontuário.</li>
+        <li>Telas com dados médicos só desfocadas ou fora do quadro.</li>
+        <li>Sem flash, sem luz extra, câmera em silêncio.</li>
+        <li>A equipe de enfermagem manda: se pedirem para parar, para.</li>
+        <li>Braço e fístula só se o Pastor quiser mostrar.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Checklist de equipamento</h3>
+      <ul class="ck">
+        <li>Câmera principal + câmera de apoio ou celular</li>
+        <li>Lente aberta e lente para detalhes</li>
+        <li>2 microfones de lapela + áudio de reserva</li>
+        <li>Baterias para 16h e carregador no carro</li>
+        <li>Cartões extras + HD ou notebook para backup</li>
+        <li>Gimbal, tripé pequeno, LED compacto</li>
+        <li>Água e lanche: o dia é longo</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:4mm">
+    <h3>Antes da quarta-feira</h3>
+    <div class="grid2" style="gap:2mm 6mm"><ul class="ck">
+      <li>Sinal de R$ 250 pago para reservar a data.</li>
+      <li>Endereços: casa, academia e clínica.</li>
+      <li>Contato de alguém da família para o dia.</li>
+    </ul><ul class="ck">
+      <li>Autorizações da academia e da clínica.</li>
+      <li>Roupa: cores lisas, sem listras finas.</li>
+      <li>Combinar se a família aparece no vídeo.</li>
+    </ul></div>
+  </div>
+  <div class="foot"><span>HOUSE DO CREATOR</span><span>Proposta + roteiro</span><span>05</span></div>
+</section>
+
+<!-- 6 · EDIÇÃO + ACEITE -->
+<section class="page yel">
+  <img class="logo" src="logo-black.png" alt="">
+  <div class="pill">Edição e entrega</div>
+  <h1><span class="tick l"></span>Do bruto ao<span class="tick r"></span><br>vídeo pronto.</h1>
+  <p class="sub">Depois da gravação, o material vira um mini documentário de até 10 minutos, com a voz do próprio Pastor conduzindo a história.</p>
+
+  <div class="edit">
+    <div><b>Dia 1</b><span>Backup e organização do material</span></div>
+    <div><b>Dias 2–3</b><span>Seleção e tratamento das 40 fotos</span></div>
+    <div><b>Dias 3–5</b><span>Montagem do vídeo nos 6 atos</span></div>
+    <div><b>Dia 6</b><span>Cor, trilha, legenda e mixagem</span></div>
+    <div><b>Dia 7</b><span>Entrega + 1 rodada de ajustes</span></div>
+  </div>
+
+  <div class="grid2" style="margin-top:5mm">
+    <div class="card"><h3>Como você recebe</h3><p>Link do Google Drive com o vídeo em alta (horizontal, 1080p ou 4K) e a pasta com as 40 fotos tratadas. Arquivos ficam disponíveis por 30 dias.</p></div>
+    <div class="card"><h3>Ajustes</h3><p>1 rodada de ajustes inclusa (troca de trecho, texto, música). Ajustes extras: R$ 50 cada. Entrega em 48h: taxa de urgência de +30%.</p></div>
+    <div class="card"><h3>Remarcação</h3><p>Gratuita com até 48h de antecedência. Se a rotina médica mudar na quarta, a gente adapta o roteiro junto.</p></div>
+    <div class="card"><h3>Resumo do acordo</h3><p>Diária das 7h às 23h + 40 fotos + vídeo editado de até 10 min por <b style="color:var(--y)">R$ 500</b>: R$ 250 no sinal e R$ 250 na entrega.</p></div>
+  </div>
+
+  <div class="sign">
+    <div>Pastor Tavares · Cliente</div>
+    <div>Ryan Coimbra · House do Creator</div>
+  </div>
+
+  <div class="contact">
+    <h3>Bora contar essa <span>história?</span></h3>
+    <div style="text-align:right">
+      <small>Ryan Coimbra · CEO House do Creator</small>
+      <div class="tel">(81) 98355-4583</div>
+      <div class="ig">@housedocreator · @ryancoimbra</div>
+    </div>
+  </div>
+  <div class="foot"><span>HOUSE DO CREATOR</span><span>Proposta válida até 31/03/2027</span><span>06</span></div>
+</section>
+
+</body>
+</html>
