@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo atendente com IA</title>
+<meta name="claude:search" content="Demonstração interativa de automação com IA para pequenas empresas: um atendente de chat que responde preços e agenda horários, uma agenda com confirmação e lembretes automáticos, uma campanha de recuperação de vendas e uma calculadora de quanto o negócio perde por mês. Troque o nicho entre clínica, barbearia e restaurante. Visual cinza alumínio com detalhes laranja, celular com conversa ao lado de um painel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#0b0b0c,#f2f2f3);
+--mut:light-dark(#5b5f66,#9ea2a9);--line:light-dark(#d3d5d9,#2e3135);--acc:#ff4f00;--acc2:light-dark(#c73d00,#ff7a3d);
+--chat:light-dark(#f4f4f5,#0f1012);--me:light-dark(#0b0b0c,#f2f2f3);--meink:light-dark(#fff,#0b0b0c);
+--ok:light-dark(#1d7a46,#5bd38f);--warn:light-dark(#a35a00,#ffb85c);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:600;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:22px;line-height:1.2;margin:0 0 6px;font-weight:600}
+h3{font-size:16px;margin:0 0 8px;font-weight:600}
+p{margin:0 0 10px}
+.lead{color:var(--mut);max-width:62ch;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.cfg{display:flex;flex-wrap:wrap;gap:10px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,.slot:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:500}
+.btn{background:var(--ink);color:var(--bg)}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:22px;border-bottom:1px solid var(--line)}
+nav.tabs a{flex:none;text-decoration:none;color:var(--mut);padding:12px 14px;font-weight:500;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--acc)}
+section[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.note{font-size:13px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+
+/* phone */
+.phone{background:#0b0b0c;border-radius:40px;padding:10px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.screen{background:var(--chat);border-radius:31px;overflow:hidden;display:flex;flex-direction:column;height:min(640px,78vh)}
+.bar{display:flex;gap:10px;align-items:center;padding:14px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.bar b{display:block;line-height:1.2}
+.bar small{color:var(--ok);font-size:13px}
+.msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:84%;padding:9px 12px;border-radius:16px;white-space:pre-line;font-size:15px;line-height:1.4}
+.m.bot{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.m.me{background:var(--me);color:var(--meink);align-self:flex-end;border-bottom-right-radius:4px}
+.m time{display:block;font-size:13px;opacity:.6;text-align:right;margin-top:2px}
+.typing{align-self:flex-start;color:var(--mut);font-size:13px;padding:4px 8px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 0}
+.chips button{flex:none;background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:38px;font-size:14px;padding:0 12px}
+form.send{display:flex;gap:8px;padding:10px 12px 12px}
+form.send input{border-radius:999px}
+form.send button{border-radius:999px;background:var(--acc);color:#fff;padding:0 18px}
+
+/* panel */
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.kv dt{color:var(--mut);font-size:14px}
+.kv dd{margin:0;font-weight:500}
+.temp{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--line)}
+.temp.quente{background:var(--acc);color:#fff}
+.temp.morno{background:light-dark(#ffe1cf,#4a2a18);color:light-dark(#7a2c00,#ffc7a6)}
+ol.log{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-height:260px;overflow-y:auto}
+ol.log li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+ol.log time{color:var(--mut);font-variant-numeric:tabular-nums}
+.stack2{display:grid;gap:16px}
+.big{font-size:clamp(28px,4vw,40px);font-weight:600;line-height:1.05;letter-spacing:-.02em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat span{display:block;font-size:13px;color:var(--mut)}
+.stat b{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.stat.hot{background:var(--acc);border-color:var(--acc);color:#fff}
+.stat.hot span{color:#fff;opacity:.9}
+
+/* agenda */
+.week{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(132px,1fr);gap:8px;overflow-x:auto;padding-bottom:6px}
+.day h3{font-size:14px;margin:0 0 6px;text-align:center;color:var(--mut);font-weight:500}
+.day h3 b{display:block;color:var(--ink);font-size:16px}
+.slot{display:block;width:100%;text-align:left;border-radius:10px;padding:6px 10px;margin-bottom:6px;min-height:44px;font-size:13px;line-height:1.3;border:1px dashed var(--line);background:transparent}
+.slot.busy{border:1px solid var(--line);background:var(--card)}
+.slot.busy b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot.st-confirmado{border-left:4px solid var(--ok)}
+.slot.st-aguardando{border-left:4px solid var(--warn)}
+.slot.st-novo{border-left:4px solid var(--acc)}
+.slot.sel{outline:2px solid var(--ink)}
+.slot.closed{opacity:.4;border-style:solid;cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:8px 0 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:24px;align-items:start;margin-top:18px}
+@media(max-width:900px){.agrid{grid-template-columns:minmax(0,1fr)}}
+.tl{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:0}
+.tl li{position:relative;padding:0 0 16px 26px;border-left:2px solid var(--line);margin-left:7px}
+.tl li:last-child{border-color:transparent}
+.tl li::before{content:"";position:absolute;left:-9px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--card);border:2px solid var(--line)}
+.tl li.done::before{background:var(--ok);border-color:var(--ok)}
+.tl li.now::before{background:var(--acc);border-color:var(--acc)}
+.tl b{display:block}
+.tl .bubble{background:var(--chat);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;margin-top:6px;white-space:pre-line}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.form{display:grid;gap:10px}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+
+/* recuperação */
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px;align-items:start}
+@media(max-width:960px){.rgrid{grid-template-columns:minmax(0,1fr)}.rgrid>.stack2{order:-1}}
+@media(max-width:600px){.hm{display:none}}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:500;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.pick{cursor:pointer}
+tr.on td{background:light-dark(#fff4ee,#2a1a12)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
+.st{display:inline-block;font-size:13px;padding:2px 8px;border-radius:999px;background:var(--line);white-space:nowrap}
+.st.ok{background:var(--ok);color:var(--card)}
+.st.resp{background:light-dark(#ffe1cf,#4a2a18);color:light-dark(#7a2c00,#ffc7a6)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.seg button{background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:14px;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.preview{background:var(--chat);border:1px solid var(--line);border-radius:14px;padding:12px 14px;white-space:pre-line;font-size:15px}
+.bars{display:grid;gap:10px;margin-top:10px}
+.bars .b{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bars .t{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--acc);border-radius:7px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.f2{grid-template-columns:minmax(0,1fr)}}
+
+/* calc */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px}
+legend{padding:0 6px;font-weight:600}
+.hero{background:var(--ink);color:var(--bg);border-radius:18px;padding:22px}
+.hero .big{font-size:clamp(40px,7vw,64px)}
+.hero .note{color:inherit;opacity:.75}
+.hero .bars .t{background:rgba(127,127,127,.35)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:9;max-width:calc(100vw - 32px)}
+@media (prefers-reduced-motion:no-preference){.m{animation:pop .18s ease-out}@keyframes pop{from{opacity:0;transform:translateY(6px)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Atendimento, agenda e vendas no automático</h1>
+        <p class="lead">Demonstração ao vivo: converse com o atendente, veja o horário cair na agenda e dispare uma campanha para clientes parados. Troque o nicho para mostrar ao seu cliente.</p>
+      </div>
+      <div class="cfg">
+        <div><label for="preset">Nicho</label>
+          <select id="preset">
+            <option value="clinica">Clínica de estética</option>
+            <option value="barbearia">Barbearia</option>
+            <option value="restaurante">Restaurante</option>
+          </select></div>
+        <div><label for="bizname">Nome do negócio</label><input id="bizname" autocomplete="off"></div>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Demos">
+      <a href="#atendente">Atendente</a>
+      <a href="#agenda">Agendamento</a>
+      <a href="#recuperacao">Recuperação de vendas</a>
+      <a href="#calculadora">Quanto ele perde</a>
+    </nav>
+  </div>
+</header>
+
+<main class="band" style="padding-top:8px">
+<div class="wrap">
+
+<section id="v-atendente">
+  <div class="grid2">
+    <div class="phone">
+      <div class="screen">
+        <div class="bar"><div class="av" id="avatar"></div><div><b id="chatname"></b><small>online · responde na hora</small></div></div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <form class="send" id="sendform">
+          <input id="msgin" placeholder="Escreva como se fosse o cliente" autocomplete="off" aria-label="Mensagem do cliente">
+          <button type="submit">Enviar</button>
+        </form>
+      </div>
+    </div>
+    <div class="stack2">
+      <div class="card">
+        <h2>O que a IA entendeu</h2>
+        <p class="note">Ficha do cliente montada sozinha, durante a conversa.</p>
+        <dl class="kv" id="leadkv"></dl>
+      </div>
+      <div class="card">
+        <h2>O que a IA fez</h2>
+        <ol class="log" id="log"></ol>
+      </div>
+      <div class="card">
+        <h3>Teste estas perguntas</h3>
+        <p class="note" style="margin:0">"Quanto custa?", "Quero agendar", "Aceita pix?", "Onde fica?", "Que horas abre?", "Quero falar com uma pessoa". Responde a qualquer hora, inclusive de madrugada e no fim de semana.</p>
+        <div class="row"><button class="btn ghost" id="resetchat" type="button">Recomeçar conversa</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="v-agenda" hidden>
+  <div class="stats" id="astats"></div>
+  <div class="card">
+    <h2 id="agtitle">Agenda da semana</h2>
+    <p class="note">Clique num horário ocupado para ver as mensagens automáticas, ou num horário livre para agendar.</p>
+    <div class="week" id="week"></div>
+    <div class="legend"><span><i style="background:var(--ok)"></i>Confirmado</span><span><i style="background:var(--warn)"></i>Aguardando confirmação</span><span><i style="background:var(--acc)"></i>Novo, veio do chat ou do formulário</span></div>
+  </div>
+  <div class="agrid">
+    <div class="card" id="apdetail"></div>
+    <div class="card">
+      <h2>Novo agendamento</h2>
+      <form class="form" id="bookform">
+        <div class="f2">
+          <div><label for="bk-name">Nome do cliente</label><input id="bk-name" required autocomplete="off"></div>
+          <div><label for="bk-phone">Telefone</label><input id="bk-phone" inputmode="tel" autocomplete="off" placeholder="(81) 90000-0000"></div>
+        </div>
+        <div><label for="bk-svc">Serviço</label><select id="bk-svc"></select></div>
+        <div><label for="bk-slot">Horário livre</label><select id="bk-slot"></select></div>
+        <button class="btn acc" type="submit">Agendar e enviar confirmação</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="v-recuperacao" hidden>
+  <div class="stats" id="rstats"></div>
+  <div class="rgrid">
+    <div class="card">
+      <h2>Clientes parados</h2>
+      <p class="note">A IA separa sozinha quem pediu orçamento e sumiu, quem faltou e quem não volta há tempo. Contatos de exemplo.</p>
+      <div class="seg" id="segs"></div>
+      <div class="scroll"><table><thead><tr><th><input type="checkbox" id="allck" aria-label="Selecionar todos"></th><th>Cliente</th><th class="hm">Situação</th><th class="hm">Último interesse</th><th>Valor</th><th>Status</th></tr></thead><tbody id="rbody"></tbody></table></div>
+    </div>
+    <div class="stack2">
+      <div class="card">
+        <h2>Mensagem personalizada</h2>
+        <p class="note" id="prevfor"></p>
+        <div class="preview" id="preview"></div>
+        <div class="form" style="margin-top:12px">
+          <div><label for="offer">Incentivo para voltar</label>
+            <select id="offer"><option value="none">Sem incentivo</option><option value="10">10% de desconto até sexta</option><option value="gift">Brinde na próxima visita</option></select></div>
+          <button class="btn acc" id="fire" type="button"></button>
+          <button class="btn ghost" id="rreset" type="button">Zerar campanha</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Resultado por situação</h2>
+        <p class="note">Simulação para a demonstração. O resultado real depende da base de cada cliente.</p>
+        <div class="bars" id="rbars"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="v-calculadora" hidden>
+  <div class="cgrid">
+    <div>
+      <h2>Faça a conta com o dono do negócio</h2>
+      <p class="note" style="margin-bottom:14px">Preencha com os números que ele te passar. Tudo é estimativa a partir desses números.</p>
+      <fieldset><legend>Atendimento</legend><div class="inputs">
+        <div><label for="c-contatos">Contatos por mês no WhatsApp</label><input id="c-contatos" type="number" min="0" inputmode="numeric"></div>
+        <div><label for="c-semresp">% que fica sem resposta rápida</label><input id="c-semresp" type="number" min="0" max="100" inputmode="numeric"></div>
+        <div><label for="c-conv">% que vira venda quando é bem atendido</label><input id="c-conv" type="number" min="0" max="100" inputmode="numeric"></div>
+        <div><label for="c-ticket">Ticket médio (R$)</label><input id="c-ticket" type="number" min="0" inputmode="decimal"></div>
+      </div></fieldset>
+      <fieldset><legend>Agenda</legend><div class="inputs">
+        <div><label for="c-ag">Agendamentos por mês</label><input id="c-ag" type="number" min="0" inputmode="numeric"></div>
+        <div><label for="c-falta">% de faltas hoje</label><input id="c-falta" type="number" min="0" max="100" inputmode="numeric"></div>
+      </div></fieldset>
+      <fieldset><legend>Clientes parados</legend><div class="inputs">
+        <div><label for="c-inat">Clientes que não voltam há meses</label><input id="c-inat" type="number" min="0" inputmode="numeric"></div>
+        <div><label for="c-reat">% que volta com uma boa mensagem</label><input id="c-reat" type="number" min="0" max="100" inputmode="numeric"></div>
+      </div></fieldset>
+      <fieldset><legend>Seu preço</legend><div class="inputs">
+        <div><label for="c-mens">Mensalidade (R$)</label><input id="c-mens" type="number" min="0" inputmode="decimal"></div>
+        <div><label for="c-impl">Implantação (R$)</label><input id="c-impl" type="number" min="0" inputmode="decimal"></div>
+      </div></fieldset>
+    </div>
+    <div class="hero" id="calcout"></div>
+  </div>
+</section>
+
+</div>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const has = (t, ws) => ws.some(w => t.includes(w));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const WD = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const nowHM = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+
+const PRESETS = {
+  clinica: {
+    name:'Clínica Bella Pele', noun:'horário', seu:'seu', conf:'confirmado', verb:'agendar', agenda:'Agenda da semana',
+    address:'Rua das Flores, 120, Centro (estacionamento em frente)',
+    pay:'Pix, dinheiro e cartão em até 6x sem juros.',
+    hours:{1:[9,19],2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[9,13]}, hoursText:'segunda a sexta das 9h às 19h e sábado das 9h às 13h',
+    items:[
+      {n:'Avaliação gratuita',p:0,k:['avaliacao']},
+      {n:'Limpeza de pele',p:180,k:['limpeza','cravo','pele']},
+      {n:'Peeling',p:250,k:['peeling','mancha']},
+      {n:'Drenagem linfática',p:150,k:['drenagem','inchaco']},
+      {n:'Toxina botulínica',p:900,k:['botox','toxina','ruga']}
+    ],
+    segs:[['orcamento','Orçamento sem resposta'],['inativo','Não volta há 90+ dias'],['falta','Faltou e não remarcou']],
+    gift:'uma máscara de LED de cortesia', ticket:220, contatos:300, ag:180, inat:250
+  },
+  barbearia: {
+    name:'Barbearia Navalha', noun:'horário', seu:'seu', conf:'confirmado', verb:'marcar', agenda:'Agenda da semana',
+    address:'Av. Principal, 845, loja 3',
+    pay:'Pix, dinheiro e cartão. Plano mensal com cortes ilimitados.',
+    hours:{1:[9,20],2:[9,20],3:[9,20],4:[9,20],5:[9,20],6:[8,18]}, hoursText:'segunda a sexta das 9h às 20h e sábado das 8h às 18h',
+    items:[
+      {n:'Corte',p:45,k:['corte','cabelo','degrade']},
+      {n:'Barba',p:35,k:['barba']},
+      {n:'Corte e barba',p:70,k:['combo','corte e barba','completo']},
+      {n:'Pigmentação',p:50,k:['pigment']},
+      {n:'Sobrancelha',p:20,k:['sobrancelha']}
+    ],
+    segs:[['inativo','Sumiu há 45+ dias'],['falta','Faltou e não remarcou'],['orcamento','Perguntou preço e sumiu']],
+    gift:'a sobrancelha de cortesia', ticket:60, contatos:400, ag:350, inat:300
+  },
+  restaurante: {
+    name:'Cantina do Porto', noun:'reserva', seu:'sua', conf:'confirmada', verb:'reservar', agenda:'Reservas da semana',
+    address:'Rua do Cais, 52, Recife Antigo',
+    pay:'Pix, cartão e vale-refeição. Delivery pelo nosso link.',
+    hours:{0:[12,16],2:[18,23],3:[18,23],4:[18,23],5:[18,24],6:[12,24]}, hoursText:'terça a sexta das 18h às 23h, sábado das 12h à meia-noite e domingo no almoço',
+    items:[
+      {n:'Mesa para 2',p:120,k:['casal','para 2','duas pessoas','2 pessoas'],book:true},
+      {n:'Mesa para 4',p:240,k:['para 4','quatro','4 pessoas','familia'],book:true},
+      {n:'Grupo até 10',p:600,k:['grupo','aniversario','evento','10 pessoas'],book:true},
+      {n:'Pizza grande',p:69,k:['pizza']},
+      {n:'Combo família',p:119,k:['combo']},
+      {n:'Prato executivo',p:32,k:['executivo','almoco','prato do dia']}
+    ],
+    segs:[['carrinho','Carrinho abandonado'],['inativo','Não pede há 30+ dias'],['orcamento','Orçamento de evento sem resposta']],
+    gift:'uma sobremesa por nossa conta', ticket:90, contatos:600, ag:220, inat:400
+  }
+};
+const NAMES = ['Ana Souza','Bruno Lima','Carla Mendes','Diego Rocha','Elaine Costa','Felipe Alves','Gabriela Nunes','Henrique Dias','Isabela Martins','João Pedro Silva','Larissa Freitas','Marcos Vieira'];
+const SAMPLE = ['Patrícia','Rafael','Juliana','Thiago','Fernanda','Lucas','Camila','André','Beatriz','Gustavo','Renata','Vinícius','Sabrina','Paulo'];
+
+let S, P;
+const bookables = () => P.items.filter(i => i.book !== undefined ? i.book : true);
+
+/* ---------- slots ---------- */
+function days() {
+  const out = [], t = new Date(); t.setHours(0,0,0,0);
+  for (let i = 0; out.length < 7 && i < 14; i++) {
+    const d = new Date(t); d.setDate(t.getDate() + i);
+    if (P.hours[d.getDay()]) out.push(d);
+  }
+  return out;
+}
+function slotsOf(d) {
+  const [a,b] = P.hours[d.getDay()], now = new Date(), out = [];
+  for (let h = a; h < b; h++) {
+    const dt = new Date(d); dt.setHours(h);
+    out.push({key:`${ymd(d)} ${pad(h)}:00`, h, past: dt <= now});
+  }
+  return out;
+}
+const slotLabel = key => { const [ds,hm] = key.split(' '); const [y,m,d] = ds.split('-').map(Number); const dt = new Date(y,m-1,d); return `${WD[dt.getDay()]} ${pad(d)}/${pad(m)} às ${hm}`; };
+const apptAt = key => S.appts.find(a => a.key === key);
+function freeSlots(n) {
+  const out = [];
+  for (const d of days()) for (const s of slotsOf(d)) if (!s.past && !apptAt(s.key)) { out.push(s.key); if (out.length >= n) return out; }
+  return out;
+}
+function seedAppts() {
+  const list = []; let i = 0;
+  const bk = bookables();
+  for (const d of days()) for (const s of slotsOf(d)) {
+    const r = hash(s.key + S.preset) % 10;
+    if (r < 4) {
+      const st = r === 0 ? 'aguardando' : 'confirmado';
+      list.push({id:'a'+(i++), key:s.key, client:SAMPLE[hash(s.key)%SAMPLE.length], phone:'(81) 95555-'+pad(hash(s.key)%100)+'00', svc:bk[hash(s.key+'s')%bk.length].n, status:st, origin:'amostra', steps:st==='confirmado'?2:1});
+    }
+  }
+  return list;
+}
+
+/* ---------- state ---------- */
+function fresh(preset, name) {
+  const p = PRESETS[preset];
+  return {preset, name: name || p.name, msgs:[], flow:null, lead:{nome:'',interesse:[],intent:'',temp:'frio',etapa:'Conversando'}, log:[], appts:null, sel:null,
+    rec:{seg:'all', picked:[], offer:'none', status:{}, sent:false, cur:0},
+    calc:{contatos:p.contatos, semresp:30, conv:20, ticket:p.ticket, ag:p.ag, falta:15, inat:p.inat, reat:8, mens:497, impl:1500}};
+}
+function setPreset(preset, name) {
+  S = fresh(preset, name); P = PRESETS[preset];
+  S.appts = seedAppts();
+  S.rec.picked = contacts().map(c => c.id);
+  greet();
+  renderAll();
+}
+function greet() {
+  S.msgs = [];
+  pushMsg('me','Oi, boa tarde!');
+  pushMsg('bot', `Oi! Aqui é o atendimento da ${S.name}. Posso te passar preços, tirar dúvidas ou já ${P.verb} ${P.seu} ${P.noun}. Como posso ajudar?`);
+  S.chips = ['Quanto custa?', `Quero ${P.verb}`, 'Onde fica?', 'Aceita pix?'];
+  S.log = [{t:nowHM(), x:'Respondeu a primeira mensagem em 2 segundos'}];
+  S.lead = {nome:'',interesse:[],intent:'Saudação',temp:'frio',etapa:'Conversando'};
+  S.flow = null;
+}
+function pushMsg(who, text) { S.msgs.push({who, text, t:nowHM()}); }
+function act(x) { S.log.unshift({t:nowHM(), x}); }
+
+/* ---------- chat brain ---------- */
+function findItems(t) { return P.items.filter(i => has(t, i.k) || t.includes(norm(i.n))); }
+function priceList(list) { return list.map(i => `• ${i.n}: ${i.p ? brl(i.p) : 'grátis'}`).join('\n'); }
+function warm(level) { const o = ['frio','morno','quente']; if (o.indexOf(level) > o.indexOf(S.lead.temp)) S.lead.temp = level; }
+function addInterest(items) { for (const i of items) if (!S.lead.interesse.includes(i.n)) S.lead.interesse.push(i.n); }
+function offerSlots(skip) {
+  const fs = freeSlots(3 + (skip||0)).slice(skip||0);
+  S.flow.offered = fs;
+  return fs;
+}
+
+function brain(raw) {
+  const t = norm(raw.trim());
+  const F = S.flow;
+  if (F && has(t, ['cancela','deixa pra la','desist'])) { S.flow = null; S.lead.etapa = 'Desistiu do agendamento'; act('Cancelou o fluxo de agendamento a pedido do cliente'); return {text:'Sem problema! Se quiser marcar depois é só me chamar por aqui.', chips:['Quanto custa?','Onde fica?']}; }
+
+  if (F && F.step === 'service') {
+    const it = findItems(t).filter(i => bookables().includes(i));
+    const pick = it[0] || bookables().find(b => norm(b.n) === t);
+    if (!pick) return {text:`Qual destas opções você prefere?`, chips:bookables().map(b => b.n)};
+    F.svc = pick.n; addInterest([pick]); F.step = 'slot'; F.skip = 0;
+    const fs = offerSlots(0);
+    act(`Consultou a agenda e ofereceu ${fs.length} horários livres`);
+    return {text:`Ótimo, ${pick.n}! Tenho estes horários livres:\n${fs.map(slotLabel).join('\n')}\n\nQual fica melhor?`, chips:[...fs.map(slotLabel),'Outros horários']};
+  }
+  if (F && F.step === 'slot') {
+    if (has(t, ['outro','mais','nenhum','depois'])) {
+      F.skip += 3; const fs = offerSlots(F.skip);
+      if (!fs.length) { F.skip = 0; return {text:'Esses eram os últimos da semana. Quer que eu te coloque na lista de espera?', chips:['Sim, lista de espera']}; }
+      act('Ofereceu mais horários');
+      return {text:`Também tenho:\n${fs.map(slotLabel).join('\n')}`, chips:[...fs.map(slotLabel),'Outros horários']};
+    }
+    let key = F.offered.find(k => norm(slotLabel(k)) === t);
+    if (!key) { const hm = t.match(/(\d{1,2})\s*(h|:)/); if (hm) key = F.offered.find(k => +k.slice(11,13) === +hm[1]); }
+    if (!key && has(t,['primeiro','esse'])) key = F.offered[0];
+    if (!key) return {text:'Me diga qual horário você quer, é só tocar numa das opções.', chips:[...F.offered.map(slotLabel),'Outros horários']};
+    if (apptAt(key)) { const fs = offerSlots(0); return {text:'Esse acabou de ser ocupado. Veja os que ainda estão livres:', chips:fs.map(slotLabel)}; }
+    F.key = key; F.step = 'name';
+    if (S.lead.nome) return finishBooking(S.lead.nome);
+    return {text:`Perfeito, ${slotLabel(key)}. Para confirmar, qual é o seu nome?`, chips:[]};
+  }
+  if (F && F.step === 'name') {
+    const nm = raw.trim().replace(/^(meu nome e|meu nome é|sou (o|a)|me chamo)\s*/i,'').split(/\s+/).slice(0,3).map(w => w[0]?.toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+    if (!nm) return {text:'Qual é o seu nome?', chips:[]};
+    return finishBooking(nm);
+  }
+
+  const items = findItems(t);
+  if (items.length) addInterest(items);
+  const nm = raw.match(/(?:meu nome (?:e|é)|me chamo|sou (?:o|a))\s+([A-Za-zÀ-ú]+)/i);
+  if (nm) { S.lead.nome = nm[1][0].toUpperCase() + nm[1].slice(1).toLowerCase(); act(`Anotou o nome: ${S.lead.nome}`); }
+
+  if (has(t, ['agend','marcar','marca ','horario disponivel','tem horario','tem vaga','reserv','vaga','encaixe'])) {
+    S.lead.intent = `Quer ${P.verb}`; warm('quente'); S.lead.etapa = 'Escolhendo horário';
+    S.flow = {step:'service'};
+    const bk = items.filter(i => bookables().includes(i));
+    if (bk.length) return brain(bk[0].n);
+    act('Iniciou o fluxo de agendamento');
+    return {text:`Vamos ${P.verb}! Para qual opção?`, chips:bookables().map(b => b.n)};
+  }
+  if (has(t, ['quanto','preco','valor','custa','tabela','orcamento','cardapio','menu'])) {
+    S.lead.intent = 'Perguntou preço'; warm('morno');
+    const list = items.length ? items : P.items;
+    act(items.length ? `Informou o preço de ${items.map(i=>i.n).join(', ')}` : 'Enviou a tabela de preços completa');
+    return {text:`${items.length ? 'Claro!' : 'Claro, segue nossa tabela:'}\n${priceList(list)}\n\n${P.pay}\nQuer que eu já veja um horário para você?`, chips:[`Quero ${P.verb}`,'Aceita pix?','Onde fica?']};
+  }
+  if (items.length) {
+    S.lead.intent = `Interesse em ${items[0].n}`; warm('morno');
+    act(`Explicou ${items[0].n} e ofereceu horário`);
+    return {text:`${items[0].n} sai por ${items[0].p ? brl(items[0].p) : 'zero reais'}. É uma das opções mais procuradas aqui. Quer ${P.verb}?`, chips:[`Quero ${P.verb}`,'Aceita pix?']};
+  }
+  if (has(t, ['pix','cartao','parcel','pagamento','pagar','dinheiro','debito','credito','vale'])) {
+    S.lead.intent = 'Forma de pagamento'; warm('morno'); act('Explicou as formas de pagamento');
+    return {text:P.pay, chips:[`Quero ${P.verb}`,'Quanto custa?']};
+  }
+  if (has(t, ['onde','endereco','localiza','fica','chegar','estacionamento','maps'])) {
+    S.lead.intent = 'Endereço'; act('Enviou o endereço');
+    return {text:`Ficamos na ${P.address}.\nAtendemos ${P.hoursText}.`, chips:[`Quero ${P.verb}`,'Quanto custa?']};
+  }
+  if (has(t, ['abre','fecha','funciona','que horas','horario de','domingo','sabado','feriado','aberto'])) {
+    S.lead.intent = 'Horário de funcionamento'; act('Informou o horário de funcionamento');
+    return {text:`Atendemos ${P.hoursText}. Mas pode mandar mensagem a qualquer hora que eu respondo na hora.`, chips:[`Quero ${P.verb}`]};
+  }
+  if (has(t, ['atendente','humano','pessoa','falar com','gerente','dono','reclama'])) {
+    S.lead.intent = 'Pediu atendimento humano'; S.lead.etapa = 'Passado para a equipe';
+    act('Transferiu para a equipe com o resumo da conversa');
+    return {text:`Claro! Já chamei alguém da equipe e passei o resumo da nossa conversa, assim você não precisa repetir nada.${S.lead.interesse.length ? `\nAnotei seu interesse em: ${S.lead.interesse.join(', ')}.` : ''}`, chips:[]};
+  }
+  if (has(t, ['lista de espera'])) { act('Colocou o cliente na lista de espera'); S.lead.etapa = 'Lista de espera'; return {text:'Pronto, você está na lista de espera. Se abrir uma vaga eu te aviso na hora.', chips:[]}; }
+  if (has(t, ['obrigad','valeu','agradec','show','perfeito','beleza'])) return {text:'Eu que agradeço! Qualquer coisa é só chamar.', chips:[]};
+  if (has(t, ['oi','ola','bom dia','boa tarde','boa noite','opa','eai','e ai'])) return {text:`Oi${S.lead.nome ? ', '+S.lead.nome : ''}! Em que posso ajudar?`, chips:['Quanto custa?',`Quero ${P.verb}`]};
+  act('Não entendeu a pergunta e ofereceu opções');
+  return {text:`Não tenho certeza se entendi. Posso te ajudar com preços, ${P.noun}s, endereço e formas de pagamento. Se preferir, chamo alguém da equipe.`, chips:['Quanto custa?',`Quero ${P.verb}`,'Falar com atendente']};
+}
+function finishBooking(nome) {
+  const F = S.flow;
+  S.lead.nome = nome; S.lead.etapa = `${P.noun[0].toUpperCase()+P.noun.slice(1)} ${P.conf}`; S.lead.intent = `Quer ${P.verb}`;
+  const a = {id:'c'+Date.now(), key:F.key, client:nome, phone:'(81) 95555-0199', svc:F.svc, status:'novo', origin:'chat', steps:1};
+  S.appts.push(a); S.sel = a.id; S.flow = null;
+  act(`Criou ${P.seu==='sua'?'a':'o'} ${P.noun} na agenda: ${F.svc}, ${slotLabel(F.key)}`);
+  act('Programou lembretes para 24h e 2h antes');
+  toast(`${P.seu==='sua'?'Nova':'Novo'} ${P.noun} de ${nome} caiu na agenda`);
+  return {text:`Prontinho, ${nome}! ${P.seu[0].toUpperCase()+P.seu.slice(1)} ${P.noun} está ${P.conf}:\n${F.svc}\n${slotLabel(F.key)}\n${P.address}\n\nVou te mandar um lembrete 24h antes. Se precisar remarcar, é só responder aqui.`, chips:['Obrigado!','Onde fica?']};
+}
+
+let typingT = null;
+function send(text) {
+  if (!text.trim() || typingT) return;
+  pushMsg('me', text); S.chips = []; renderChat();
+  const tp = document.createElement('div'); tp.className = 'typing'; tp.textContent = 'digitando…'; $('msgs').append(tp); $('msgs').scrollTop = 1e9;
+  typingT = setTimeout(() => {
+    typingT = null;
+    const r = brain(text);
+    pushMsg('bot', r.text); S.chips = r.chips || [];
+    renderChat(); renderLead(); renderAgenda();
+  }, 650 + Math.min(900, text.length * 12));
+}
+
+/* ---------- render chat ---------- */
+function renderChat() {
+  $('avatar').textContent = S.name.trim()[0] || 'A';
+  $('chatname').textContent = S.name;
+  $('msgs').innerHTML = S.msgs.map(m => `<div class="m ${m.who}">${esc(m.text)}<time>${m.t}</time></div>`).join('');
+  $('msgs').scrollTop = 1e9;
+  $('chips').innerHTML = (S.chips||[]).map(c => `<button type="button">${esc(c)}</button>`).join('');
+}
+function renderLead() {
+  const L = S.lead;
+  const rows = [['Nome', L.nome || 'ainda não informou'],['Interesse', L.interesse.join(', ') || 'nenhum ainda'],['Última intenção', L.intent || '—'],['Etapa', L.etapa]];
+  $('leadkv').innerHTML = rows.map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('') + `<dt>Temperatura</dt><dd><span class="temp ${L.temp}">${L.temp}</span></dd>`;
+  $('log').innerHTML = S.log.map(l => `<li><time>${l.t}</time><span>${esc(l.x)}</span></li>`).join('');
+}
+
+/* ---------- agenda ---------- */
+const STL = {confirmado:'Confirmado', aguardando:'Aguardando confirmação', novo:'Novo'};
+function renderAgenda() {
+  $('agtitle').textContent = P.agenda;
+  const ds = days();
+  let total = 0, busy = 0;
+  $('week').innerHTML = ds.map(d => {
+    const sl = slotsOf(d);
+    return `<div class="day"><h3>${WD[d.getDay()]}<b>${pad(d.getDate())}/${pad(d.getMonth()+1)}</b></h3>${sl.map(s => {
+      const a = apptAt(s.key); if (!s.past) { total++; if (a) busy++; }
+      if (a) return `<button type="button" class="slot busy st-${a.status}${S.sel===a.id?' sel':''}" data-a="${a.id}"><span>${s.key.slice(11)}</span><b>${esc(a.client)}</b>${esc(a.svc)}</button>`;
+      if (s.past) return `<div class="slot closed">${s.key.slice(11)} · encerrado</div>`;
+      return `<button type="button" class="slot" data-free="${s.key}">${s.key.slice(11)} · livre</button>`;
+    }).join('')}</div>`;
+  }).join('');
+  const conf = S.appts.filter(a => a.status === 'confirmado').length;
+  const fromChat = S.appts.filter(a => a.origin !== 'amostra').length;
+  $('astats').innerHTML = [
+    [`${P.noun[0].toUpperCase()+P.noun.slice(1)}s na semana`, S.appts.length],
+    ['Confirmados', conf],
+    ['Ocupação', (total ? Math.round(busy/total*100) : 0) + '%'],
+    ['Criados pela IA agora', fromChat, 'hot']
+  ].map(([k,v,c]) => `<div class="stat ${c||''}"><span>${k}</span><b>${v}</b></div>`).join('');
+  $('bk-svc').innerHTML = bookables().map(b => `<option>${esc(b.n)}</option>`).join('');
+  const fs = freeSlots(60);
+  $('bk-slot').innerHTML = fs.map(k => `<option value="${k}">${slotLabel(k)}</option>`).join('');
+  renderDetail();
+}
+function renderDetail() {
+  const a = S.appts.find(x => x.id === S.sel);
+  if (!a) { $('apdetail').innerHTML = `<h2>Mensagens automáticas</h2><p class="note">Escolha ${P.seu==='sua'?'uma':'um'} ${P.noun} na agenda para ver a confirmação, os lembretes e o pós-atendimento que a IA manda sozinha.</p>`; return; }
+  const first = a.client.split(' ')[0];
+  const steps = [
+    ['Confirmação na hora', `Oi, ${first}! ${P.seu[0].toUpperCase()+P.seu.slice(1)} ${P.noun} na ${S.name} está ${P.seu==='sua'?'marcada':'marcado'}: ${a.svc}, ${slotLabel(a.key)}. Qualquer coisa é só responder.`],
+    ['Lembrete 24h antes', `Oi, ${first}! Passando para lembrar: amanhã, ${slotLabel(a.key).split(' às ')[1]}, ${a.svc}. Responda 1 para confirmar ou 2 para remarcar.`],
+    ['Lembrete 2h antes', `${first}, te esperamos daqui a pouco às ${a.key.slice(11)}! Endereço: ${P.address}.`],
+    ['Depois do atendimento', `Obrigado pela visita, ${first}! Pode avaliar a gente em 10 segundos? E quando quiser voltar, já deixo ${P.seu} ${P.seu==='sua'?'próxima':'próximo'} ${P.noun} ${P.seu==='sua'?'garantida':'reservado'}.`]
+  ];
+  const done = a.steps;
+  $('apdetail').innerHTML = `<h2>${esc(a.client)}</h2><p class="note" style="margin:0">${esc(a.svc)} · ${slotLabel(a.key)} · ${STL[a.status]}${a.origin==='amostra'?' · exemplo':''}</p>
+  <ol class="tl">${steps.map(([h,m],i) => `<li class="${i<done?'done':i===done?'now':''}"><b>${h}</b><span class="note">${i<done?'enviada':i===done?'próxima':'programada'}</span><div class="bubble">${esc(m)}</div></li>`).join('')}</ol>
+  <div class="row">${done < 4 ? `<button class="btn acc" type="button" data-step="next">Enviar "${steps[done][0].toLowerCase()}" agora</button>` : ''}
+  ${done >= 2 && done < 4 ? `<button class="btn ghost" type="button" data-step="confirm">Cliente respondeu 1</button><button class="btn ghost" type="button" data-step="move">Cliente pediu para remarcar</button>` : ''}
+  <button class="btn ghost" type="button" data-step="cancel">Cancelar e liberar o horário</button></div>`;
+}
+function stepAppt(kind) {
+  const a = S.appts.find(x => x.id === S.sel); if (!a) return;
+  if (kind === 'next') { a.steps = Math.min(4, a.steps + 1); if (a.steps === 2 && a.status !== 'confirmado') a.status = 'aguardando'; toast('Mensagem enviada'); }
+  if (kind === 'confirm') { a.status = 'confirmado'; toast(`${a.client.split(' ')[0]} confirmou presença`); }
+  if (kind === 'move') {
+    const nk = freeSlots(1)[0];
+    if (!nk) return toast('Sem horários livres na semana');
+    toast(`A IA ofereceu e remarcou para ${slotLabel(nk)}`); a.key = nk; a.status = 'confirmado'; a.steps = 1;
+  }
+  if (kind === 'cancel') { S.appts = S.appts.filter(x => x !== a); S.sel = null; toast('Horário liberado. A IA avisa quem está na lista de espera.'); }
+  renderAgenda();
+}
+
+/* ---------- recuperação ---------- */
+function contacts() {
+  return NAMES.map((n,i) => {
+    const [seg, segName] = P.segs[i % P.segs.length];
+    const pool = P.items.filter(x => x.p > 0);
+    const it = pool[hash(n + S.preset) % pool.length];
+        const dias = seg === 'inativo' ? 45 + hash(n) % 120 : 3 + hash(n) % 20;
+    return {id:'r'+i, nome:n, seg, segName, item:it.n, valor:it.p, dias};
+  });
+}
+function message(c) {
+  const first = c.nome.split(' ')[0];
+  const o = S.rec.offer === '10' ? 'Para você voltar, liberei 10% de desconto até sexta. ' : S.rec.offer === 'gift' ? `Na sua próxima visita tem ${P.gift}. ` : '';
+  const slot = freeSlots(1)[0];
+  const sl = slot ? slotLabel(slot).toLowerCase() : 'essa semana';
+  const T = {
+    orcamento:`Oi, ${first}! Aqui é da ${S.name}. Você pediu o valor de ${c.item.toLowerCase()} há ${c.dias} dias e não quero te deixar sem resposta. Ficou alguma dúvida? ${o}Tenho vaga ${sl}, quer que eu reserve?`,
+    inativo:`Oi, ${first}, sentimos sua falta na ${S.name}! Já faz ${c.dias} dias desde o seu último pedido de ${c.item.toLowerCase()}. ${o}Tenho vaga ${sl}. Quer que eu separe para você?`,
+    falta:`Oi, ${first}! Vi que não deu para vir no seu horário de ${c.item.toLowerCase()}, imprevistos acontecem. ${o}Quer remarcar? Tenho ${sl}.`,
+    carrinho:`Oi, ${first}! Seu pedido com ${c.item.toLowerCase()} ficou no carrinho. ${o}Quer que eu finalize para você? É só responder SIM que já mando para a cozinha.`
+  };
+  return T[c.seg];
+}
+function outcome(c) {
+  const h = hash(c.nome + S.preset + S.rec.offer) % 10, boost = S.rec.offer === 'none' ? 0 : 1;
+  return h < 2 + boost ? 'voltou' : h < 5 + boost ? 'respondeu' : 'semresp';
+}
+const RST = {fila:['Na fila',''], enviada:['Enviada',''], lida:['Lida',''], voltou:['Voltou a comprar','ok'], respondeu:['Respondeu','resp'], semresp:['Sem resposta','']};
+function renderRec() {
+  const R = S.rec, all = contacts();
+  const list = R.seg === 'all' ? all : all.filter(c => c.seg === R.seg);
+  $('segs').innerHTML = [['all','Todos']].concat(P.segs).map(([k,n]) => `<button type="button" data-seg="${k}" aria-pressed="${R.seg===k}">${esc(n)} (${k==='all'?all.length:all.filter(c=>c.seg===k).length})</button>`).join('');
+  $('rbody').innerHTML = list.map(c => {
+    const st = R.status[c.id], s = st ? RST[st] : null;
+    return `<tr class="pick${R.cur===c.id?' on':''}" data-r="${c.id}"><td><input type="checkbox" data-ck="${c.id}" ${R.picked.includes(c.id)?'checked':''} ${R.sent?'disabled':''} aria-label="Selecionar ${esc(c.nome)}"></td><td>${esc(c.nome)}</td><td class="hm">${esc(c.segName)}</td><td class="hm">${esc(c.item)}</td><td class="num">${brl(c.valor)}</td><td>${s ? `<span class="st ${s[1]}">${s[0]}</span>` : '<span class="note">—</span>'}</td></tr>`;
+  }).join('');
+  $('allck').checked = list.every(c => R.picked.includes(c.id)); $('allck').disabled = R.sent;
+  const cur = all.find(c => c.id === R.cur) || list[0] || all[0];
+  R.cur = cur.id;
+  $('prevfor').textContent = `Prévia para ${cur.nome} · ${cur.segName.toLowerCase()}`;
+  $('preview').textContent = message(cur);
+  $('offer').value = R.offer; $('offer').disabled = R.sent;
+  const picked = all.filter(c => R.picked.includes(c.id));
+  $('fire').textContent = R.sent ? 'Campanha enviada' : `Disparar para ${picked.length} contato${picked.length===1?'':'s'}`;
+  $('fire').disabled = R.sent || !picked.length;
+  const sent = picked.filter(c => R.status[c.id] && R.status[c.id] !== 'fila');
+  const resp = picked.filter(c => ['respondeu','voltou'].includes(R.status[c.id]));
+  const back = picked.filter(c => R.status[c.id] === 'voltou');
+  const pot = picked.reduce((s,c) => s + c.valor, 0);
+  $('rstats').innerHTML = [['Dinheiro parado na lista', brl(pot)],['Mensagens enviadas', sent.length],['Responderam', resp.length],['Receita recuperada', brl(back.reduce((s,c)=>s+c.valor,0)), 'hot']]
+    .map(([k,v,c]) => `<div class="stat ${c||''}"><span>${k}</span><b>${v}</b></div>`).join('');
+  const segRows = P.segs.map(([k,n]) => { const g = picked.filter(c => c.seg === k), v = g.filter(c => R.status[c.id]==='voltou').reduce((s,c)=>s+c.valor,0), tot = g.reduce((s,c)=>s+c.valor,0); return {n, v, tot}; });
+  const mx = Math.max(1, ...segRows.map(r => r.tot));
+  $('rbars').innerHTML = R.sent ? segRows.map(r => `<div class="b"><span>${esc(r.n)}</span><div class="t"><i style="width:${r.v/mx*100}%"></i></div><b>${brl(r.v)}</b></div>`).join('')
+    : '<p class="note" style="margin:0">Dispare a campanha para ver quanto volta em cada grupo.</p>';
+}
+let fireTimers = [];
+function fire() {
+  const R = S.rec, picked = contacts().filter(c => R.picked.includes(c.id));
+  if (!picked.length || R.sent) return;
+  R.sent = true; picked.forEach(c => R.status[c.id] = 'fila'); renderRec();
+  picked.forEach((c,i) => {
+    fireTimers.push(setTimeout(() => { R.status[c.id] = 'enviada'; renderRec(); }, 250 + i*180));
+    fireTimers.push(setTimeout(() => { R.status[c.id] = 'lida'; renderRec(); }, 900 + i*220));
+    fireTimers.push(setTimeout(() => { R.status[c.id] = outcome(c); renderRec(); }, 1700 + i*260));
+  });
+  toast(`${picked.length} mensagens personalizadas na fila de envio`);
+}
+function resetRec() { fireTimers.forEach(clearTimeout); fireTimers = []; S.rec.sent = false; S.rec.status = {}; renderRec(); }
+
+/* ---------- calculadora ---------- */
+const CF = ['contatos','semresp','conv','ticket','ag','falta','inat','reat','mens','impl'];
+function renderCalc() {
+  const c = S.calc;
+  for (const k of CF) if (document.activeElement !== $('c-'+k)) $('c-'+k).value = c[k];
+  const n = k => Math.max(0, +c[k] || 0);
+  const atend = n('contatos') * n('semresp')/100 * n('conv')/100 * n('ticket');
+  const faltas = n('ag') * n('falta')/100 * n('ticket');
+  const reat = n('inat') * n('reat')/100 * n('ticket');
+  const tot = atend + faltas + reat;
+  const rows = [['Vendas perdidas no atendimento', atend],['Horários vazios por falta', faltas],['Clientes parados que voltariam', reat]];
+  const mx = Math.max(1, ...rows.map(r => r[1]));
+  const ratio = n('mens') ? tot / n('mens') : 0;
+  const payback = tot ? Math.ceil((n('impl') + n('mens')) / (tot/30)) : 0;
+  $('calcout').innerHTML = `<p class="note" style="margin:0">Dinheiro que fica na mesa todo mês</p>
+  <div class="big">${brl(tot)}</div>
+  <div class="bars" style="margin:18px 0">${rows.map(([k,v]) => `<div class="b"><span>${k}</span><div class="t"><i style="width:${v/mx*100}%"></i></div><b>${brl(v)}</b></div>`).join('')}</div>
+  <p style="font-size:18px;margin:0 0 6px">Sua mensalidade de <b>${brl(n('mens'))}</b> ${ratio >= 1 ? `é <b>${ratio.toFixed(1).replace('.',',')} vezes menor</b> que isso.` : 'é maior que essa perda: ajuste os números ou o preço.'}</p>
+  <p style="font-size:18px;margin:0 0 14px">Se a IA recuperar só parte disso, implantação e primeira mensalidade se pagam em cerca de <b>${payback} dias</b>.</p>
+  <p class="note" style="margin:0">Conta: contatos × % sem resposta × % de conversão × ticket; agendamentos × % de faltas × ticket; parados × % que volta × ticket. Prazo considera a perda total dividida por 30 dias.</p>`;
+}
+
+/* ---------- geral ---------- */
+let toastT;
+function toast(x) { const t = $('toast'); t.textContent = x; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
+function route() {
+  const v = ['atendente','agenda','recuperacao','calculadora'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'atendente';
+  document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== 'v-' + v);
+  document.querySelectorAll('nav.tabs a').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+}
+function renderAll() {
+  $('preset').value = S.preset; if (document.activeElement !== $('bizname')) $('bizname').value = S.name;
+  renderChat(); renderLead(); renderAgenda(); renderRec(); renderCalc();
+}
+
+$('preset').addEventListener('change', e => { setPreset(e.target.value); toast(`Demo trocada para ${e.target.selectedOptions[0].text.toLowerCase()}`); });
+$('bizname').addEventListener('input', e => { S.name = e.target.value || P.name; renderChat(); renderDetail(); renderRec(); });
+$('bizname').addEventListener('change', () => { greet(); renderChat(); renderLead(); });
+$('sendform').addEventListener('submit', e => { e.preventDefault(); const v = $('msgin').value; $('msgin').value = ''; send(v); });
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) send(b.textContent); });
+$('resetchat').addEventListener('click', () => { clearTimeout(typingT); typingT = null; greet(); renderChat(); renderLead(); });
+$('week').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.a) { S.sel = b.dataset.a; renderAgenda(); if (innerWidth < 900) $('apdetail').scrollIntoView({behavior:'smooth',block:'start'}); }
+  else if (b.dataset.free) { $('bk-slot').value = b.dataset.free; $('bk-name').focus(); }
+});
+$('apdetail').addEventListener('click', e => { const b = e.target.closest('button[data-step]'); if (b) stepAppt(b.dataset.step); });
+$('bookform').addEventListener('submit', e => {
+  e.preventDefault();
+  const key = $('bk-slot').value, nm = $('bk-name').value.trim(); if (!key || !nm) return;
+  const a = {id:'f'+Date.now(), key, client:nm, phone:$('bk-phone').value || '—', svc:$('bk-svc').value, status:'novo', origin:'form', steps:1};
+  S.appts.push(a); S.sel = a.id; e.target.reset();
+  toast(`Confirmação enviada para ${nm.split(' ')[0]}`); renderAgenda();
+});
+$('segs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.rec.seg = b.dataset.seg; S.rec.cur = 0; renderRec(); } });
+$('rbody').addEventListener('click', e => {
+  const ck = e.target.closest('input[data-ck]');
+  if (ck) { const id = ck.dataset.ck; S.rec.picked = ck.checked ? [...S.rec.picked, id] : S.rec.picked.filter(x => x !== id); S.rec.cur = id; renderRec(); return; }
+  const tr = e.target.closest('tr[data-r]'); if (tr) { S.rec.cur = tr.dataset.r; renderRec(); }
+});
+$('allck').addEventListener('change', e => {
+  const all = contacts(), list = S.rec.seg === 'all' ? all : all.filter(c => c.seg === S.rec.seg), ids = list.map(c => c.id);
+  S.rec.picked = e.target.checked ? [...new Set([...S.rec.picked, ...ids])] : S.rec.picked.filter(x => !ids.includes(x)); renderRec();
+});
+$('offer').addEventListener('change', e => { S.rec.offer = e.target.value; renderRec(); });
+$('fire').addEventListener('click', fire);
+$('rreset').addEventListener('click', resetRec);
+for (const k of CF) $('c-'+k).addEventListener('input', e => { S.calc[k] = e.target.value; renderCalc(); });
+addEventListener('hashchange', route);
+
+function start(data) {
+  if (data && data.S && PRESETS[data.S.preset]) {
+    S = data.S; P = PRESETS[S.preset]; fireTimers = [];
+    if (S.rec.sent) for (const id in S.rec.status) if (['fila','enviada','lida'].includes(S.rec.status[id])) S.rec.status[id] = outcome(contacts().find(c => c.id === id));
+    renderAll();
+  } else setPreset('clinica');
+  route();
+}
+window.claude?.hot?.snapshot(() => ({S}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
