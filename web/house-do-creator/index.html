@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House do Creator</title>
+<meta name="claude:search" content="Site da agência House do Creator montado como um catálogo de streaming: banner de destaque, fileiras de creators, cases e serviços com rolagem lateral e fichas que abrem ao clicar. Fundo escuro quente com coral e azul-petróleo. Tem busca, seção de como funciona e formulário de contato que monta a mensagem para copiar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#17110f;--bg2:#221916;--card:#2c211d;--ink:#f6ece6;--mute:#c4b2a8;--coral:#ff6a4d;--teal:#1fb5a5;--line:#3b2d28}
+:root[data-theme=light]{color-scheme:light;--bg:#fbf4ef;--bg2:#f2e6de;--card:#fff;--ink:#1d1412;--mute:#6b5850;--line:#e4d4ca}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#fbf4ef;--bg2:#f2e6de;--card:#fff;--ink:#1d1412;--mute:#6b5850;--line:#e4d4ca}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px Sora,sans-serif;white-space:nowrap}
+.logo b{color:var(--coral)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mute);font-weight:500}
+nav a:hover{color:var(--ink)}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:0 14px;height:44px}
+.search input{background:none;border:0;color:var(--ink);font-size:16px;width:min(26vw,220px);outline:none}
+@media(max-width:760px){nav{display:none}.search input{width:130px}}
+@media(max-width:480px){header{gap:10px}.logo{font-size:16px;gap:6px}.search{padding:0 10px}.search input{width:72px}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:clamp(24px,4vw,48px);background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero h1{font-size:clamp(34px,5vw,54px);margin:10px 0 16px}
+.hero p{color:var(--mute);font-size:17px;max-width:52ch;margin:0 0 24px}
+.tag{display:inline-block;background:var(--teal);color:#06201d;font-weight:700;font-size:13px;padding:4px 10px;border-radius:6px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:0;cursor:pointer;font-weight:700;text-decoration:none}
+.btn.main{background:var(--coral);color:#250b05}
+.btn.sec{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink)}
+.btn:hover{filter:brightness(1.08)}
+.stage{border-radius:22px;overflow:hidden;aspect-ratio:16/11;box-shadow:0 30px 60px -30px #000}
+.stage svg{display:block;width:100%;height:100%}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.stage{order:-1}}
+
+/* rows */
+.row{padding-block:18px}
+.rowhead{display:flex;align-items:end;gap:12px;margin-bottom:12px}
+.rowhead h2{font-size:clamp(22px,2.6vw,28px)}
+.rowhead span{color:var(--mute);font-size:14px}
+.arrows{margin-left:auto;display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;font-size:20px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.item{flex:0 0 clamp(200px,24vw,270px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;color:var(--ink);padding:0;transition:transform .2s,box-shadow .2s}
+.item:hover,.item:focus-visible{transform:translateY(-6px) scale(1.03);box-shadow:0 18px 36px -18px #000}
+.poster{aspect-ratio:16/10;position:relative;display:grid;place-items:center;overflow:hidden}
+.poster .ini{font:800 clamp(40px,5vw,60px) Sora,sans-serif;color:#fff;mix-blend-mode:overlay;opacity:.9}
+.poster .lbl{position:absolute;left:10px;bottom:10px;background:#0009;color:#fff;font-size:13px;padding:3px 8px;border-radius:6px}
+.meta{padding:12px 14px 14px}
+.meta h3{font-size:17px;margin-bottom:4px}
+.meta p{margin:0;color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips i{font-style:normal;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mute)}
+.empty{color:var(--mute);padding:8px 0}
+.note{color:var(--mute);font-size:13px;margin:4px 0 0}
+
+/* how */
+.how{background:var(--bg2)}
+.how h2,.contact h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:22px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cols h3{font-size:20px;margin-bottom:14px;color:var(--coral)}
+.cols h3.t{color:var(--teal)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--bg);font-family:Sora;font-size:16px}
+.steps span{color:var(--mute)}
+.steps strong{display:block;color:var(--ink)}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px)}
+.contact p{color:var(--mute);max-width:46ch}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,26px)}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+label.full{grid-column:1/-1}
+input,select,textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+.out{grid-column:1/-1;display:none;gap:10px}
+.out.on{display:grid}
+.out pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0;font:14px/1.5 "DM Sans",sans-serif}
+@media(max-width:820px){.contact{grid-template-columns:1fr}}
+@media(max-width:480px){form{grid-template-columns:1fr}}
+
+/* modal */
+dialog{border:0;padding:0;border-radius:18px;background:var(--card);color:var(--ink);width:min(640px,calc(100% - 24px));max-height:calc(100% - 24px);box-shadow:0 40px 80px -20px #000}
+dialog::backdrop{background:#000a}
+dialog .poster{aspect-ratio:16/8}
+dialog .body{padding:20px 22px 24px}
+dialog h3{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+dialog ul{padding-left:20px;color:var(--mute)}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px;cursor:pointer;z-index:2}
+
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer .logo{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#topo" aria-label="House do Creator, início">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#ff6a4d"/><path d="M13 13.5v8l7-4z" fill="#17110f"/></svg>
+    <span>house <b>do</b> creator</span>
+  </a>
+  <nav>
+    <a href="#creators">Creators</a>
+    <a href="#cases">Cases</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#como">Como funciona</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <label class="search" for="q">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="Buscar nicho, creator…" aria-label="Buscar">
+  </label>
+</header>
+
+<main id="topo">
+<section class="band hero">
+  <div>
+    <span class="tag">Em cartaz na casa</span>
+    <h1>Creators com cara de série. Campanhas com cara de estreia.</h1>
+    <p>A House do Creator agencia, produz e conecta creators a marcas. Navegue pelo nosso catálogo como se fosse uma plataforma de streaming e monte o elenco da sua próxima campanha.</p>
+    <div class="ctas">
+      <a class="btn main" href="#creators">▶ Ver o elenco</a>
+      <a class="btn sec" href="#contato">Quero uma campanha</a>
+    </div>
+  </div>
+  <div class="stage">
+    <svg viewBox="0 0 640 440" role="img" aria-label="Ilustração de um estúdio de gravação com ring light, câmera e celular">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1f1a"/><stop offset="1" stop-color="#1c1210"/></linearGradient>
+        <linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1b17"/><stop offset="1" stop-color="#120c0a"/></linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd9cc" stop-opacity=".55"/><stop offset="1" stop-color="#ff6a4d" stop-opacity="0"/></radialGradient>
+        <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1fb5a5"/><stop offset="1" stop-color="#0d5f57"/></linearGradient>
+      </defs>
+      <rect width="640" height="440" fill="url(#wall)"/>
+      <rect y="320" width="640" height="120" fill="url(#flr)"/>
+      <!-- backdrop panels -->
+      <rect x="40" y="40" width="150" height="250" rx="10" fill="#4a2a23"/>
+      <rect x="40" y="40" width="150" height="250" rx="10" fill="none" stroke="#5e372e" stroke-width="2"/>
+      <rect x="62" y="64" width="106" height="66" rx="6" fill="#ff6a4d" opacity=".85"/>
+      <rect x="62" y="142" width="106" height="66" rx="6" fill="#1fb5a5" opacity=".7"/>
+      <rect x="62" y="220" width="106" height="48" rx="6" fill="#f6ece6" opacity=".18"/>
+      <!-- glow -->
+      <circle cx="400" cy="170" r="190" fill="url(#glow)"/>
+      <!-- ring light -->
+      <line x1="400" y1="268" x2="400" y2="396" stroke="#2b2b2b" stroke-width="8"/>
+      <path d="M400 396 360 432M400 396 440 432M400 396v36" stroke="#2b2b2b" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="400" cy="170" r="98" fill="none" stroke="#fff3ee" stroke-width="20"/>
+      <circle cx="400" cy="170" r="98" fill="none" stroke="#ffd2c4" stroke-width="4" stroke-dasharray="2 10"/>
+      <!-- phone in ring -->
+      <rect x="370" y="112" width="60" height="112" rx="10" fill="#111"/>
+      <rect x="375" y="120" width="50" height="96" rx="6" fill="url(#scr)"/>
+      <circle cx="400" cy="158" r="12" fill="#f6ece6" opacity=".9"/>
+      <path d="M380 210c4-22 36-22 40 0z" fill="#f6ece6" opacity=".9"/>
+      <circle cx="414" cy="128" r="4" fill="#ff6a4d"/>
+      <!-- camera on tripod -->
+      <path d="M548 300 520 432M548 300 576 432M548 300v132" stroke="#3a3a3a" stroke-width="6" stroke-linecap="round"/>
+      <rect x="506" y="248" width="86" height="56" rx="8" fill="#232323"/>
+      <rect x="506" y="248" width="86" height="12" rx="6" fill="#383838"/>
+      <circle cx="526" cy="276" r="20" fill="#0d0d0d" stroke="#4a4a4a" stroke-width="4"/>
+      <circle cx="521" cy="271" r="5" fill="#1fb5a5"/>
+      <circle cx="580" cy="260" r="4" fill="#ff6a4d"/>
+      <!-- chair -->
+      <rect x="230" y="300" width="96" height="18" rx="8" fill="#ff6a4d"/>
+      <rect x="236" y="240" width="84" height="62" rx="12" fill="#e85a3f"/>
+      <path d="M248 318 240 400M308 318 316 400" stroke="#5a3a33" stroke-width="7" stroke-linecap="round"/>
+      <!-- plant -->
+      <path d="M118 400c-6-40 4-70 20-90M126 400c4-36 22-58 44-64M112 400c-14-30-22-52-44-60" stroke="#1fb5a5" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <rect x="96" y="392" width="52" height="40" rx="6" fill="#c9533b"/>
+      <!-- floor shadows -->
+      <ellipse cx="548" cy="434" rx="50" ry="6" fill="#000" opacity=".35"/>
+      <ellipse cx="400" cy="434" rx="48" ry="6" fill="#000" opacity=".35"/>
+      <ellipse cx="278" cy="404" rx="56" ry="6" fill="#000" opacity=".35"/>
+      <!-- REC -->
+      <rect x="470" y="34" width="122" height="34" rx="17" fill="#000" opacity=".55"/>
+      <circle cx="490" cy="51" r="7" fill="#ff6a4d"/>
+      <text x="506" y="57" fill="#fff" font-family="Sora, sans-serif" font-weight="700" font-size="16">GRAVANDO</text>
+    </svg>
+  </div>
+</section>
+
+<div id="rows"></div>
+
+<section class="band how" id="como">
+  <h2>Como funciona a casa</h2>
+  <div class="cols">
+    <div>
+      <h3>Para marcas</h3>
+      <ol class="steps" id="stepsMarca"></ol>
+    </div>
+    <div>
+      <h3 class="t">Para creators</h3>
+      <ol class="steps" id="stepsCreator"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contato">
+  <div>
+    <h2>Bora estrear sua campanha?</h2>
+    <p>Conte o que você precisa. O formulário monta a mensagem pronta para você copiar e mandar no WhatsApp ou por e-mail para a equipe da casa.</p>
+    <p class="note">Os contatos oficiais da agência ainda precisam ser colocados aqui.</p>
+  </div>
+  <form id="f" novalidate>
+    <label>Seu nome<input id="nome" name="nome" autocomplete="name" required></label>
+    <label>Empresa ou @<input id="empresa" name="empresa"></label>
+    <label>Você é
+      <select id="perfil" name="perfil">
+        <option>Marca ou empresa</option>
+        <option>Creator querendo entrar na casa</option>
+        <option>Agência parceira</option>
+      </select>
+    </label>
+    <label>Interesse
+      <select id="interesse" name="interesse"></select>
+    </label>
+    <label class="full">Mensagem<textarea id="msg" name="msg" placeholder="Objetivo, prazo, nicho que você procura…"></textarea></label>
+    <button class="btn main full" type="submit" style="grid-column:1/-1">Montar mensagem</button>
+    <div class="out" id="out">
+      <pre id="txt"></pre>
+      <button class="btn sec" type="button" id="copy">Copiar mensagem</button>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer class="band">
+  <span class="logo">house <b>do</b> creator</span>
+  <span>Agência de creators, produção e campanhas.</span>
+  <a href="#topo">Voltar ao topo</a>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <button class="x" id="close" aria-label="Fechar">×</button>
+  <div class="poster" id="dPoster"></div>
+  <div class="body">
+    <h3 id="dTitle"></h3>
+    <p id="dSub" style="color:var(--mute);margin:0 0 10px"></p>
+    <div class="chips" id="dChips"></div>
+    <ul id="dList"></ul>
+    <a class="btn main" href="#contato" id="dCta">Quero isso na minha campanha</a>
+  </div>
+</dialog>
+
+<script>
+{
+/* Conteúdo de exemplo: troque pelos creators, cases e serviços reais da agência. */
+const DATA = [
+  { id:'creators', title:'Creators da casa', sub:'Conteúdo de exemplo', items:[
+    { t:'Lia Moura', s:'Moda e beleza', c:['#ff6a4d','#7a1f3d'], tags:['Reels','TikTok','Publi'], d:['Looks do dia e tutoriais de maquiagem rápida','Formato forte: antes e depois em 15 segundos','Disponível para campanhas de lançamento'] },
+    { t:'Rafa Dias', s:'Games e tecnologia', c:['#1fb5a5','#0b2e4f'], tags:['Lives','YouTube','Twitch'], d:['Lives semanais e reviews de setup','Linguagem descontraída, público jovem','Bom para unboxing e ativações ao vivo'] },
+    { t:'Nina Kalil', s:'Gastronomia', c:['#f2a541','#7a2e12'], tags:['Receitas','UGC','Reels'], d:['Receitas em até 1 minuto','Fotografia de produto caprichada','Ideal para marcas de alimentos e utensílios'] },
+    { t:'Theo Ramos', s:'Fitness e bem-estar', c:['#e8505b','#2a1a3d'], tags:['Treinos','Stories','Desafios'], d:['Desafios de 7 e 30 dias','Rotina real, sem filtro','Combina com suplementos e vestuário esportivo'] },
+    { t:'Duda Prado', s:'Humor e lifestyle', c:['#ff8e6e','#3d1f6b'], tags:['Esquetes','TikTok','Trends'], d:['Esquetes com personagens recorrentes','Rápida em entrar em trends','Ótima para awareness de marca'] },
+    { t:'Caio Lins', s:'Finanças pessoais', c:['#2fc4b2','#1b3a2f'], tags:['Carrossel','YouTube','Educação'], d:['Explica dinheiro sem economês','Carrosséis salváveis','Indicado para bancos digitais e apps'] },
+    { t:'Bia Tavares', s:'Maternidade e família', c:['#ffb199','#6b2f3a'], tags:['Stories','UGC','Rotina'], d:['Rotina de casa com dois filhos','Comunidade muito engajada nos stories','Combina com marcas de casa e infantil'] },
+  ]},
+  { id:'cases', title:'Cases de campanha', sub:'Formatos que a casa entrega. Conteúdo de exemplo', items:[
+    { t:'Lançamento em série', s:'Campanha em episódios', c:['#ff6a4d','#2b1410'], tags:['Multi-creator','4 semanas'], d:['Cada creator grava um "episódio" da história da marca','Teaser, estreia, bastidores e final','Calendário fechado e aprovação por episódio'] },
+    { t:'Desafio da marca', s:'Ação participativa', c:['#1fb5a5','#10302c'], tags:['Trend','Hashtag'], d:['Creators puxam um desafio com regra simples','Público reproduz com a hashtag da campanha','Curadoria dos melhores conteúdos para a marca'] },
+    { t:'Live de lançamento', s:'Evento ao vivo', c:['#f2a541','#33180c'], tags:['Live','Cupom'], d:['Live com demonstração do produto','Cupom exclusivo durante a transmissão','Corte dos melhores momentos depois'] },
+    { t:'UGC em escala', s:'Banco de criativos', c:['#e8505b','#2a0f1a'], tags:['UGC','Ads'], d:['Lote de vídeos curtos para anúncios','Várias aberturas para teste A/B','Direitos de uso combinados em contrato'] },
+    { t:'Embaixador da temporada', s:'Contrato recorrente', c:['#ff8e6e','#2d1838'], tags:['3–6 meses','Exclusividade'], d:['Um rosto fixo para a marca durante a temporada','Entregas mensais planejadas','Relatório de cada ciclo'] },
+  ]},
+  { id:'servicos', title:'Serviços', sub:'O que a casa faz por marcas e creators', items:[
+    { t:'Casting de creators', s:'Para marcas', c:['#1fb5a5','#0b2e4f'], tags:['Curadoria'], d:['Seleção de creators pelo perfil do público','Shortlist com prós e contras de cada nome','Negociação de cachê e entregas'] },
+    { t:'Gestão de carreira', s:'Para creators', c:['#ff6a4d','#7a1f3d'], tags:['Agenciamento'], d:['Posicionamento e media kit','Prospecção ativa de marcas','Contratos, prazos e cobranças'] },
+    { t:'Produção e estúdio', s:'Para os dois', c:['#f2a541','#7a2e12'], tags:['Roteiro','Gravação','Edição'], d:['Roteiro e direção de conteúdo','Estúdio com luz e som prontos','Edição para cada plataforma'] },
+    { t:'Planejamento de campanha', s:'Para marcas', c:['#e8505b','#2a1a3d'], tags:['Estratégia'], d:['Objetivo, público e mensagem','Calendário de publicações','Acompanhamento e relatório final'] },
+    { t:'Mídia paga com creators', s:'Para marcas', c:['#2fc4b2','#1b3a2f'], tags:['Ads','Whitelisting'], d:['Impulsionamento de conteúdo de creator','Uso do perfil do creator em anúncios','Testes de criativo e otimização'] },
+  ]},
+];
+const STEPS = {
+  stepsMarca:[
+    ['Briefing','Você conta objetivo, público, prazo e verba.'],
+    ['Elenco','A casa monta uma shortlist de creators para a campanha.'],
+    ['Produção','Roteiro, gravação e aprovação de cada entrega.'],
+    ['Estreia','Publicação no calendário combinado e relatório no fim.'],
+  ],
+  stepsCreator:[
+    ['Inscrição','Mande seu @ e seu nicho pelo formulário.'],
+    ['Conversa','A equipe entende seu momento e seus objetivos.'],
+    ['Plano','Posicionamento, media kit e metas de marca.'],
+    ['Campanhas','A casa leva você até as marcas certas.'],
+  ],
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini = t => t.split(' ').filter(w => w.length > 2).map(w => w[0].toUpperCase()).slice(0,2).join('');
+const posterBg = c => `background:radial-gradient(circle at 80% 20%,${c[0]}cc,transparent 55%),linear-gradient(135deg,${c[0]},${c[1]})`;
+const rowsEl = document.getElementById('rows');
+const q = document.getElementById('q');
+
+function card(it, r, i){
+  return `<button class="item" data-r="${r}" data-i="${i}">
+    <div class="poster" style="${posterBg(it.c)}"><span class="ini">${esc(ini(it.t))}</span><span class="lbl">${esc(it.s)}</span></div>
+    <div class="meta"><h3>${esc(it.t)}</h3><p>${esc(it.d[0])}</p>
+    <div class="chips">${it.tags.map(t=>`<i>${esc(t)}</i>`).join('')}</div></div>
+  </button>`;
+}
+
+function render(){
+  const term = q.value.trim().toLowerCase();
+  rowsEl.innerHTML = DATA.map((row, r) => {
+    const list = row.items.map((it,i)=>[it,i]).filter(([it]) => !term || [it.t,it.s,...it.tags,...it.d].join(' ').toLowerCase().includes(term));
+    return `<section class="band row" id="${row.id}">
+      <div class="rowhead"><div><h2>${esc(row.title)}</h2><span>${esc(row.sub)}</span></div>
+      <div class="arrows"><button aria-label="Anterior" data-dir="-1" data-rail="${row.id}">‹</button><button aria-label="Próximo" data-dir="1" data-rail="${row.id}">›</button></div></div>
+      <div class="rail" id="rail-${row.id}" tabindex="0" aria-label="${esc(row.title)}">${list.length ? list.map(([it,i])=>card(it,r,i)).join('') : '<p class="empty">Nada encontrado nesta fileira.</p>'}</div>
+    </section>`;
+  }).join('');
+}
+
+const dlg = document.getElementById('dlg');
+function open(r, i){
+  const it = DATA[r].items[i];
+  const p = document.getElementById('dPoster');
+  p.setAttribute('style', posterBg(it.c));
+  p.innerHTML = `<span class="ini">${esc(ini(it.t))}</span><span class="lbl">${esc(it.s)}</span>`;
+  document.getElementById('dTitle').textContent = it.t;
+  document.getElementById('dSub').textContent = `${DATA[r].title} · ${it.s}`;
+  document.getElementById('dChips').innerHTML = it.tags.map(t=>`<i>${esc(t)}</i>`).join('');
+  document.getElementById('dList').innerHTML = it.d.map(x=>`<li>${esc(x)}</li>`).join('');
+  document.getElementById('dCta').dataset.pick = it.t;
+  dlg.showModal();
+}
+
+rowsEl.addEventListener('click', e => {
+  const a = e.target.closest('[data-dir]');
+  if (a){ const rail = document.getElementById('rail-'+a.dataset.rail); rail.scrollBy({left:+a.dataset.dir*rail.clientWidth*.85,behavior:'smooth'}); return; }
+  const c = e.target.closest('.item');
+  if (c) open(+c.dataset.r, +c.dataset.i);
+});
+rowsEl.addEventListener('keydown', e => {
+  if (!e.target.classList.contains('rail') || !/Arrow(Left|Right)/.test(e.key)) return;
+  e.preventDefault();
+  e.target.scrollBy({left:(e.key==='ArrowRight'?1:-1)*e.target.clientWidth*.85,behavior:'smooth'});
+});
+document.getElementById('close').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+const sel = document.getElementById('interesse');
+sel.innerHTML = ['Ainda não sei', ...DATA.flatMap(r => r.items.map(it => `${r.title}: ${it.t}`))].map(o=>`<option>${esc(o)}</option>`).join('');
+document.getElementById('dCta').addEventListener('click', e => {
+  const pick = e.currentTarget.dataset.pick;
+  const opt = [...sel.options].find(o => o.text.endsWith(': '+pick));
+  if (opt) sel.value = opt.text;
+  dlg.close();
+});
+
+const f = document.getElementById('f');
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  if (!v('nome')){ document.getElementById('nome').focus(); return; }
+  const txt = [
+    'Olá, House do Creator!',
+    `Sou ${v('nome')}${v('empresa') ? ' ('+v('empresa')+')' : ''}.`,
+    `Perfil: ${v('perfil')}`,
+    `Interesse: ${v('interesse')}`,
+    v('msg') && `\n${v('msg')}`,
+  ].filter(Boolean).join('\n');
+  document.getElementById('txt').textContent = txt;
+  document.getElementById('out').classList.add('on');
+});
+document.getElementById('copy').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(document.getElementById('txt').textContent); b.textContent = 'Copiado!'; }
+  catch { b.textContent = 'Selecione o texto acima e copie'; }
+  setTimeout(() => b.textContent = 'Copiar mensagem', 2500);
+});
+
+document.getElementById('stepsMarca').innerHTML = STEPS.stepsMarca.map(([a,b],i)=>`<li><b>${i+1}</b><div><strong>${esc(a)}</strong><span>${esc(b)}</span></div></li>`).join('');
+document.getElementById('stepsCreator').innerHTML = STEPS.stepsCreator.map(([a,b],i)=>`<li><b>${i+1}</b><div><strong>${esc(a)}</strong><span>${esc(b)}</span></div></li>`).join('');
+
+q.addEventListener('input', render);
+render();
+
+addEventListener('claude:export', e => e.detail.setRows('#rows', DATA.flatMap(r => r.items.map(it => ({Fileira:r.title, Nome:it.t, Categoria:it.s, Tags:it.tags.join(', '), Detalhes:it.d.join(' / ')})))));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
