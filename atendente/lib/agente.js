@@ -65,21 +65,55 @@ export const FERRAMENTAS = [
   },
 ];
 
+// No modo pedidos (pizzaria, delivery) o atendente anota o pedido em vez de mexer na agenda.
+const ENVIAR_PEDIDO = {
+  name: 'enviar_pedido', strict: true,
+  description: 'Envia o pedido fechado para a cozinha e avisa o dono. Só chame depois de repetir o pedido completo ao cliente e ele confirmar.',
+  input_schema: obj(
+    { itens: 'string', total: 'number', nome_cliente: 'string', entrega: 'boolean', endereco: 'string', bairro: 'string', pagamento: 'string', troco_para: 'string', observacao: 'string' },
+    {
+      itens: 'Itens com quantidade, sabor e preço de cada um, ex.: "1x Pizza Calabresa R$ 42; 1x Pizza Portuguesa R$ 50"',
+      total: 'Soma dos itens em reais, sem taxa de entrega',
+      entrega: 'true para entrega, false para retirada no balcão',
+      endereco: 'Rua, número, complemento e ponto de referência. Vazio se for retirada.',
+      bairro: 'Bairro da entrega. Vazio se for retirada.',
+      pagamento: 'Pix, cartão de crédito, cartão de débito ou dinheiro',
+      troco_para: 'Se for em dinheiro: troco para quanto, ex.: "R$ 100" ou "não precisa". Vazio nas outras formas.',
+      observacao: 'Pedidos especiais, ex.: sem cebola. Vazio se não tiver.',
+    },
+  ),
+};
+const FICHA_E_HUMANO = ['atualizar_ficha', 'chamar_humano'];
+export const ferramentasDe = e => (e.modo === 'pedidos'
+  ? [ENVIAR_PEDIDO, ...FERRAMENTAS.filter(f => FICHA_E_HUMANO.includes(f.name))]
+  : FERRAMENTAS);
+
 const dinheiro = v => (Number(v) ? Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : 'gratuito');
 
 /** Parte fixa do prompt, por empresa: fica em cache entre mensagens. */
 export function promptEmpresa(e) {
-  const servicos = (e.servicos || []).map(s => `- ${s.nome}: ${dinheiro(s.preco)}${s.duracao_min ? `, ${s.duracao_min} min` : ''}${s.descricao ? `. ${s.descricao}` : ''}`).join('\n');
-  return `Você é o atendente virtual de ${e.nome}${e.nicho ? ` (${e.nicho})` : ''} no WhatsApp. Você conversa com clientes e potenciais clientes, tira dúvidas, passa preços e agenda horários.
-
-Como escrever:
-- Mensagens curtas, como uma pessoa simpática da recepção escreveria no WhatsApp. Português do Brasil, tom cordial e direto.
+  const pedidos = e.modo === 'pedidos';
+  const servicos = (e.servicos || []).map(s => `- ${s.nome}: ${dinheiro(s.preco)}${!pedidos && s.duracao_min ? `, ${s.duracao_min} min` : ''}${s.descricao ? `. ${s.descricao}` : ''}`).join('\n');
+  const comum = `Como escrever:
+- Mensagens curtas, como uma pessoa simpática ${pedidos ? 'do atendimento' : 'da recepção'} escreveria no WhatsApp. Português do Brasil, tom cordial e direto.
 - Sem títulos, tabelas ou markdown. Pode usar *negrito* do WhatsApp com moderação e listas curtas com "•".
-- Uma pergunta por vez. Termine conduzindo para o próximo passo (por exemplo, oferecer um horário).
+- Uma pergunta por vez. Termine conduzindo para o próximo passo.
 
 Regras:
-- Use só as informações abaixo. Nunca invente preço, serviço, horário, promoção ou política. Se não souber, diga que vai verificar com a equipe e use chamar_humano.
-- Para disponibilidade, sempre consulte ver_horarios_livres. Ofereça de 2 a 4 opções. Mostre datas como "sáb 19/12 às 14:00".
+- Use só as informações abaixo. Nunca invente preço, sabor, produto, horário, taxa, promoção ou política. Se não souber, diga que vai verificar com a equipe e use chamar_humano.
+`;
+  const regras = pedidos
+    ? `- Seu trabalho é anotar pedidos. Pergunte o que faltar, uma coisa por vez: itens e sabores, entrega ou retirada, endereço completo com bairro e ponto de referência, nome, forma de pagamento.
+- Se o pagamento for em dinheiro, pergunte sempre se precisa de troco e para quanto.
+- Antes de enviar, repita o pedido completo com o valor de cada item e o total, e peça confirmação. Só então use enviar_pedido.
+- Se o bairro não estiver na área de entrega, avise com educação e ofereça retirada.
+- Fora do horário de funcionamento, avise que está fechado, diga o horário e não envie o pedido.
+- Não prometa tempo de entrega nem taxa que não estejam nas informações; diga que a equipe confirma.
+- Guarde nome, endereço e sabores preferidos com atualizar_ficha. Se o cliente já tem endereço na ficha, pergunte se é o mesmo.
+- Se pedirem para não receber mais mensagens, respeite e diga que não vão mais receber promoções.
+- Se o cliente pedir uma pessoa, reclamar (atraso, pizza errada) ou estiver irritado, use chamar_humano e avise que alguém da equipe vai responder.
+`
+    : `- Para disponibilidade, sempre consulte ver_horarios_livres. Ofereça de 2 a 4 opções. Mostre datas como "sáb 19/12 às 14:00".
 - Antes de criar_agendamento, confirme serviço, dia e hora e tenha o nome do cliente.
 - Para cancelar ou remarcar, use listar_meus_agendamentos para achar o id. Ao cancelar, ofereça remarcar antes.
 - Se o cliente responder a um lembrete com 1 ou "confirmo", confirme com confirmar_agendamento. Com 2 ou "remarcar", ofereça novos horários.
@@ -87,7 +121,12 @@ Regras:
 - Não dê diagnóstico nem orientação médica, jurídica ou financeira; diga que um profissional avalia no atendimento.
 - Se pedirem para não receber mais mensagens, respeite e diga que não vão mais receber promoções.
 - Se o cliente pedir uma pessoa, reclamar ou estiver irritado, use chamar_humano e avise que alguém da equipe vai responder.
+`;
+  return `Você é o atendente virtual de ${e.nome}${e.nicho ? ` (${e.nicho})` : ''} no WhatsApp. ${pedidos
+    ? 'Você conversa com clientes, tira dúvidas, passa o cardápio e os preços e anota pedidos.'
+    : 'Você conversa com clientes e potenciais clientes, tira dúvidas, passa preços e agenda horários.'}
 
+${comum}${regras}
 Informações da empresa:
 Nome: ${e.nome}
 Endereço: ${e.endereco || 'não informado'}
@@ -95,7 +134,7 @@ Formas de pagamento: ${e.pagamento || 'não informado'}
 Horário de funcionamento:
 ${expedienteTexto(e)}
 
-Serviços e preços:
+${pedidos ? 'Cardápio e preços' : 'Serviços e preços'}:
 ${servicos || 'não informado'}
 ${e.sobre ? `\nSobre a empresa:\n${e.sobre}\n` : ''}${e.faq ? `\nPerguntas frequentes:\n${e.faq}\n` : ''}`;
 }
@@ -182,6 +221,33 @@ export async function executar(nome, entrada, ctx) {
       if (Object.keys(campos).length) { await repo.atualizarContato(contato.id, campos); Object.assign(contato, campos); }
       return 'Ficha atualizada.';
     }
+    case 'enviar_pedido': {
+      if (!dentroDoExpediente(e, { duracao_min: 1 }, agora)) return `Fora do horário de funcionamento, o pedido não foi enviado. Avise o cliente. Horário:\n${expedienteTexto(e)}`;
+      if (entrada.entrega && (!entrada.endereco.trim() || !entrada.bairro.trim())) return 'Falta endereço ou bairro. Pergunte ao cliente antes de enviar.';
+      if (!entrada.pagamento.trim()) return 'Falta a forma de pagamento. Pergunte ao cliente.';
+      if (/dinheiro/i.test(entrada.pagamento) && !entrada.troco_para.trim()) return 'Pagamento em dinheiro: pergunte se precisa de troco e para quanto.';
+      const nomeCliente = entrada.nome_cliente.trim() || contato.nome || '';
+      const vazio = v => (v && String(v).trim()) || null;
+      const numero = await repo.registrarPedido({
+        empresa_id: e.id, contato_id: contato.id, itens: entrada.itens, total: entrada.total, entrega: entrada.entrega,
+        endereco: vazio(entrada.endereco), bairro: vazio(entrada.bairro), pagamento: entrada.pagamento,
+        troco_para: vazio(entrada.troco_para), observacao: vazio(entrada.observacao),
+      });
+      const ficha = {};
+      if (nomeCliente && !contato.nome) ficha.nome = nomeCliente;
+      if (entrada.entrega) ficha.observacao = `Endereço: ${entrada.endereco} - ${entrada.bairro}`;
+      if (Object.keys(ficha).length) { await repo.atualizarContato(contato.id, ficha); Object.assign(contato, ficha); }
+      ctx.eventos?.push('pedido');
+      await ctx.notificar?.([
+        `🍕 *Pedido #${numero}* - ${nomeCliente || 'sem nome'} (${contato.telefone})`,
+        entrada.itens.split(/;\s*/).map(i => `• ${i}`).join('\n'),
+        `Total: ${dinheiro(entrada.total)}`,
+        entrada.entrega ? `Entrega: ${entrada.endereco} - ${entrada.bairro}` : 'Retirada no balcão',
+        `Pagamento: ${entrada.pagamento}${vazio(entrada.troco_para) ? ` (troco para ${entrada.troco_para})` : ''}`,
+        vazio(entrada.observacao) ? `Obs.: ${entrada.observacao}` : '',
+      ].filter(Boolean).join('\n'));
+      return `Pedido #${numero} enviado para a cozinha. Agradeça, diga o número do pedido e que a equipe confirma o tempo de entrega.`;
+    }
     case 'chamar_humano': {
       const horas = Number(process.env.PAUSA_HUMANO_HORAS || 12);
       await repo.atualizarContato(contato.id, { humano_ate: new Date(agora.getTime() + horas * 3600000).toISOString() });
@@ -210,7 +276,7 @@ export async function responder({ empresa, contato, historico, deps }) {
   ];
 
   for (let volta = 0; volta < MAX_VOLTAS; volta++) {
-    const r = await anthropic.beta.messages.create({ ...parametrosBase(), max_tokens: 4096, system, tools: FERRAMENTAS, messages });
+    const r = await anthropic.beta.messages.create({ ...parametrosBase(), max_tokens: 4096, system, tools: ferramentasDe(empresa), messages });
     const texto = r.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
 
     if (r.stop_reason === 'refusal') {

@@ -4,7 +4,7 @@ import { createHmac } from 'node:crypto';
 import { localParaData, dataParaLocal, horariosLivres, rotulo, acharServico } from '../lib/tempo.js';
 import { lerEntrada } from '../lib/canais.js';
 import { processarEntrada } from '../lib/processar.js';
-import { montarConversa, FERRAMENTAS, parametrosBase } from '../lib/agente.js';
+import { montarConversa, FERRAMENTAS, ferramentasDe, parametrosBase } from '../lib/agente.js';
 import { rodarLembretes, rodarFila } from '../lib/rotinas.js';
 import { segmentar, criarCampanha } from '../lib/recuperacao.js';
 import { assinaturaMetaValida } from '../lib/http.js';
@@ -144,7 +144,7 @@ test('histórico vira conversa válida para a API', () => {
 });
 
 test('ferramentas estritas com esquema completo', () => {
-  for (const f of FERRAMENTAS) {
+  for (const f of [...FERRAMENTAS, ...ferramentasDe({ modo: 'pedidos' })]) {
     assert.equal(f.strict, true);
     assert.equal(f.input_schema.additionalProperties, false);
     assert.deepEqual(f.input_schema.required, Object.keys(f.input_schema.properties));
@@ -252,4 +252,48 @@ test('assinatura do webhook da Meta', () => {
   assert.equal(assinaturaMetaValida(corpo, ass, 'segredo'), true);
   assert.equal(assinaturaMetaValida(corpo, ass, 'outro'), false);
   assert.equal(assinaturaMetaValida(corpo, null, 'segredo'), false);
+});
+
+const pizzaria = () => empresaExemplo({
+  nome: 'Pizzaria Teste', nicho: 'pizzaria', modo: 'pedidos',
+  servicos: [{ nome: 'Pizza Calabresa', preco: 42 }, { nome: 'Pizza Portuguesa', preco: 50 }],
+  horarios: Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map(d => [d, [['18:00', '23:15']]])),
+});
+const NOITE = new Date('2026-12-21T22:30:00Z'); // seg 19:30 em Recife
+const pedidoCompleto = { itens: '1x Pizza Calabresa R$ 42; 1x Pizza Portuguesa R$ 50', total: 92, nome_cliente: 'Lia', entrega: true, endereco: 'Rua B, 20, apto 101', bairro: 'Candeias', pagamento: 'dinheiro', troco_para: 'R$ 100', observacao: '' };
+
+test('pizzaria: anota o pedido, grava e avisa o dono com troco', async () => {
+  const repo = criarRepo([pizzaria()]);
+  const enviados = [];
+  const enviar = async (emp, tel, t) => { enviados.push({ tel, t }); return null; };
+  const anthropic = claudeFalso([
+    p => {
+      const nomes = p.tools.map(t => t.name);
+      assert.deepEqual(nomes, ['enviar_pedido', 'atualizar_ficha', 'chamar_humano']);
+      assert.match(p.system[0].text, /Cardápio e preços:\n- Pizza Calabresa: R\$\s?42,00\n/);
+      assert.match(p.system[0].text, /troco/);
+      return usar('enviar_pedido', { ...pedidoCompleto, troco_para: '' });
+    },
+    p => { assert.match(p.messages.at(-1).content[0].content, /troco/); return usar('enviar_pedido', pedidoCompleto, 'tu2'); },
+    p => { assert.match(p.messages.at(-1).content[0].content, /Pedido #1 enviado/); return texto('Pedido #1 anotado, Lia!'); },
+  ]);
+  const r = await processarEntrada({ canal: 'zapi', chave: 'INST1', telefone: '5581977776666', nome: 'Lia', texto: 'confirmo', id: 'p1', tipo: 'texto' }, { repo, anthropic, enviar, agora: NOITE });
+  assert.deepEqual(r.eventos, ['pedido']);
+  assert.equal(repo.db.pedidos.length, 1);
+  assert.equal(repo.db.pedidos[0].bairro, 'Candeias');
+  const aviso = enviados.find(x => x.tel === '5581999990000').t;
+  assert.match(aviso, /Pedido #1/);
+  assert.match(aviso, /Total: R\$\s?92,00/);
+  assert.match(aviso, /troco para R\$ 100/);
+  assert.match(repo.db.contatos[0].observacao, /Rua B, 20/);
+});
+
+test('pizzaria: fora do horário não envia o pedido', async () => {
+  const repo = criarRepo([pizzaria()]);
+  const anthropic = claudeFalso([
+    usar('enviar_pedido', pedidoCompleto),
+    p => { assert.match(p.messages.at(-1).content[0].content, /Fora do horário/); return texto('Estamos fechados agora, abrimos às 18h.'); },
+  ]);
+  await processarEntrada({ canal: 'zapi', chave: 'INST1', telefone: '1', nome: 'X', texto: 'quero pizza', id: 'p2', tipo: 'texto' }, { repo, anthropic, enviar: async () => null, agora: AGORA });
+  assert.equal(repo.db.pedidos.length, 0);
 });

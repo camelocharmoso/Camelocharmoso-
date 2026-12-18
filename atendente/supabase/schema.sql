@@ -24,6 +24,7 @@ create table if not exists empresas (
   telefone_dono text,                     -- recebe aviso quando o cliente pede uma pessoa
   painel_token text not null default encode(gen_random_bytes(24), 'hex'),
   ativo boolean not null default true,
+  modo text not null default 'agenda' check (modo in ('agenda', 'pedidos')), -- agenda: marca horário; pedidos: anota pedido (pizzaria, delivery)
   criado_em timestamptz not null default now(),
   unique (canal, canal_chave)
 );
@@ -86,7 +87,26 @@ create table if not exists envios (
 );
 create index if not exists envios_fila on envios (status, enviar_em);
 
+-- Pedidos anotados pelo atendente no modo pedidos (delivery).
+create table if not exists pedidos (
+  id bigint generated always as identity primary key,
+  empresa_id uuid not null references empresas(id) on delete cascade,
+  contato_id uuid not null references contatos(id) on delete cascade,
+  itens text not null,
+  total numeric(10,2),
+  entrega boolean not null default true,
+  endereco text,
+  bairro text,
+  pagamento text,
+  troco_para text,
+  observacao text,
+  status text not null default 'novo' check (status in ('novo', 'preparo', 'saiu', 'entregue', 'cancelado')),
+  criado_em timestamptz not null default now()
+);
+create index if not exists pedidos_empresa on pedidos (empresa_id, criado_em desc);
+
 alter table empresas enable row level security;
+alter table pedidos enable row level security;
 alter table contatos enable row level security;
 alter table mensagens enable row level security;
 alter table agendamentos enable row level security;

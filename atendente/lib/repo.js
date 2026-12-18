@@ -37,6 +37,12 @@ export const repo = {
   async contatoPorId(id) {
     return ok(await db().from('contatos').select('*').eq('id', id).maybeSingle());
   },
+  /** Grava um pedido de delivery e devolve o número dele. */
+  async registrarPedido(p) {
+    const { data, error } = await db().from('pedidos').insert(p).select('id').single();
+    if (error) throw new Error(`Banco: ${error.message}`);
+    return data.id;
+  },
   async atualizarContato(id, campos) {
     ok(await db().from('contatos').update(campos).eq('id', id));
   },

@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 const ATIVOS = ['agendado', 'confirmado'];
 
 export function criarRepo(empresas = []) {
-  const db = { empresas: [...empresas], contatos: [], mensagens: [], agendamentos: [], envios: [] };
+  const db = { empresas: [...empresas], contatos: [], mensagens: [], agendamentos: [], envios: [], pedidos: [] };
   const comRelacoes = a => ({ ...a, contatos: db.contatos.find(c => c.id === a.contato_id), empresas: db.empresas.find(e => e.id === a.empresa_id) });
   let seq = 1;
   return {
@@ -18,6 +18,7 @@ export function criarRepo(empresas = []) {
       return { ...c };
     },
     async contatoPorId(id) { const c = db.contatos.find(x => x.id === id); return c ? { ...c } : null; },
+    async registrarPedido(p) { const id = db.pedidos.length + 1; db.pedidos.push({ ...p, id, status: 'novo' }); return id; },
     async atualizarContato(id, campos) { Object.assign(db.contatos.find(c => c.id === id), campos); },
     async registrarMensagem(m) {
       if (m.wa_id && db.mensagens.some(x => x.empresa_id === m.empresa_id && x.wa_id === m.wa_id)) return false;
