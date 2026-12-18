@@ -1,0 +1,33 @@
+{
+  "nome": "Barbearia Navalha",
+  "nicho": "barbearia",
+  "fuso": "America/Recife",
+  "endereco": "Av. Principal, 845, loja 3",
+  "pagamento": "Pix, dinheiro e cartão. Plano mensal com cortes ilimitados por R$ 120.",
+  "sobre": "Barbearia com 3 cadeiras. Atendemos por ordem de horário marcado. Atraso acima de 15 minutos pode precisar remarcar.",
+  "faq": "Tem estacionamento? Sim, em frente.\nAtende criança? Sim, a partir de 4 anos, mesmo preço do corte.",
+  "servicos": [
+    { "nome": "Corte", "preco": 45, "duracao_min": 40 },
+    { "nome": "Barba", "preco": 35, "duracao_min": 30 },
+    { "nome": "Corte e barba", "preco": 70, "duracao_min": 60 },
+    { "nome": "Pigmentação", "preco": 50, "duracao_min": 30 }
+  ],
+  "horarios": {
+    "1": [["09:00", "12:00"], ["13:00", "20:00"]],
+    "2": [["09:00", "12:00"], ["13:00", "20:00"]],
+    "3": [["09:00", "12:00"], ["13:00", "20:00"]],
+    "4": [["09:00", "12:00"], ["13:00", "20:00"]],
+    "5": [["09:00", "12:00"], ["13:00", "20:00"]],
+    "6": [["08:00", "18:00"]]
+  },
+  "intervalo_min": 30,
+  "capacidade": 3,
+  "antecedencia_min": 60,
+  "canal": "zapi",
+  "canal_chave": "ID_DA_INSTANCIA_ZAPI",
+  "canal_config": {
+    "token": "TOKEN_DA_INSTANCIA",
+    "client_token": "CLIENT_TOKEN_DA_CONTA"
+  },
+  "telefone_dono": "5581999990000"
+}
