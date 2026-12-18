@@ -12,5 +12,8 @@ export async function POST(request) {
   const corpo = await request.json().catch(() => null);
   const lista = lerEntrada('zapi', corpo);
   if (lista.length) waitUntil(processarTodas(lista, { repo }));
+  // Formato desconhecido (ex.: painel novo da Z-API): registra para ajustar a leitura.
+  else if (corpo?.type !== 'ReceivedCallback') console.log('zapi formato desconhecido', JSON.stringify(corpo)?.slice(0, 3000));
+  else console.log('zapi ignorado', corpo.type, 'instancia', corpo.instanceId, 'fromMe', corpo.fromMe, 'grupo', corpo.isGroup);
   return new Response('ok');
 }
