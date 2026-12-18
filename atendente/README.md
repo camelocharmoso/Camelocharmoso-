@@ -59,8 +59,7 @@ Crie uma chave em console.anthropic.com (**API Keys**) e coloque créditos. A co
 2. Em **Settings > Environment Variables**, preencha as variáveis de `.env.example`. Para `WEBHOOK_SECRET`, `CRON_SECRET` e `META_VERIFY_TOKEN`, gere textos aleatórios longos (por exemplo `openssl rand -hex 24`).
 3. Faça o deploy. Anote o endereço, por exemplo `https://atendente-seunome.vercel.app`.
 
-**Cron:** o `vercel.json` roda `/api/cron/tick` a cada 5 minutos, o que exige o plano Pro da Vercel. No plano gratuito, o cron roda só uma vez por dia. Nesse caso, use um agendador gratuito (por exemplo cron-job.org) chamando a cada 1 a 5 minutos:
-`https://SEU-APP.vercel.app/api/cron/tick?segredo=SEU_CRON_SECRET`
+**Rodada de lembretes:** o plano gratuito da Vercel só roda cron uma vez por dia, e o `vercel.json` usa esse horário diário como reserva. A rodada de 5 em 5 minutos fica no Supabase: troque `SEU_APP` e `SEU_CRON_SECRET` em `supabase/agendar-rodada.sql` e rode no SQL Editor.
 
 ### 4. Cadastrar um cliente
 
