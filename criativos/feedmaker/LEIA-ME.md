@@ -17,10 +17,10 @@
 
 ## Ordem de postagem
 
-Linha de baixo, da esquerda pra direita: **MC no palco · retrato luz dourada · retrato creator** (pasta `fotos/`, já em 1080×1440).
+Linha de baixo, da esquerda pra direita: **MC no palco · retrato luz dourada · bolo JR** (pasta `fotos/`, já em 1080×1440).
 No Instagram, o post mais novo fica à esquerda. Então a ordem é:
 
-1. `foto-3-retrato-creator.jpg`
+1. `foto-3-bolo-jr.jpg`
 2. `foto-2-retrato-luz-dourada.jpg`
 3. `foto-1-mc-palco.jpg`
 4. `03-media-kit.png` · 5. `02-edicao.png` · 6. `01-filmagem.png`
@@ -31,7 +31,7 @@ O contador "01/03" fica afastado do canto direito pra não ficar embaixo do íco
 Cada foto ficou embaixo da etapa que ela mostra:
 - **MC no palco** embaixo de FILMAGEM: cobertura de evento, ação real.
 - **Luz dourada** embaixo de EDIÇÃO: cor e clima de cinema, é a prova do tratamento.
-- **Creator sorrindo** embaixo de MEDIA KIT: retrato limpo, cara de quem fecha com marca.
+- **Bolo JR** embaixo de MEDIA KIT: a comemoração do "FECHOU". Creator com a própria marca no bolo, energia de quem fechou.
 
 > As fotos e o preview com fotos ficam **fora do GitHub** (`.gitignore`), porque o repositório é público.
 
@@ -67,11 +67,11 @@ Cada foto ficou embaixo da etapa que ela mostra:
 > Bora fazer o teu ensaio? Manda **ENSAIO** no direct. 📩
 > 📸 FeedMaker · [@do creator]
 
-**FOTO · Retrato creator**
-> Foto boa abre porta. 🤍
-> Retrato profissional pra perfil, media kit e proposta de marca.
-> Quer o teu? Chama no direct. 📩
-> 📸 FeedMaker · [@da creator]
+**FOTO · Bolo JR**
+> Fechou? Então comemora. 🎂
+> Quando a marca é tua até o bolo tem assinatura. A gente registra cada conquista com a cara que ela merece.
+> Bora fazer a tua? Chama no direct. 📩
+> 📸 FeedMaker · [@do creator]
 
 ## Banco de fotos pros próximos posts
 
@@ -85,7 +85,7 @@ Próximas 3 linhas do feed (cada linha = 3 posts, postar da direita pra esquerda
 | 2 · Retratos de cor | 07 loira make Brasil | 18 parede verde neon | 12 cabelo verde e amarelo | o verde puxa a cor da marca |
 | 3 · Carrosséis | 01+02+14 top de pedras | 03+04 loiro jaqueta | 20 Teaser joinha | carrossel de ensaio + exemplo de publi de roupa |
 
-Reserva: 05 vestido vermelho, 10 CBF azul-escuro, 11 boné vermelho sorrindo, 15 bucket hat, 19 rosa, 13 loira com copo.
+Reserva: 22 retrato creator cacheado (saiu da linha de lançamento, ótima pra abrir a linha 2), 05 vestido vermelho, 10 CBF azul-escuro, 11 boné vermelho sorrindo, 15 bucket hat, 19 rosa, 13 loira com copo.
 Fora do portfólio: 21 selfie no elevador (celular) e 06 piscina (destoa, melhor num post de "ensaio externo").
 
 Atenção:
