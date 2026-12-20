@@ -117,3 +117,11 @@ Fotos do Unsplash (uso comercial livre, crédito não obrigatório mas é de bom
 - Filmagem: Pranav Gavali — unsplash.com/photos/Ogbe44tpabk
 - Edição: Nubelson Fernandes — unsplash.com/photos/ZdOsQiwp0Ss
 - Celular: Wasis Riyan — unsplash.com/photos/ZLG6zrR9mXg
+
+## Tratamento das fotos
+
+Todas as fotos do banco passam pelo mesmo tratamento, pra o feed parecer uma coisa só: `python3 fonte/tratar-fotos.py` grava em `fotos/tratadas/` (fica só local, como as outras fotos).
+
+O que ele faz, igual em todas: tira a dominante de cor sem apagar a luz da festa, acerta o brilho, curva em S suave com preto levemente "lavado", sombras puxando pro violeta da marca e luzes quentes na pele, realça cores apagadas (protegendo a pele), dá nitidez e uma vinheta leve.
+
+**Poste sempre a versão de `fotos/tratadas/`.** Comparação em `fotos/antes-depois.jpg`, e o perfil montado em `fotos/preview-feed-tratado.jpg`.
