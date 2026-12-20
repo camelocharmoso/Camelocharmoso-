@@ -104,3 +104,16 @@ Atenção:
 Variação só tipográfica:
 
 > Minimal typographic logo, the words "FEED" over "MAKER" stacked in an ultra-bold grotesque sans-serif, the counter of the letter "A" in MAKER replaced by a small gear, lime green #C8FF2E and off-white on black, flat vector, no effects.
+
+## Versão 2 "real" (fotos de banco de imagem)
+
+Mesmas 3 artes, agora com fotos reais por trás no lugar das ilustrações. Arquivos em `feed/v2-real/`. Gerar de novo com `cd fonte && node real.js`.
+
+- 01 GRAVA: câmera filmando um show, com a interface de gravação (REC, timecode, foco) por cima.
+- 02 EDITA: editor no estúdio escuro, com a linha do tempo por cima (os clipes da timeline são as próprias fotos das 3 artes).
+- 03 FECHA: mão segurando o celular, com o media kit colado na tela em perspectiva, mais a notificação "Publi fechada".
+
+Fotos do Unsplash (uso comercial livre, crédito não obrigatório mas é de bom tom):
+- Filmagem: Pranav Gavali — unsplash.com/photos/Ogbe44tpabk
+- Edição: Nubelson Fernandes — unsplash.com/photos/ZdOsQiwp0Ss
+- Celular: Wasis Riyan — unsplash.com/photos/ZLG6zrR9mXg
