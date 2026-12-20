@@ -124,7 +124,7 @@ Todas as fotos do banco passam pelo mesmo tratamento, pra o feed parecer uma coi
 
 O que ele faz, igual em todas: tira a dominante de cor sem apagar a luz da festa, puxa as sombras pro violeta da marca e deixa a pele quente, realça cores apagadas (protegendo a pele) e dá nitidez fina. **A luz fica como foi fotografada** (brilho, contraste e vinheta desligados; pra voltar, `LUZ = True` no script).
 
-**Poste sempre a versão de `fotos/tratadas/`.** Comparação em `fotos/antes-depois.jpg`, e o perfil montado em `fotos/preview-feed-tratado.jpg`.
+**Decisão atual: as fotos vão pro feed originais, como foram fotografadas** (só recortadas em 3:4). O tratamento fica guardado aqui caso queira usar depois. Comparação em `fotos/antes-depois.jpg`, e o perfil montado em `fotos/preview-feed-tratado.jpg`.
 
 ## Versão 3: feed completo (18 posts) e mockup do perfil
 
@@ -135,7 +135,7 @@ O feed intercala fileiras: 3 fotos, 3 artes, 3 fotos, 3 artes, 3 fotos, 3 artes.
 | Trio | 01 | 02 | 03 | Barra |
 |---|---|---|---|---|
 | Videomaker | A GENTE GRAVA. | A GENTE EDITA. | VOCÊ POSTA. | GRAVA → EDITA → POSTA |
-| Fotografia | FOTO QUE VENDE. | COR PADRÃO. (antes/depois) | FEED PRONTO. | CLICA → TRATA → POSTA |
+| Fotografia | FOTO QUE VENDE. | SÓ AS MELHORES. (seleção do ensaio) | FEED PRONTO. | CLICA → SELECIONA → POSTA |
 | Media kit | TEU ALCANCE. | TEU SITE. | TUA PUBLI. | DADOS → SITE → FECHOU ✓ |
 
 Ordem de postagem (a primeira postada fica embaixo na grade; dentro de cada trio, poste a 03, depois a 02, depois a 01, pra ler 01-02-03 da esquerda pra direita):

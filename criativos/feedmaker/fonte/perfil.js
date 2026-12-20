@@ -7,7 +7,7 @@ const { hudCamera, miniTimeline, cardsKit, veu, foto, url } = require('./real');
 
 const W = 1080, H = 1440, M = 80, BAR_Y = 1262, NODE_X = 1000;
 const D = __dirname, RAIZ = path.join(D, '..'), OUT = path.join(RAIZ, 'feed', 'v3');
-const tr = (f) => 'file://' + path.join(RAIZ, 'fotos', 'tratadas', f);   // foto tratada
+const tr = (f) => 'file://' + path.join(RAIZ, 'fotos', f);   // foto original (só recortada em 3:4)
 const orig = (f) => 'file://' + path.join(RAIZ, 'fotos', f);             // foto original
 const img = (src, l, t, w, extra = '') => `<img src="${src}" style="position:absolute;left:${l}px;top:${t}px;width:${w}px;${extra}">`;
 const chipEscuro = (t, l, top, extra = '') => `<div style="position:absolute;left:${l}px;top:${top}px;padding:16px 22px;border-radius:20px;background:rgba(23,23,28,.9);border:2px solid rgba(242,239,230,.14);font:700 22px ${FONT.mono};color:${C.paper};display:flex;gap:12px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.45);white-space:nowrap;${extra}"><span style="color:${C.volt}">●</span>${t}</div>`;
@@ -52,17 +52,17 @@ function ft1() {
 }
 
 function ft2() {
-  const base = (src) => img(src, -60, -40, 1200);
-  return `
-    <div style="position:absolute;left:0;top:0;width:${W}px;height:920px;clip-path:inset(0 ${W - 540}px 0 0)">${base(orig('foto-2-retrato-luz-dourada.jpg'))}${veu('rgba(0,0,0,0)')}</div>
-    <i style="position:absolute;left:538px;top:150px;height:640px;border-left:4px solid ${C.paper}"></i>
-    <div style="position:absolute;left:504px;top:430px;width:72px;height:72px;border-radius:50%;background:${C.paper};display:grid;place-items:center;font:900 30px ${FONT.text};color:${C.ink};box-shadow:0 10px 30px rgba(0,0,0,.5)">↔</div>
-    <div style="position:absolute;left:${M}px;top:190px;padding:10px 18px;border-radius:12px;background:rgba(11,11,13,.7);font:800 28px ${FONT.mono};color:${C.paper}">ANTES</div>
-    <div style="position:absolute;right:${M}px;top:190px;padding:10px 18px;border-radius:12px;background:${C.volt};font:800 28px ${FONT.mono};color:${C.ink}">DEPOIS</div>
-    ${chipEscuro('pele · cor da marca', 560, 640)}`;
+  const sel = ['banco/22-retrato-creator-cacheado.jpg', 'foto-2-retrato-luz-dourada.jpg', 'banco/30-camisa-01-maos-cabelo.jpg', 'banco/19-rosa-sem-cracha.jpg',
+    'banco/27-corset-branco-parede-verde.jpg', 'banco/14-selfie-angulo-baixo.jpg', 'banco/03-loiro-jaqueta-1.jpg', 'banco/05-vestido-vermelho.jpg'];
+  const ok = [0, 2, 4, 6];
+  const quadro = (f, k) => `<div style="position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:url('${tr(f)}') center/cover;${ok.includes(k) ? `outline:5px solid ${C.volt};outline-offset:-5px` : 'filter:brightness(.45) saturate(.6)'}">
+      <span style="position:absolute;left:8px;bottom:6px;font:700 15px ${FONT.mono};color:#fff;text-shadow:0 1px 4px #000">IMG_${2580 + k * 7}</span>
+      ${ok.includes(k) ? `<span style="position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;background:${C.volt};display:grid;place-items:center;font:900 20px ${FONT.text};color:${C.ink}">✓</span>` : ''}</div>`;
+  return `<div style="position:absolute;left:160px;top:180px;width:760px;padding:20px;border-radius:24px;background:rgba(18,18,22,.88);border:2px solid rgba(242,239,230,.12);box-shadow:0 30px 70px rgba(0,0,0,.55)">
+      <div style="display:flex;justify-content:space-between;font:700 19px ${FONT.mono};color:${C.mute};margin-bottom:14px"><span>ensaio_rolê / 248 fotos</span><span style="color:${C.volt}">4 selecionadas</span></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">${sel.map(quadro).join('')}</div></div>`;
 }
-// o "depois" é o fundo (foto tratada); o "antes" é recortado por cima, na metade esquerda
-const ft2fundo = () => img(tr('foto-2-retrato-luz-dourada.jpg'), -60, -40, 1200);
+const ft2fundo = () => img(tr('banco/18-parede-verde-neon.jpg'), -100, -200, 1280, 'filter:blur(26px) brightness(.5)');
 
 function ft3() {
   const fotos = ['banco/05-vestido-vermelho.jpg', 'banco/09-neon-music.jpg', 'banco/10-cbf-azul-escuro.jpg', 'banco/11-bone-vermelho-sorriso.jpg', 'banco/13-loira-copo.jpg', 'banco/15-bucket-hat-amarelo.jpg', 'banco/23-corset-branco-neon.jpg', 'banco/25-oculos-regata-branca.jpg', 'banco/29-cbf-azul-oculos.jpg'];
@@ -118,9 +118,9 @@ const TRIOS = {
     { l1: 'TEU', l2: 'SITE.', apoio: 'Media kit em página própria: link na bio e pronto pra mandar pra marca.', fundo: () => foto('mk-mesa-laptop.jpg', -260, 0, 1400, 'filter:blur(3px)'), cor: 'rgba(123,108,255,.18)', ui: mk2 },
     { l1: 'TUA', l2: 'PUBLI.', apoio: 'A marca vê teu valor e fecha. Quer o teu? Chama no direct.', fundo: () => foto('03-celular-mao-kit.jpg', -72, -361, 1152), cor: 'rgba(200,255,46,.10)', ui: cardsKit },
   ] },
-  ft: { nome: 'FOTOGRAFIA', passos: ['CLICA', 'TRATA', 'POSTA'], posts: [
+  ft: { nome: 'FOTOGRAFIA', passos: ['CLICA', 'SELECIONA', 'POSTA'], posts: [
     { l1: 'FOTO', l2: 'QUE VENDE.', apoio: 'Ensaio e cobertura com luz pensada pra tela do celular.', fundo: () => img(tr('banco/22-retrato-creator-cacheado.jpg'), 0, -40, 1080), cor: 'rgba(255,59,48,.08)', ui: ft1 },
-    { l1: 'COR', l2: 'PADRÃO.', apoio: 'O mesmo tratamento em todas as fotos: teu feed vira uma coisa só.', fundo: ft2fundo, cor: 'rgba(123,108,255,.10)', ui: ft2 },
+    { l1: 'SÓ AS', l2: 'MELHORES.', apoio: 'A gente fotografa muito e seleciona as fotos que fazem o teu perfil crescer.', fundo: ft2fundo, cor: 'rgba(123,108,255,.10)', ui: ft2 },
     { l1: 'FEED', l2: 'PRONTO.', apoio: 'Fotos no formato da grade, prontas pra postar. Chama no direct.', fundo: ft3fundo, cor: 'rgba(200,255,46,.06)', ui: ft3 },
   ] },
   vm: { nome: 'VIDEOMAKER', passos: ['GRAVA', 'EDITA', 'POSTA'], posts: [
