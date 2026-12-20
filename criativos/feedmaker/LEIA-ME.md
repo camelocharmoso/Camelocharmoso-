@@ -75,11 +75,23 @@ Cada foto ficou embaixo da etapa que ela mostra:
 
 ## Banco de fotos pros próximos posts
 
-- **Carrossel "bastidores de evento":** DJ de boné vermelho, garoto de camisa CBF azul-escura, retrato com neon "MUSIC", retrato do cabelo verde e amarelo.
-- **Carrossel "retratos":** as duas da moça de top de pedras (uma de frente, uma com pose), loira de make verde e amarela, garota de vestido vermelho, rapaz de boné vermelho sorrindo.
-- **Dupla / antes e depois:** as duas fotos do rapaz loiro de jaqueta azul da seleção (poses diferentes, mesma luz).
-- **Ensaio externo / verão:** a da piscina, que é a única de dia e quebra bem a sequência escura.
-- **Deixar de fora do portfólio:** a selfie no elevador. É foto de celular, sem a luz e o tratamento das outras.
+Todas as fotos estão em `fotos/banco/`, já recortadas em 1080×1440 e numeradas. A visão geral está em `fotos/folha-de-contato.jpg`.
+
+Próximas 3 linhas do feed (cada linha = 3 posts, postar da direita pra esquerda):
+
+| Linha | Esquerda | Meio | Direita | Ideia |
+|---|---|---|---|---|
+| 1 · Noite de evento | 08 DJ boné vermelho | 16 pizza de ouro | 09 neon MUSIC | bastidor, conteúdo que para o scroll |
+| 2 · Retratos de cor | 07 loira make Brasil | 18 parede verde neon | 12 cabelo verde e amarelo | o verde puxa a cor da marca |
+| 3 · Carrosséis | 01+02+14 top de pedras | 03+04 loiro jaqueta | 20 Teaser joinha | carrossel de ensaio + exemplo de publi de roupa |
+
+Reserva: 05 vestido vermelho, 10 CBF azul-escuro, 11 boné vermelho sorrindo, 15 bucket hat, 19 rosa, 13 loira com copo.
+Fora do portfólio: 21 selfie no elevador (celular) e 06 piscina (destoa, melhor num post de "ensaio externo").
+
+Atenção:
+- **17 tem marca d'água "Coimbra Visual"**. Só postar se a foto for tua ou com autorização e crédito do estúdio.
+- **19 tinha crachá com nome e QR code** do evento. Já recortei pra ficar fora da foto.
+- **16 (pizza) mostra o @ de uma marca no boné** e **20 mostra a marca Teaser**. Ótimo se forem parceiras; se não, marque ou evite.
 
 ## Prompt de logo (se quiser explorar outras versões numa IA de imagem)
 
