@@ -84,14 +84,18 @@ Próximas 3 linhas do feed (cada linha = 3 posts, postar da direita pra esquerda
 | 1 · Noite de evento | 08 DJ boné vermelho | 16 pizza de ouro | 09 neon MUSIC | bastidor, conteúdo que para o scroll |
 | 2 · Retratos de cor | 07 loira make Brasil | 18 parede verde neon | 12 cabelo verde e amarelo | o verde puxa a cor da marca |
 | 3 · Carrosséis | 01+02+14 top de pedras | 03+04 loiro jaqueta | 20 Teaser joinha | carrossel de ensaio + exemplo de publi de roupa |
+| 4 · Brasil | 33 bucket Brasil amarelo | 31+30 camisa 01 (carrossel) | 28 ruiva top Brazil | linha temática verde e amarelo, bate com o limão da marca |
 
-Reserva: 22 retrato creator cacheado (saiu da linha de lançamento, ótima pra abrir a linha 2), 05 vestido vermelho, 10 CBF azul-escuro, 11 boné vermelho sorrindo, 15 bucket hat, 19 rosa, 13 loira com copo.
+Reserva: 22 retrato creator cacheado (saiu da linha de lançamento, ótima pra abrir a linha 2), 05 vestido vermelho, 10 CBF azul-escuro, 11 boné vermelho sorrindo, 15 bucket hat, 19 rosa, 13 loira com copo, 29 CBF azul de óculos, 23 e 27 corset branco (boas pra um carrossel "mesma modelo, 2 cenários"), 25 óculos regata branca.
 Fora do portfólio: 21 selfie no elevador (celular) e 06 piscina (destoa, melhor num post de "ensaio externo").
 
 Atenção:
 - **17 tem marca d'água "Coimbra Visual"**. Só postar se a foto for tua ou com autorização e crédito do estúdio.
 - **19 tinha crachá com nome e QR code** do evento. Já recortei pra ficar fora da foto.
 - **16 (pizza) mostra o @ de uma marca no boné** e **20 mostra a marca Teaser**. Ótimo se forem parceiras; se não, marque ou evite.
+- **26 (renda preta transparente)**: risco de o Instagram derrubar ou limitar o alcance por nudez. Melhor deixar fora do perfil da agência.
+- **24 (ruiva de boné)**: o gesto da mão perto do queixo pode ser lido como dedo do meio. Confere antes de postar.
+- **32 mostra a marca "Attitude"** na camisa. Mesma regra das marcas acima.
 
 ## Prompt de logo (se quiser explorar outras versões numa IA de imagem)
 
