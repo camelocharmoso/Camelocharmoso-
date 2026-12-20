@@ -59,7 +59,7 @@ function ft2() {
     <div style="position:absolute;left:504px;top:430px;width:72px;height:72px;border-radius:50%;background:${C.paper};display:grid;place-items:center;font:900 30px ${FONT.text};color:${C.ink};box-shadow:0 10px 30px rgba(0,0,0,.5)">↔</div>
     <div style="position:absolute;left:${M}px;top:190px;padding:10px 18px;border-radius:12px;background:rgba(11,11,13,.7);font:800 28px ${FONT.mono};color:${C.paper}">ANTES</div>
     <div style="position:absolute;right:${M}px;top:190px;padding:10px 18px;border-radius:12px;background:${C.volt};font:800 28px ${FONT.mono};color:${C.ink}">DEPOIS</div>
-    ${chipEscuro('luz · pele · cor da marca', 560, 640)}`;
+    ${chipEscuro('pele · cor da marca', 560, 640)}`;
 }
 // o "depois" é o fundo (foto tratada); o "antes" é recortado por cima, na metade esquerda
 const ft2fundo = () => img(tr('foto-2-retrato-luz-dourada.jpg'), -60, -40, 1200);

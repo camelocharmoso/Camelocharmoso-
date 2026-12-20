@@ -122,7 +122,7 @@ Fotos do Unsplash (uso comercial livre, crédito não obrigatório mas é de bom
 
 Todas as fotos do banco passam pelo mesmo tratamento, pra o feed parecer uma coisa só: `python3 fonte/tratar-fotos.py` grava em `fotos/tratadas/` (fica só local, como as outras fotos).
 
-O que ele faz, igual em todas: tira a dominante de cor sem apagar a luz da festa, acerta o brilho, curva em S suave com preto levemente "lavado", sombras puxando pro violeta da marca e luzes quentes na pele, realça cores apagadas (protegendo a pele), dá nitidez e uma vinheta leve.
+O que ele faz, igual em todas: tira a dominante de cor sem apagar a luz da festa, puxa as sombras pro violeta da marca e deixa a pele quente, realça cores apagadas (protegendo a pele) e dá nitidez fina. **A luz fica como foi fotografada** (brilho, contraste e vinheta desligados; pra voltar, `LUZ = True` no script).
 
 **Poste sempre a versão de `fotos/tratadas/`.** Comparação em `fotos/antes-depois.jpg`, e o perfil montado em `fotos/preview-feed-tratado.jpg`.
 

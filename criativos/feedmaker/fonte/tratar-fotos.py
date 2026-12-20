@@ -8,6 +8,8 @@ from PIL import Image, ImageFilter
 
 BASE = os.path.join(os.path.dirname(__file__), '..', 'fotos')
 OUT = os.path.join(BASE, 'tratadas')
+# LUZ=False: não mexe na luz (níveis, curva, preto lavado, vinheta, clareza). Só cor.
+LUZ = False
 LUM = np.array([0.2126, 0.7152, 0.0722])
 
 
@@ -19,19 +21,21 @@ def tratar(im):
     media = a.reshape(-1, 3).mean(0)
     ganho = media.mean() / np.maximum(media, 1e-4)
     a = a * (1 + (ganho - 1) * 0.30)
-
-    # 2. níveis pela luminância (preserva a cor): estica entre 0,5% e 99,5%
-    y = a @ LUM
-    lo, hi = np.percentile(y, [0.5, 99.5])
-    y2 = np.clip((y - lo) / max(hi - lo, 1e-3), 0, 1)
-    y2 = y + (y2 - y) * 0.7
-    a = a * (y2 / np.maximum(y, 1e-4))[..., None]
-
-    # 3. curva em S suave + preto levemente levantado (matte)
     a = np.clip(a, 0, 1)
-    s = a * a * (3 - 2 * a)
-    a = a + (s - a) * 0.35
-    a = 0.028 + a * (1 - 0.028 - 0.01)
+
+    if LUZ:
+      # 2. níveis pela luminância (preserva a cor): estica entre 0,5% e 99,5%
+      y = a @ LUM
+      lo, hi = np.percentile(y, [0.5, 99.5])
+      y2 = np.clip((y - lo) / max(hi - lo, 1e-3), 0, 1)
+      y2 = y + (y2 - y) * 0.7
+      a = a * (y2 / np.maximum(y, 1e-4))[..., None]
+
+      # 3. curva em S suave + preto levemente levantado (matte)
+      a = np.clip(a, 0, 1)
+      s = a * a * (3 - 2 * a)
+      a = a + (s - a) * 0.35
+      a = 0.028 + a * (1 - 0.028 - 0.01)
 
     # 4. split tone: sombras pro violeta da marca, luzes um pouco quentes (pele bonita)
     y = (a @ LUM)[..., None]
@@ -47,14 +51,16 @@ def tratar(im):
     fator = 1 + 0.30 * (1 - np.clip(sat * 2, 0, 1)) * (1 - 0.6 * pele)
     a = y + (a - y) * fator
 
-    # 6. vinheta leve
-    yy, xx = np.mgrid[0:h, 0:w]
-    d = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2) / 1.414
-    a = a * (1 - 0.14 * np.clip(d - 0.35, 0, 1) ** 1.5 / 0.65 ** 1.5)[..., None]
+    if LUZ:
+      # 6. vinheta leve
+      yy, xx = np.mgrid[0:h, 0:w]
+      d = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2) / 1.414
+      a = a * (1 - 0.14 * np.clip(d - 0.35, 0, 1) ** 1.5 / 0.65 ** 1.5)[..., None]
 
     out = Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
     # 7. clareza (contraste local) + nitidez fina
-    out = out.filter(ImageFilter.UnsharpMask(radius=40, percent=18, threshold=0))
+    if LUZ:
+        out = out.filter(ImageFilter.UnsharpMask(radius=40, percent=18, threshold=0))
     out = out.filter(ImageFilter.UnsharpMask(radius=1.6, percent=55, threshold=3))
     return out
 
