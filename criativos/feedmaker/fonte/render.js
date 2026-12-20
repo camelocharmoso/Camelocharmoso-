@@ -7,7 +7,7 @@ const { pagina, POSTS, W, H } = require('./feed');
 const D = __dirname, OUT = path.join(D, '..');
 const nomes = ['01-filmagem', '02-edicao', '03-media-kit'];
 
-function previewGrade() {
+function previewGrade(fotos) {
   const foto = (k) => `<div style="aspect-ratio:3/4;background:linear-gradient(160deg,#2b2b31,#1a1a1f);display:grid;place-items:center;font:700 22px ${FONT.mono};color:#77767d;text-align:center">FOTO ${k}<br><span style="font-size:16px">influenciador</span></div>`;
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000;font-family:${FONT.text};color:#f5f5f5}</style></head><body>
   <div style="width:1080px;padding:40px 0 0">
@@ -19,7 +19,7 @@ function previewGrade() {
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px">
       ${nomes.map(n => `<div style="position:relative"><img src="../feed/${n}.png" style="display:block;width:100%"><span style="position:absolute;right:12px;top:12px;font-size:26px">📌</span></div>`).join('')}
-      ${foto(1)}${foto(2)}${foto(3)}
+      ${fotos ? fotos.map(f => `<img src="../fotos/${f}" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover">`).join('') : foto(1) + foto(2) + foto(3)}
     </div>
   </div></body></html>`;
 }
@@ -71,6 +71,12 @@ function prancha() {
     for (let i = 0; i < 3; i++) await p.screenshot({ path: path.join(OUT, 'feed', nomes[i] + '.png'), clip: { x: i * W, y: 0, width: W, height: H } });
   });
   await shot(w('preview-grade.html', previewGrade()), 1080, 1000, (p) => p.screenshot({ path: path.join(OUT, 'feed', 'preview-perfil.png'), fullPage: true }));
+
+  const fdir = path.join(OUT, 'fotos');
+  if (fs.existsSync(fdir)) {
+    const fotos = fs.readdirSync(fdir).filter(f => /^foto-\d/.test(f)).sort();
+    if (fotos.length >= 3) await shot(w('preview-grade-fotos.html', previewGrade(fotos.slice(0, 3))), 1080, 1000, (p) => p.screenshot({ path: path.join(OUT, 'feed', 'preview-perfil-com-fotos.png'), fullPage: true }));
+  }
 
   // identidade
   await shot(w('identidade.html', prancha()), 1600, 1000, (p) => p.locator('#p').screenshot({ path: path.join(OUT, 'identidade', 'prancha-identidade.png') }));

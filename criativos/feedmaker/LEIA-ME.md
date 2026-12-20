@@ -17,12 +17,23 @@
 
 ## Ordem de postagem
 
-1. Foto 1 · 2. Foto 2 · 3. Foto 3 (influenciadores)
+Linha de baixo, da esquerda pra direita: **MC no palco · retrato luz dourada · retrato creator** (pasta `fotos/`, já em 1080×1440).
+No Instagram, o post mais novo fica à esquerda. Então a ordem é:
+
+1. `foto-3-retrato-creator.jpg`
+2. `foto-2-retrato-luz-dourada.jpg`
+3. `foto-1-mc-palco.jpg`
 4. `03-media-kit.png` · 5. `02-edicao.png` · 6. `01-filmagem.png`
 
-Depois **fixe as 3 artes** (FILMAGEM, EDIÇÃO, MEDIA KIT) pra elas ficarem na linha de cima, na ordem 01 · 02 · 03.
-Na hora de fixar, a última fixada vai pra esquerda: fixe na ordem **MEDIA KIT → EDIÇÃO → FILMAGEM**.
+Depois **fixe as 3 artes** na ordem **MEDIA KIT → EDIÇÃO → FILMAGEM** (a última fixada vai pra esquerda).
 O contador "01/03" fica afastado do canto direito pra não ficar embaixo do ícone 📌.
+
+Cada foto ficou embaixo da etapa que ela mostra:
+- **MC no palco** embaixo de FILMAGEM: cobertura de evento, ação real.
+- **Luz dourada** embaixo de EDIÇÃO: cor e clima de cinema, é a prova do tratamento.
+- **Creator sorrindo** embaixo de MEDIA KIT: retrato limpo, cara de quem fecha com marca.
+
+> As fotos e o preview com fotos ficam **fora do GitHub** (`.gitignore`), porque o repositório é público.
 
 ## Legendas
 
@@ -43,6 +54,32 @@ O contador "01/03" fica afastado do canto direito pra não ficar embaixo do íco
 > Reels, stories e cobertura de evento com olhar de quem vive o feed. Do REC ao FECHOU, a FeedMaker cuida do processo inteiro.
 > Bora gravar? Chama no direct. 📩
 > #filmagem #reels #coberturadeevento #creators
+
+**FOTO · MC no palco**
+> Microfone na mão e a gente no pé do palco. 🎤
+> Cobertura de evento é isso: pegar o momento que não volta.
+> Teu show merece esse registro? Chama no direct. 📩
+> 📸 FeedMaker · [@do artista]
+
+**FOTO · Retrato luz dourada**
+> Luz, cor e atitude. ✨
+> Do clique ao tratamento final, cada retrato sai com a tua cara.
+> Bora fazer o teu ensaio? Manda **ENSAIO** no direct. 📩
+> 📸 FeedMaker · [@do creator]
+
+**FOTO · Retrato creator**
+> Foto boa abre porta. 🤍
+> Retrato profissional pra perfil, media kit e proposta de marca.
+> Quer o teu? Chama no direct. 📩
+> 📸 FeedMaker · [@da creator]
+
+## Banco de fotos pros próximos posts
+
+- **Carrossel "bastidores de evento":** DJ de boné vermelho, garoto de camisa CBF azul-escura, retrato com neon "MUSIC", retrato do cabelo verde e amarelo.
+- **Carrossel "retratos":** as duas da moça de top de pedras (uma de frente, uma com pose), loira de make verde e amarela, garota de vestido vermelho, rapaz de boné vermelho sorrindo.
+- **Dupla / antes e depois:** as duas fotos do rapaz loiro de jaqueta azul da seleção (poses diferentes, mesma luz).
+- **Ensaio externo / verão:** a da piscina, que é a única de dia e quebra bem a sequência escura.
+- **Deixar de fora do portfólio:** a selfie no elevador. É foto de celular, sem a luz e o tratamento das outras.
 
 ## Prompt de logo (se quiser explorar outras versões numa IA de imagem)
 
