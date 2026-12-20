@@ -125,3 +125,28 @@ Todas as fotos do banco passam pelo mesmo tratamento, pra o feed parecer uma coi
 O que ele faz, igual em todas: tira a dominante de cor sem apagar a luz da festa, acerta o brilho, curva em S suave com preto levemente "lavado", sombras puxando pro violeta da marca e luzes quentes na pele, realça cores apagadas (protegendo a pele), dá nitidez e uma vinheta leve.
 
 **Poste sempre a versão de `fotos/tratadas/`.** Comparação em `fotos/antes-depois.jpg`, e o perfil montado em `fotos/preview-feed-tratado.jpg`.
+
+## Versão 3: feed completo (18 posts) e mockup do perfil
+
+`cd fonte && node perfil.js` gera tudo em `feed/v3/`. Essa pasta fica só local, fora do git, porque tem foto de gente.
+
+O feed intercala fileiras: 3 fotos, 3 artes, 3 fotos, 3 artes, 3 fotos, 3 artes. Cada trio de artes é sobre um serviço. As 3 peças se ligam pela barra de progresso e pelo título, que lido em sequência conta o processo:
+
+| Trio | 01 | 02 | 03 | Barra |
+|---|---|---|---|---|
+| Videomaker | A GENTE GRAVA. | A GENTE EDITA. | VOCÊ POSTA. | GRAVA → EDITA → POSTA |
+| Fotografia | FOTO QUE VENDE. | COR PADRÃO. (antes/depois) | FEED PRONTO. | CLICA → TRATA → POSTA |
+| Media kit | TEU ALCANCE. | TEU SITE. | TUA PUBLI. | DADOS → SITE → FECHOU ✓ |
+
+Ordem de postagem (a primeira postada fica embaixo na grade; dentro de cada trio, poste a 03, depois a 02, depois a 01, pra ler 01-02-03 da esquerda pra direita):
+
+1. Fotos: bolo JR → DJ → MC no palco
+2. Artes Videomaker: vm-03 → vm-02 → vm-01
+3. Fotos: ruiva top Brazil → cabelo verde e amarelo → bucket Brasil
+4. Artes Fotografia: ft-03 → ft-02 → ft-01
+5. Fotos: loira make Brasil → parede verde → camisa 01
+6. Artes Media kit: mk-03 → mk-02 → mk-01
+
+Os números do perfil no mockup (seguidores, seguindo) e os da "Bia Torres" são exemplo.
+
+Fotos novas do Unsplash nessa versão: Apostolos Vamvouras (creator no ring light, tendirQe6nY), Faraaz Zuberi (mesa com laptop, YoIq2GyYcAU), David Guliciuc (gimbal em evento, 41O9J2mjneg).

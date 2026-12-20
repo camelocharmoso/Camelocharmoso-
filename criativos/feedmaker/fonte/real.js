@@ -146,7 +146,9 @@ function pagina() {
   </div></body></html>`;
 }
 
-(async () => {
+module.exports = { telaKit, hudCamera, miniTimeline, cardsKit, veu, foto, url };
+
+if (require.main === module) (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
   // 1. tela do media kit → PNG → colada na tela do celular da foto
