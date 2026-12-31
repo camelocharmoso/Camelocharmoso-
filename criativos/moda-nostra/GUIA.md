@@ -43,3 +43,16 @@ Régua mínima: as referências em `referencias/`. Nenhuma arte sai abaixo desse
 - [ ] O título se lê em 1 segundo na tela do celular?
 - [ ] Logo, endereço e WhatsApp estão no rodapé?
 - [ ] Ficaria bem ao lado das referências?
+
+---
+
+## Identidade de posts (v2): ver `identidade/moda-nostra-identidade.png`
+
+- **Posicionamento:** "Pizzaria Paulista Autêntica · Tradição e sabor de SP", em Candeias.
+- **Assinaturas:** selo verde "Sabor de SP" e **medalhão M** (esfiha de frango com o M de catupiry, `produtos/recortes/medalhao-M.png`).
+- **Rodapé fixo:** logo · endereço · WhatsApp **(81) 98635-2086**.
+- **Horário (bio):** terça a domingo, 18h às 23h15. Não anunciar horário de feriado sem a casa confirmar.
+- **Ritmo do grid:** arte vermelha → foto pura do produto → arte creme.
+- **Semana tipo:** Ter esfiha da semana · Qua bastidores · Qui pizza hero · Sex oferta/borda · Sáb cardápio · Dom família/datas.
+- **Proibido:** pizza de camarão nas artes; foto de banco passando por produto da casa; preço não confirmado.
+- Fotos novas recortadas do grid ficam em `produtos/grid/` (as tratadas começam com `g-`). São de baixa resolução: use em cards, grid e medalhão, não como foto inteira de fundo.

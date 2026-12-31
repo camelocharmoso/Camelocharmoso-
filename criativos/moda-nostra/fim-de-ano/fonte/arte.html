@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8121a;--red2:#8e070c;--deep:#3a0204;--yel:#f4c63a;--gold:#ffd970;--grn:#1f5236;--cream:#fbf3e4;--ink:#1a0a0a;--H:1350px;--top:0px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:var(--H);overflow:hidden;position:relative;font-family:'Barlow Condensed',sans-serif;color:var(--cream);background:var(--deep)}
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse 75% 50% at 50% 48%,#b3121a 0%,#7c070c 45%,#3d0205 80%,#1e0102 100%)}
+.rays{position:absolute;inset:-25%;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,217,112,.06) 0 5deg,transparent 5deg 13deg);-webkit-mask-image:radial-gradient(circle at 50% 46%,#000 0,#000 22%,transparent 62%)}
+.grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.vig{position:absolute;inset:0;box-shadow:inset 0 0 260px rgba(10,0,0,.7)}
+svg.fx{position:absolute;inset:0;width:100%;height:100%}
+.head{position:absolute;top:46px;left:60px;right:60px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.head img{width:120px;height:120px;border-radius:50%;box-shadow:0 0 0 4px var(--yel),0 10px 26px rgba(0,0,0,.5)}
+.tag{font-weight:700;font-size:26px;letter-spacing:.22em;text-transform:uppercase;padding:12px 22px;border-radius:10px;background:var(--grn);border-top:3px solid var(--yel);border-bottom:3px solid var(--yel)}
+.t{position:absolute;left:0;right:0;top:calc(235px + var(--top));text-align:center;z-index:4}
+.k{font-family:'Kaushan Script';font-size:150px;color:var(--gold);line-height:1;transform:rotate(-6deg);text-shadow:0 8px 0 rgba(40,0,0,.6),0 0 40px rgba(255,200,80,.35)}
+.yr{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:-20px;font-family:Anton;font-size:350px;line-height:1;color:var(--cream);text-shadow:0 12px 0 rgba(50,0,0,.55),0 0 60px rgba(255,210,120,.25)}
+.yr span{display:block}
+.med{width:300px;height:300px;border-radius:50%;position:relative;flex:none;margin:0 8px;box-shadow:0 0 0 10px var(--yel),0 0 0 16px rgba(26,10,10,.6),0 0 80px 20px rgba(255,200,80,.45),0 30px 40px rgba(0,0,0,.6)}
+.med img{width:100%;height:100%;border-radius:50%;display:block}
+.sub{font-family:Anton;font-size:64px;letter-spacing:.03em;text-transform:uppercase;color:var(--yel);margin-top:4px;line-height:1}
+.msg{font-size:34px;font-weight:600;line-height:1.2;margin-top:22px;letter-spacing:.01em}
+.msg b{color:var(--gold)}
+.pill{display:inline-flex;align-items:center;gap:14px;background:var(--ink);font-weight:700;font-size:30px;letter-spacing:.04em;padding:14px 16px 14px 30px;border-radius:60px;margin-top:var(--pm,34px);box-shadow:0 14px 30px rgba(0,0,0,.45);border:2px solid rgba(244,198,58,.5)}
+.pill b{width:46px;height:46px;border-radius:50%;background:var(--yel);color:var(--ink);display:grid;place-items:center;font-size:28px}
+.prod{position:absolute;filter:blur(5px) drop-shadow(0 30px 30px rgba(0,0,0,.6));z-index:3}
+.seal{position:absolute;right:56px;top:calc(1000px + var(--sealtop,0px));width:190px;height:190px;z-index:6;transform:rotate(12deg)}
+.foot{position:absolute;left:0;right:0;bottom:0;height:120px;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 56px;z-index:7;border-top:5px solid var(--yel)}
+.foot .it{display:flex;align-items:center;gap:14px;font-size:25px;font-weight:600;line-height:1.08}
+.foot .it small{display:block;font-size:17px;letter-spacing:.2em;text-transform:uppercase;color:var(--yel);font-weight:700}
+.foot svg{width:40px;height:40px;flex:none}.foot img{height:78px}
+</style></head><body>
+<div class="bg"></div><div class="rays"></div>
+<svg class="fx" id="fx" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMin slice"></svg>
+<div class="head"><img src="../../logo-moda-nostra.png"><div class="tag">Réveillon</div></div>
+<div class="t">
+ <div class="k">Feliz</div>
+ <div class="yr"><span>2</span><div class="med"><img src="../../produtos/recortes/medalhao-M.png"></div><span>27</span></div>
+ <div class="sub">Ano novo recheado de sabor</div>
+ <div class="msg">Obrigado por cada fatia de 2026 com a gente.<br>Em 2027 seguimos com a <b>tradição e o sabor de SP</b> aqui em Candeias.</div>
+ <div class="pill">Peça pelo WhatsApp <b>➜</b></div>
+</div>
+<img class="prod" src="../../produtos/recortes/f-queijo.png" style="width:620px;left:-230px;bottom:40px;transform:rotate(14deg)">
+<img class="prod" src="../../produtos/recortes/f-brocolis.png" style="width:470px;right:-150px;bottom:60px;transform:rotate(-16deg)">
+<svg class="seal" viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+ <circle cx="100" cy="100" r="96" fill="#1f5236" stroke="#f4c63a" stroke-width="5"/><circle cx="100" cy="100" r="58" fill="none" stroke="#f4c63a" stroke-width="2" stroke-dasharray="3 5"/>
+ <text font-family="Barlow Condensed" font-weight="700" font-size="19" letter-spacing="3.2" fill="#fbf3e4"><textPath href="#c">PIZZARIA PAULISTA · AUTÊNTICA ·</textPath></text>
+ <text x="100" y="94" text-anchor="middle" font-family="Kaushan Script" font-size="30" fill="#f4c63a">Sabor</text>
+ <text x="100" y="128" text-anchor="middle" font-family="Anton" font-size="34" fill="#fbf3e4">DE SP</text></svg>
+<div class="grain"></div><div class="vig"></div>
+<div class="foot">
+ <div class="it"><img src="../../logo-moda-nostra.png"></div>
+ <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="#f4c63a" stroke-width="2"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.6"/></svg><div><small>Endereço</small>Av. Pres. Castelo Branco, 6505<br>Candeias · Jaboatão</div></div>
+ <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="#f4c63a" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"/><path d="M9 9.5c.3 2.3 2.2 4.4 5 5.3l1.3-1.3 2 .9c-.2 1.3-1.2 2-2.4 1.8-3.8-.6-6.8-3.6-7.3-7.3-.2-1.2.5-2.2 1.8-2.4l.9 2z" fill="#f4c63a" stroke="none"/></svg><div><small>Peça pelo WhatsApp</small>(81) 98635-2086</div></div>
+</div>
+<script>
+// fogos e confete (determinístico)
+let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+const fx=document.getElementById('fx');let h='';
+const C=['#ffd970','#f4c63a','#fbf3e4','#ff6b4a'];
+function burst(x,y,r,n,col,w){for(let i=0;i<n;i++){const a=i/n*Math.PI*2+R()*.1,r0=r*.22,r1=r*(.75+R()*.25);
+ const x0=x+Math.cos(a)*r0,y0=y+Math.sin(a)*r0,x1=x+Math.cos(a)*r1,y1=y+Math.sin(a)*r1;
+ h+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${.55+R()*.45}"/>`;
+ h+=`<circle cx="${x+Math.cos(a)*(r1+r*.08)}" cy="${y+Math.sin(a)*(r1+r*.08)}" r="${w*1.1}" fill="${col}"/>`;}
+}
+h+=`<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd970" stop-opacity=".35"/><stop offset="1" stop-color="#ffd970" stop-opacity="0"/></radialGradient></defs>`;
+const big=location.hash=='#story';
+burst(130,big?560:380,125,24,'#ffd970',4);burst(930,big?300:235,120,22,'#fbf3e4',3);
+burst(880,big?1560:1000,95,18,'#f4c63a',3);burst(120,big?1500:1080,80,16,'#ff8a5c',3);burst(560,big?240:150,60,14,'#ffd970',2.5);
+for(let i=0;i<120;i++){const x=R()*1080,y=R()*(big?1920:1350),c=C[Math.floor(R()*4)],t=R();const ty=big?250:0;if(x>90&&x<990&&y>ty+700&&y<ty+900)continue;
+ if(t<.4)h+=`<rect x="${x}" y="${y}" width="${6+R()*8}" height="${3+R()*4}" fill="${c}" transform="rotate(${R()*180} ${x} ${y})" opacity=".85"/>`;
+ else if(t<.7)h+=`<circle cx="${x}" cy="${y}" r="${1.5+R()*3}" fill="${c}" opacity="${.4+R()*.6}"/>`;
+ else{const r=4+R()*7;h+=`<path d="M${x} ${y-r}L${x+r*.25} ${y-r*.25}L${x+r} ${y}L${x+r*.25} ${y+r*.25}L${x} ${y+r}L${x-r*.25} ${y+r*.25}L${x-r} ${y}L${x-r*.25} ${y-r*.25}Z" fill="#ffe9a8" opacity=".9"/>`}}
+fx.innerHTML=h;
+</script></body></html>
