@@ -56,3 +56,12 @@ Régua mínima: as referências em `referencias/`. Nenhuma arte sai abaixo desse
 - **Semana tipo:** Ter esfiha da semana · Qua bastidores · Qui pizza hero · Sex oferta/borda · Sáb cardápio · Dom família/datas.
 - **Proibido:** pizza de camarão nas artes; foto de banco passando por produto da casa; preço não confirmado.
 - Fotos novas recortadas do grid ficam em `produtos/grid/` (as tratadas começam com `g-`). São de baixa resolução: use em cards, grid e medalhão, não como foto inteira de fundo.
+
+## Linha editorial (referência `referencias/07-diogodesgn-pede-uma-pizza.jpg`)
+- Fundo vermelho chapado com textura de papel e produto fantasma bem desfocado ao fundo.
+- Cabeçalho minimalista: logo pequeno e 3 rótulos em caixa alta, espaçados.
+- Título gigante em Anton creme, empilhado à esquerda, com granulado dentro das letras.
+- Produto enorme à direita, cortado pela borda e cobrindo só a ponta das letras (a leitura não pode quebrar).
+- 2 ou 3 ingredientes "voando" com motion blur horizontal.
+- Rodapé em texto: frase em negrito e parágrafo pequeno com o CTA. Sem barra preta.
+- Exemplo: `fim-de-ano/moda-nostra-fim-de-ano-editorial.png` (fonte `fim-de-ano/fonte/editorial.html`).
