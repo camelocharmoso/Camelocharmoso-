@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+:root{--red:#b5121a;--cream:#efe6d6;--yel:#f4c63a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;background:var(--red);color:var(--cream);font-family:Inter,sans-serif}
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 30% 40%,#c4161e 0%,transparent 70%),radial-gradient(ellipse 80% 60% at 20% 100%,#7d070c 0%,transparent 70%),linear-gradient(160deg,#b9141c,#9a0b12)}
+.ghost{position:absolute;filter:blur(38px);opacity:.28}
+.paper{position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.9 .03' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .05  0 0 0 0 .07  0 0 0 .9 -.25'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>")}
+.paper2{position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.hdr{position:absolute;top:150px;left:130px;right:60px;display:flex;align-items:center;gap:70px;z-index:6;font-size:19px;font-weight:500;letter-spacing:.02em;text-transform:uppercase}
+.hdr img{width:92px;height:92px;border-radius:50%;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.hl{position:absolute;left:122px;top:285px;z-index:3;font-family:Anton;font-size:214px;line-height:.86;letter-spacing:-.01em;text-transform:uppercase;
+ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .1  0 0 0 0 .08  0 0 0 2.2 -1.25'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>"),linear-gradient(180deg,#f3ebdd 0%,#efe6d6 55%,#c9b8a6 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 14px rgba(60,0,0,.25))}
+.yr{position:absolute;left:455px;top:232px;z-index:7;font-family:'Kaushan Script';font-size:96px;color:var(--yel);transform:rotate(-8deg);text-shadow:0 6px 0 rgba(70,0,0,.45)}
+.hero{position:absolute;z-index:4;width:1320px;right:-760px;top:330px;transform:scaleX(-1) rotate(-8deg);filter:drop-shadow(-30px 40px 40px rgba(40,0,0,.55))}
+.fly{position:absolute;z-index:5;filter:url(#mb) drop-shadow(0 20px 20px rgba(40,0,0,.4))}
+.logo-hero{position:absolute;z-index:4;width:540px;height:540px;left:565px;top:425px;border-radius:50%;transform:rotate(-8deg);
+ box-shadow:0 0 0 10px #f4c63a,0 0 0 22px rgba(239,230,214,.9),-30px 40px 60px rgba(40,0,0,.6)}
+.logo-hero img{width:100%;height:100%;border-radius:50%;display:block}
+.fly.c{filter:url(#mb);opacity:.9}
+.conf{position:absolute;inset:0;width:100%;height:100%;z-index:5}
+.hl .y{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .2  0 0 0 0 0  0 0 0 2.2 -1.25'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>"),linear-gradient(180deg,#ffd970,#f4c63a 60%,#d9a522);-webkit-background-clip:text;background-clip:text;color:transparent}
+#fw{position:absolute;inset:0;width:100%;height:100%;z-index:4}
+.btm{position:absolute;left:130px;right:330px;bottom:120px;display:flex;gap:70px;z-index:6;align-items:flex-start}
+.btm h4{font-weight:800;font-size:31px;line-height:1.12;letter-spacing:.01em;flex:none;width:290px}
+.btm p{font-size:17px;line-height:1.35;text-align:left;font-weight:400}
+.btm p b{font-weight:700;color:var(--yel)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22 3"/></filter></svg>
+<div class="bg"></div>
+
+<div class="paper"></div>
+<div class="hdr"><img src="../../logo-moda-nostra.png"><span>Moda Nostra</span><span>Pizzaria Paulista</span><span>Réveillon 2027</span></div>
+<div class="hl">Feliz<br>ano<br>novo<br><span class="y">2027</span></div>
+<svg id="fw" viewBox="0 0 1080 1350"></svg>
+<div class="fly c" style="left:-40px;top:300px;width:150px;height:150px;border-radius:50%;background:#f4c63a"></div>
+<div class="fly c" style="left:930px;top:1180px;width:110px;height:120px;border-radius:50%;background:#f4c63a"></div>
+<div class="fly c" style="left:300px;top:1250px;width:170px;height:170px;border-radius:50%;background:#efe6d6;opacity:.8"></div>
+<svg class="conf" viewBox="0 0 1080 1350" id="conf"></svg>
+<div class="btm"><h4>Obrigado por 2026 com a gente!</h4><p>Em 2027 a tradição e o sabor de SP continuam aqui em Candeias. Massa feita na casa, recheio caprichado e entrega quentinha. <b>Peça pelo WhatsApp (81) 98635-2086.</b></p></div>
+<div class="paper2"></div>
+<script>
+let q=11;const R=()=>(q=(q*16807)%2147483647)/2147483647;let h='';
+for(let i=0;i<46;i++){const x=R()*1080,y=180+R()*1050;if(x>110&&x<640&&y>280&&y<1040)continue;if(x>620&&y>200&&y<1060)continue;if(x>110&&x<760&&y>1070&&y<1240)continue;
+ const c=['#f4c63a','#ffd970','#efe6d6'][Math.floor(R()*3)],w=8+R()*14,a=R()*180;
+ h+=`<rect x="${x}" y="${y}" width="${w}" height="${w*.45}" rx="1.5" fill="${c}" transform="rotate(${a} ${x} ${y})" opacity="${.6+R()*.4}"/>`}
+document.getElementById('conf').innerHTML=h;
+// fogos
+let F='<defs><radialGradient id="gl"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".55"/><stop offset=".4" stop-color="#f4c63a" stop-opacity=".18"/><stop offset="1" stop-color="#f4c63a" stop-opacity="0"/></radialGradient><filter id="bl"><feGaussianBlur stdDeviation="6"/></filter>';
+const cols=[['#fff4d2','#ffd970'],['#ffffff','#efe6d6'],['#ffd970','#f4a23a']];
+cols.forEach((c,i)=>F+=`<linearGradient id="r${i}" x1="0" x2="1"><stop offset="0" stop-color="${c[1]}" stop-opacity="0"/><stop offset="1" stop-color="${c[0]}"/></linearGradient>`);
+F+='</defs>';
+function B(cx,cy,r,n,ci,w){let g='';g+=`<circle cx="${cx}" cy="${cy}" r="${r*1.25}" fill="url(#gl)"/>`;let L='';
+ for(let i=0;i<n;i++){const a=i/n*Math.PI*2+R()*.15,rr=r*(.7+R()*.35),r0=r*.12;
+  L+=`<g transform="translate(${cx} ${cy}) rotate(${a*180/Math.PI})"><path d="M${r0} 0 L${rr} ${-w/2} L${rr+w} 0 L${rr} ${w/2}Z" fill="url(#r${ci})"/>`;
+  for(let k=1;k<4;k++)L+=`<circle cx="${rr+w*2+k*r*.07}" cy="${(R()-.5)*8}" r="${w*(.75-k*.15)}" fill="${cols[ci][0]}" opacity="${1-k*.25}"/>`;
+  L+='</g>';}
+ return g+`<g filter="url(#bl)" opacity=".8">${L}</g>`+L;}
+function T(x0,y0,x1,y1){return `<path d="M${x0} ${y0} Q${x0+(x1-x0)*.2} ${(y0+y1)/2} ${x1} ${y1}" stroke="url(#r0)" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>`}
+F+=T(900,1350,830,600)+T(1040,1350,975,950);
+F+=B(830,560,250,34,0,7)+B(985,930,150,24,1,5)+B(1005,345,72,16,2,3.5);
+document.getElementById('fw').innerHTML=F;
+
+</script></body></html>
