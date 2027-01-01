@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Clínica Fisio Mucarbel</title>
+<meta name="claude:search" content="Landing page da Clínica Fisio Mucarbel, de acupuntura distal e fisioterapia em Bodocó e no Recife. A pessoa marca no desenho do corpo onde dói e sai com a mensagem de agendamento pronta no WhatsApp. Visual azul com foto do fisioterapeuta, agulhas em escala e mapa de Pernambuco. Também chamada de site ou página de agendamento de clínica.">
+<meta name="description" content="Acupuntura distal e fisioterapia para dor no joelho, na coluna e dores crônicas. Atendimento em Bodocó e no Recife. Agende pelo WhatsApp (81) 98606-9554.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173468">
+<!-- Tire a linha abaixo quando o cliente aprovar, para a página aparecer no Google -->
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Clínica Fisio Mucarbel">
+<meta property="og:description" content="Mostre onde dói e agende sua avaliação pelo WhatsApp. Bodocó e Recife.">
+<link rel="icon" href="assets/icone.png"><link rel="apple-touch-icon" href="assets/icone.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--azul:#173468;--fundo:#0E2249;--ceu:#0095DC;--claro:#D9F0FC;--dor:#E5322D;--cinza:#525C70}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--fundo);font:400 18px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote,fieldset{margin:0;padding:0;border:0}ul,ol{list-style:none}
+h1{font-weight:600;font-size:clamp(38px,5vw,64px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+h2{font-weight:600;font-size:clamp(31px,3.9vw,48px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+h3{font-weight:600;font-size:22px;line-height:1.25;letter-spacing:-.01em}
+a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--ceu);outline-offset:3px;border-radius:6px}.esc :focus-visible{outline-color:#fff}
+.in{max-width:1240px;margin:auto;padding-inline:max(20px,4vw)}
+.faixa{padding-block:clamp(64px,8vw,112px)}
+.esc{background:var(--azul);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:12px 28px;border-radius:14px;background:var(--azul);color:#fff;font-weight:600;font-size:18px;line-height:1.2;text-align:center;text-decoration:none}
+.btn:hover{background:#23498f}.btn svg{width:24px;height:24px;flex:none;fill:currentColor}
+.esc .btn,.btn.b{background:#fff;color:var(--azul)}.esc .btn:hover,.btn.b:hover{background:var(--claro)}
+.lk{font-weight:500;min-height:48px;display:inline-flex;align-items:center;text-underline-offset:6px;text-decoration-thickness:2px}
+.sub{margin-top:18px;max-width:34em;font-size:19px}
+
+header{position:sticky;top:0;z-index:9;background:#fff}
+header .in{display:flex;align-items:center;gap:30px;height:76px}
+.logo{margin-right:auto}.logo img{height:54px;width:auto}
+nav{display:flex;gap:26px}nav a{font-weight:500;font-size:17px;text-decoration:none;padding:12px 0}nav a:hover{text-decoration:underline;text-underline-offset:7px}
+header .btn{min-height:48px;padding:8px 20px;font-size:16px}
+
+.abre{position:relative;overflow:hidden}
+.abre .in{position:relative;z-index:1;min-height:min(720px,calc(100vh - 76px));display:flex;align-items:center;padding-block:48px}
+.abre .tx{width:min(56%,660px)}
+.abre .tx>p{font-size:21px;line-height:1.5;margin-top:24px;max-width:29em}
+.act{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px}
+.foto{position:absolute;right:0;top:0;bottom:0;width:46%}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%)}
+.foto figcaption{position:absolute;right:0;bottom:0;background:#fff;color:var(--fundo);padding:14px max(20px,4vw) 14px 20px;border-radius:14px 0 0 0;font-size:16px;line-height:1.4}
+.foto b{font-weight:600;display:block}
+
+.onde{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr)}
+.palco{grid-column:1;grid-row:1/3;background:var(--ceu);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 20px 28px}
+.palco svg{width:100%;max-width:390px;height:auto;max-height:780px;touch-action:manipulation}
+.palco p{font-size:16px;line-height:1.45;max-width:27em;text-align:center;color:var(--fundo);font-weight:500;margin-top:14px}
+.alvo{cursor:pointer;outline:none}.alvo .ponto{fill:#fff;stroke:var(--azul);stroke-width:4}.alvo:hover .ponto{fill:var(--claro)}
+.alvo[aria-checked=true] .ponto{fill:var(--dor);stroke:#fff}.alvo:focus-visible .ponto{stroke:var(--dor);stroke-width:6}
+#onda{fill:none;stroke:var(--dor);stroke-width:3}
+#fio{fill:none;stroke:var(--fundo);stroke-width:3;stroke-dasharray:1 9;stroke-linecap:round}
+.cab,.mont{grid-column:2;padding:0 max(20px,4vw) clamp(56px,6vw,88px) clamp(24px,5vw,80px);max-width:780px}.cab{padding-block:clamp(56px,6vw,88px) 0}
+fieldset{margin-top:28px}legend{font-weight:600;font-size:19px;padding:0;margin-bottom:12px}
+.ops{display:flex;flex-wrap:wrap;gap:10px}
+.ops label{position:relative;display:inline-flex}
+.ops input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ops span{display:flex;flex-direction:column;justify-content:center;min-height:50px;padding:8px 18px;border:2px solid #B9C4D6;border-radius:12px;font-weight:500;font-size:17px;line-height:1.25}
+.ops small{font-size:14.5px;font-weight:400}
+.ops input:hover+span{border-color:var(--azul)}.ops input:checked+span{background:var(--azul);border-color:var(--azul);color:#fff}
+.ops input:focus-visible+span{outline:3px solid var(--ceu);outline-offset:3px}
+.msg{margin:32px 0 18px;background:var(--claro);border-radius:4px 20px 20px 20px;padding:18px 22px;font-size:18px;white-space:pre-line}
+.mont .btn{width:100%}
+
+.agu .in>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(32px,6vw,88px);align-items:end}
+.agu .sub{margin:0}
+.agus{margin-top:52px}
+.agus li{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:22px;align-items:center;padding:15px 0}
+.agus i{display:block;height:calc(var(--mm)*64px);margin-left:calc(50% - 50vw);background:linear-gradient(#fff,#DCE9F7 45%,#7F9CC7);clip-path:polygon(0 0,calc(100% - 90px) 0,100% 50%,calc(100% - 90px) 100%,0 100%)}
+.agus .fio i{background:#F0B27A;clip-path:none}
+.agus b{font-weight:600;font-size:24px;display:block;line-height:1.2;font-variant-numeric:tabular-nums}.agus span{font-size:15px;line-height:1.35;display:block;color:#D5E2F7}
+.nota{font-size:16px;line-height:1.5;margin-top:30px;max-width:46em}
+
+.hist .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,6vw,96px)}
+.adv{display:flex;flex-wrap:wrap;gap:14px 12px;margin:34px 0 30px;align-items:flex-start}
+.adv li{padding:11px 18px;font-weight:600;font-size:clamp(18px,1.9vw,23px);line-height:1.2;border-radius:8px;background:var(--claro)}
+.adv li:nth-child(3n+1){background:var(--azul);color:#fff;transform:rotate(-1.5deg)}.adv li:nth-child(4n+3){background:var(--dor);color:#fff;transform:rotate(1.5deg)}
+.aval blockquote{font-size:21px;line-height:1.45;padding:26px 0 24px;border-top:2px solid #C9D3E3}.aval li:first-child blockquote{border:0;padding-top:4px}
+.aval cite{display:block;font-style:normal;font-size:16px;color:var(--cinza);margin-top:10px}
+
+.cons{background:var(--claro)}
+.cons ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;gap:36px}
+.cons li{border-top:5px solid var(--ceu);padding-top:20px}.cons p{margin-top:10px}
+
+.uni .mapa{position:relative;margin:38px 0 0}
+.uni svg.pe{width:100%;height:auto;display:block;overflow:visible}
+.cid{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:#fff;border:6px solid var(--dor)}
+.cid b{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-weight:600;font-size:clamp(17px,2vw,24px);line-height:1.2}.cid.r b{left:auto;right:-6px;transform:none}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(32px,6vw,96px);margin-top:34px}
+.duas h3{font-size:30px}.duas p{margin-top:8px}.duas .act{margin-top:20px}
+
+.duv .in{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1fr);gap:32px clamp(32px,6vw,96px)}
+details{border-bottom:2px solid #C9D3E3}summary{cursor:pointer;font-weight:600;font-size:20px;line-height:1.35;padding:21px 46px 21px 0;position:relative;list-style:none}summary::-webkit-details-marker{display:none}
+summary:after{content:"";position:absolute;right:8px;top:27px;width:11px;height:11px;border:solid var(--ceu);border-width:0 3px 3px 0;transform:rotate(45deg)}[open] summary:after{transform:rotate(-135deg);top:33px}
+details p{padding:0 24px 24px 0;max-width:40em}
+
+.fim{background:var(--ceu)}.fim .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px 48px;padding-block:clamp(56px,7vw,92px)}
+.fim h2{max-width:15em}.fim p{font-weight:500;font-size:19px;margin-top:12px}
+footer{background:var(--fundo);color:#fff;padding:48px 0}
+footer .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px 56px;align-items:center}
+footer img{height:76px;width:auto}footer p{font-size:15px;line-height:1.55;color:#CBD7EC}footer ul{display:grid}
+.fixo{display:none}
+@media(max-width:1000px){nav{display:none}.onde{grid-template-columns:minmax(0,1fr)}.cab,.mont,.palco{grid-column:1;grid-row:auto;max-width:none}.cab,.mont{padding-inline:max(20px,4vw)}.cab{padding-bottom:28px}.palco svg{max-height:560px}}
+@media(max-width:760px){
+ body{padding-bottom:82px}header .in{height:66px}header .btn{display:none}.logo{margin:0 auto 0 0}.logo img{height:46px}
+ .abre .in{min-height:0;padding-block:34px 0}.abre .tx{width:100%}.abre .tx>p{font-size:19px;margin-top:16px}.act{margin-top:24px}.abre .act .btn,.duas .btn,.fim .btn{width:100%}
+ .foto{position:relative;width:100%;height:470px;margin-top:4px}.foto img{object-position:50% 12%;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+ .foto figcaption{left:0;border-radius:0;padding:14px 20px}
+ .agu .in>div:first-child,.hist .in,.cons ol,.duas,.duv .in,footer .in{grid-template-columns:minmax(0,1fr)}
+ .agus li{grid-template-columns:minmax(0,1fr) 7.6em;gap:14px}
+ #locais{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr))}#locais span{padding-inline:6px}.ops label{flex:1 1 auto}.ops span{width:100%;text-align:center}
+ .fixo{display:block;position:fixed;inset:auto 0 0;z-index:9;background:#fff;padding:10px 14px max(10px,env(safe-area-inset-bottom));box-shadow:0 -3px 16px #0e224933}.fixo .btn{width:100%;min-height:56px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #onda{animation:o 1.8s ease-out infinite}@keyframes o{from{r:14px;opacity:1}to{r:38px;opacity:0}}
+ #fio.v{animation:f .7s linear}@keyframes f{from{stroke-dashoffset:70}to{stroke-dashoffset:0}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="zap" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2Zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300 0-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1 2.700s1.900 2.900 4.600 4c1.700.7 2.300.8 3.200.7.5-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.3Z"/></symbol></svg>
+
+<header><div class="in">
+ <a class="logo" href="#inicio"><img src="assets/logo.png" width="520" height="360" alt="Fisio Mucarbel, início"></a>
+ <nav aria-label="Seções"><a href="#onde-doi">Onde dói</a><a href="#consulta">A consulta</a><a href="#unidades">Unidades</a><a href="#duvidas">Dúvidas</a></nav>
+ <a class="btn" data-zap href="#onde-doi"><svg aria-hidden="true"><use href="#zap"/></svg>Agendar</a>
+</div></header>
+
+<main>
+<section class="abre esc" id="inicio">
+ <div class="in"><div class="tx">
+  <h1>A dor é no joelho. A agulha pode ser na mão.</h1>
+  <p>Na acupuntura distal, o estímulo é feito longe de onde dói. É assim que a Fisio Mucarbel cuida de artrose, coluna e dores crônicas há 18 anos, em Bodocó e no Recife.</p>
+  <div class="act"><a class="btn" href="#onde-doi">Mostrar onde dói</a><a class="lk" data-zap href="#onde-doi">Agendar pelo WhatsApp</a></div>
+ </div></div>
+ <figure class="foto"><img src="assets/dr-felipe.webp" width="813" height="1280" alt="Dr. Felipe Mucarbel sorrindo no consultório, ao lado de um modelo de coluna" fetchpriority="high">
+ <figcaption><b>Dr. Felipe Mucarbel</b>Fisioterapeuta e acupunturista, CREFITO&#8209;1&nbsp;92019&#8209;F</figcaption></figure>
+</section>
+
+<section class="onde" id="onde-doi">
+ <div class="cab"><h2>Onde dói?</h2><p class="sub">Toque no corpo ou escolha na lista. A mensagem para a clínica se escreve sozinha.</p></div>
+ <div class="palco">
+  <svg viewBox="0 0 300 630" role="radiogroup" aria-label="Toque no corpo onde dói">
+   <ellipse cx="150" cy="48" rx="31" ry="39" fill="#fff"/><path d="M165 84C170.2 86.7 162.2 95.3 166 100C169.8 104.7 180.3 108.3 188 112C195.7 115.7 205.8 116.3 212 122C218.2 127.7 222.2 134.7 225 146C227.8 157.3 227.2 175.0 229 190C230.8 205.0 233.0 219.3 236 236C239.0 252.7 243.7 274.3 247 290C250.3 305.7 253.5 319.0 256 330C258.5 341.0 262.5 349.0 262 356C261.5 363.0 256.3 372.3 253 372C249.7 371.7 244.8 363.0 242 354C239.2 345.0 239.0 332.0 236 318C233.0 304.0 228.0 283.7 224 270C220.0 256.3 215.3 251.0 212 236C208.7 221.0 206.2 186.0 204 180C201.8 174.0 200.8 189.0 199 200C197.2 211.0 192.2 229.3 193 246C193.8 262.7 201.5 281.0 204 300C206.5 319.0 209.5 337.3 208 360C206.5 382.7 196.7 414.3 195 436C193.3 457.7 200.5 466.0 198 490C195.5 514.0 181.3 560.3 180 580C178.7 599.7 192.7 602.7 190 608C187.3 613.3 168.5 616.7 164 612C159.5 607.3 162.8 598.7 163 580C163.2 561.3 165.0 523.3 165 500C165.0 476.7 164.2 460.0 163 440C161.8 420.0 160.2 399.7 158 380C155.8 360.3 152.7 322.0 150 322C147.3 322.0 144.2 360.3 142 380C139.8 399.7 138.2 420.0 137 440C135.8 460.0 135.0 476.7 135 500C135.0 523.3 136.8 561.3 137 580C137.2 598.7 140.5 607.3 136 612C131.5 616.7 112.7 613.3 110 608C107.3 602.7 121.3 599.7 120 580C118.7 560.3 104.5 514.0 102 490C99.5 466.0 106.7 457.7 105 436C103.3 414.3 93.5 382.7 92 360C90.5 337.3 93.5 319.0 96 300C98.5 281.0 106.2 262.7 107 246C107.8 229.3 102.8 211.0 101 200C99.2 189.0 98.2 174.0 96 180C93.8 186.0 91.3 221.0 88 236C84.7 251.0 80.0 256.3 76 270C72.0 283.7 67.0 304.0 64 318C61.0 332.0 60.8 345.0 58 354C55.2 363.0 50.3 371.7 47 372C43.7 372.3 38.5 363.0 38 356C37.5 349.0 41.5 341.0 44 330C46.5 319.0 49.7 305.7 53 290C56.3 274.3 61.0 252.7 64 236C67.0 219.3 69.2 205.0 71 190C72.8 175.0 72.2 157.3 75 146C77.8 134.7 81.8 127.7 88 122C94.2 116.3 104.3 115.7 112 112C119.7 108.3 130.2 104.7 134 100C137.8 95.3 129.8 86.7 135 84C140.2 81.3 159.8 81.3 165 84Z" fill="#fff"/>
+   <g id="vert" fill="#0095DC"></g>
+   <path id="fio"/><g id="agulha"><path d="M0 0V-34" stroke="#0E2249" stroke-width="3" stroke-linecap="round"/><path d="M0-34V-54" stroke="#0E2249" stroke-width="8" stroke-linecap="round"/><circle r="5" fill="#0E2249"/></g>
+   <circle id="onda" r="26"/><g id="alvos"></g>
+  </svg>
+  <p id="exp" aria-live="polite">Exemplo: dor no joelho, agulha na mão do outro lado. O ponto certo para você é definido na avaliação.</p>
+ </div>
+ <form class="mont" id="pedido">
+  <fieldset><legend>Local da dor</legend><div class="ops" id="locais"></div></fieldset>
+  <fieldset><legend>Há quanto tempo?</legend><div class="ops">
+   <label><input type="radio" name="tempo" id="t1" value="Começou há poucos dias."><span>Poucos dias</span></label>
+   <label><input type="radio" name="tempo" id="t2" value="Já faz alguns meses."><span>Meses</span></label>
+   <label><input type="radio" name="tempo" id="t3" value="Já faz anos." checked><span>Anos</span></label></div></fieldset>
+  <fieldset><legend>Onde quer ser atendido?</legend><div class="ops">
+   <label><input type="radio" name="uni" id="u1" value="em Bodocó" checked><span>Bodocó<small>com Dr. Felipe</small></span></label>
+   <label><input type="radio" name="uni" id="u2" value="no Recife"><span>Recife<small>com Dra. Shailla</small></span></label></div></fieldset>
+  <p class="msg" id="msg">Olá! Estou com dor no joelho. Já faz anos. Quero agendar uma avaliação em Bodocó.</p>
+  <a class="btn" id="enviar" href="https://wa.me/5581986069554" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Enviar no WhatsApp</a>
+ </form>
+</section>
+
+<section class="esc faixa agu" id="agulhas"><div class="in">
+ <div><h2>Medo de agulha? Veja a grossura delas.</h2><p class="sub">A mais fina tem só umas duas vezes a espessura de um fio de cabelo. Aqui estão todas na mesma escala, bem aumentadas.</p></div>
+ <ul class="agus">
+  <li class="fio"><i style="--mm:.07"></i><div><b>0,07 mm</b><span>fio de cabelo, em média</span></div></li>
+  <li><i style="--mm:.14"></i><div><b>0,14 mm</b></div></li>
+  <li><i style="--mm:.18"></i><div><b>0,18 mm</b></div></li>
+  <li><i style="--mm:.3"></i><div><b>0,30 mm</b></div></li>
+  <li><i style="--mm:.4"></i><div><b>0,40 mm</b></div></li>
+  <li><i style="--mm:.75"></i><div><b>0,75 mm</b></div></li>
+ </ul>
+ <p class="nota">Medidas que a clínica mostra no Instagram. Quem escolhe a agulha é o profissional, depois de avaliar você. Se tiver medo, avise antes de começar.</p>
+</div></section>
+
+<section class="faixa hist" id="historias"><div class="in">
+ <div><h2>As histórias que chegam ao consultório</h2>
+  <p class="sub">São títulos dos vídeos que a clínica publica no Instagram, onde 41,9 mil pessoas acompanham.</p>
+  <ul class="adv"><li>Um sonho: voltar a jogar futebol!</li><li>Ela tem muito medo das agulhas</li><li>Disseram para ela que era golpe…</li><li>De Brasília a Bodocó</li><li>A dor não deixava nem dormir</li><li>Artrose no joelho há 40 anos</li><li>Já dá até pra dançar forró</li></ul>
+  <a class="lk" href="https://www.instagram.com/fisiomucarbel/" target="_blank" rel="noopener">Assistir no Instagram @fisiomucarbel</a></div>
+ <div><ul class="aval">
+  <li><blockquote>“Também pensei que fosse charlatanismo, mas cheguei com dor no joelho com grau 9 e saí com grau zero.”<cite>Paciente de acupuntura, abril de 2023</cite></blockquote></li>
+  <li><blockquote>“Cheguei com muitas dores e quase sem poder caminhar. Saí sem dores e caminhando bem. Já marquei a continuidade do tratamento.”<cite>José, setembro de 2022</cite></blockquote></li>
+  <li><blockquote>“Tratamento está em andamento, mas a melhora é significativa mesmo com poucas sessões…”<cite>Vicente, dor no ombro, outubro de 2022</cite></blockquote></li></ul>
+  <p class="nota" style="margin-top:0;color:var(--cinza)">Avaliações publicadas no Doctoralia. Cada corpo responde de um jeito e o resultado varia de pessoa para pessoa.</p></div>
+</div></section>
+
+<section class="faixa cons" id="consulta"><div class="in">
+ <h2>Como é a primeira consulta</h2>
+ <ol><li><h3>Antes de vir</h3><p>Você não precisa de encaminhamento médico nem de exame. Se já tiver exames de imagem, traga.</p></li>
+ <li><h3>No consultório</h3><p>O profissional avalia sua dor e explica o que dá para fazer. A consulta leva de 30 minutos a 1 hora.</p></li>
+ <li><h3>Depois</h3><p>Você sai sabendo quantas sessões deve precisar. É um tratamento com começo, meio e fim.</p></li></ol>
+</div></section>
+
+<section class="esc faixa uni" id="unidades"><div class="in">
+ <h2>No Sertão e na capital</h2>
+ <div class="mapa"><svg class="pe" viewBox="0 0 1000 341" role="img" aria-label="Mapa de Pernambuco com Bodocó, no Sertão, e Recife, no litoral"><path d="M638 5L661 17L667 31L639 47L635 58L644 72L642 77L628 83L627 92L616 98L618 101L610 107L635 105L642 115L640 137L646 138L651 151L666 158L722 128L717 124L724 103L729 105L733 96L749 98L753 83L777 85L784 75L817 82L832 79L837 73L892 56L888 47L893 27L906 30L933 15L960 19L972 28L976 40L994 41L1000 54L994 63L995 112L979 151L969 199L960 211L947 252L899 237L856 253L850 243L833 243L798 259L800 268L777 281L783 292L770 292L762 300L751 298L725 318L712 308L685 307L672 325L656 315L649 303L640 308L641 302L634 299L629 303L617 280L593 270L590 260L576 261L567 268L558 264L560 261L554 251L549 244L538 249L537 262L515 288L498 292L476 316L464 287L467 269L463 264L450 272L438 266L433 258L439 242L425 240L414 264L407 258L404 244L390 234L367 235L355 225L334 218L325 221L316 199L301 194L267 213L254 214L254 234L223 240L226 255L213 273L197 275L187 283L169 275L156 320L150 324L143 320L135 330L126 329L112 340L88 336L93 327L92 314L102 308L105 290L82 278L66 240L51 241L49 233L35 227L37 220L11 225L0 220L21 211L22 204L42 184L46 185L54 173L65 180L70 167L79 170L87 151L117 133L124 86L104 75L108 51L98 30L123 18L158 15L169 24L213 17L220 9L258 5L311 41L317 51L313 60L339 69L346 89L357 83L365 87L369 74L385 68L387 60L399 59L403 53L422 73L450 70L458 62L465 68L468 85L487 77L500 85L506 72L517 77L534 58L545 54L552 59L549 53L557 42L583 30L589 14L606 12L623 0L638 5Z" fill="#0095DC"/></svg>
+  <span class="cid" style="left:21.600%;top:22.800%"><b>Bodocó</b></span><span class="cid r" style="left:98.400%;top:35.800%"><b>Recife</b></span></div>
+ <div class="duas">
+  <div><h3>Bodocó, com Dr. Felipe</h3><p>Av. Manoel Pereiras Horas, 325, Centro<br>Bodocó, PE, 56220-000</p>
+   <div class="act"><a class="btn" data-zap="Olá! Quero agendar uma avaliação em Bodocó. (Vim pelo site)" href="#onde-doi">Agendar em Bodocó</a><a class="lk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Av.+Manoel+Pereiras+Horas+325+Centro+Bodoc%C3%B3+PE">Abrir no mapa</a></div></div>
+  <div><h3>Recife, com Dra. Shailla</h3><p>Rua Frei Matias Tévis, 280, sala 218<br>Empresarial Albert Einstein, Ilha do Leite</p>
+   <div class="act"><a class="btn" data-zap="Olá! Quero agendar uma avaliação no Recife. (Vim pelo site)" href="#onde-doi">Agendar no Recife</a><a class="lk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rua+Frei+Matias+T%C3%A9vis+280+Ilha+do+Leite+Recife+PE">Abrir no mapa</a></div></div>
+ </div>
+</div></section>
+
+<section class="faixa duv" id="duvidas"><div class="in"><h2>O que todo mundo pergunta</h2><div>
+ <details open><summary>Quanto custa a consulta?</summary><p>A consulta com o Dr. Felipe custa R$&nbsp;600 e já inclui a avaliação e o procedimento. Com a equipe o valor é diferente, e a clínica informa pelo WhatsApp.</p></details>
+ <details><summary>Fico bem com uma sessão só?</summary><p>Depende do seu caso. Se a dor é de anos ou décadas, não espere resolver em um dia. O número de sessões é definido depois da avaliação.</p></details>
+ <details><summary>Vou ter que fazer isso para sempre?</summary><p>Não. É um tratamento como qualquer outro, com começo, meio e fim.</p></details>
+ <details><summary>Preciso de encaminhamento médico?</summary><p>Não. Você pode procurar o fisioterapeuta direto, sem encaminhamento e sem exames.</p></details>
+ <details><summary>Que tipo de dor vocês tratam?</summary><p>Artrose no joelho, dor na coluna, hérnia de disco, enxaqueca, dor no ombro e outras dores crônicas. Na dúvida, descreva o que sente no WhatsApp.</p></details>
+ <details><summary>O que é a sangria que aparece nos vídeos?</summary><p>É uma técnica da medicina tradicional chinesa em que pequenas perfurações na pele deixam sair um pouco de sangue. Ela não é usada em todo mundo. Avise se você toma anticoagulante ou tem problema de coagulação.</p></details>
+</div></div></section>
+
+<section class="fim"><div class="in"><div><h2>Conte para a clínica onde está doendo.</h2><p>WhatsApp (81) 98606-9554</p></div>
+ <a class="btn" data-zap href="#onde-doi"><svg aria-hidden="true"><use href="#zap"/></svg>Agendar avaliação</a></div></section>
+</main>
+
+<footer class="esc" style="background:var(--fundo)"><div class="in"><img src="assets/logo-branca.png" width="520" height="360" alt="Fisio Mucarbel">
+ <p>Acupuntura e fisioterapia em Bodocó e no Recife. Responsável: Dr. Felipe Mucarbel, CREFITO&#8209;1&nbsp;92019&#8209;F. As informações desta página não substituem uma avaliação profissional.</p>
+ <ul><li><a class="lk" href="https://www.instagram.com/fisiomucarbel/" target="_blank" rel="noopener">Instagram</a></li><li><a class="lk" href="https://youtube.com/playlist?list=PLpFMvZww7GFIh8LNRx4XB31cXEmNmIw4a" target="_blank" rel="noopener">YouTube</a></li><li><a class="lk" href="https://l.cursosmucarbel.com.br/bio/" target="_blank" rel="noopener">Cursos para profissionais</a></li></ul></div></footer>
+<div class="fixo"><a class="btn" data-zap href="#onde-doi"><svg aria-hidden="true"><use href="#zap"/></svg>Agendar no WhatsApp</a></div>
+
+<script>{
+// ===== TROQUE AQUI O WHATSAPP (55 + DDD + número) =====
+const ZAP='5581986069554';
+// local: [nome, texto na mensagem, x, y da dor, x, y da agulha no exemplo, explicação]
+const DOR=[
+ ['Cabeça','dor de cabeça',150,40,252,345,'dor de cabeça, agulha na mão'],
+ ['Pescoço','dor no pescoço',150,104,252,345,'dor no pescoço, agulha na mão'],
+ ['Ombro','dor no ombro',210,136,108,500,'dor no ombro, agulha na perna do outro lado'],
+ ['Cotovelo','dor no cotovelo',224,240,121,450,'dor no cotovelo, agulha perto do joelho do outro lado'],
+ ['Coluna','dor na coluna',150,262,48,345,'dor na coluna, agulha na mão'],
+ ['Joelho','dor no joelho',179,440,48,345,'dor no joelho, agulha na mão do outro lado'],
+ ['Pé','dor no pé',177,594,48,345,'dor no pé, agulha na mão do outro lado']];
+const $=i=>document.getElementById(i),link=m=>`https://wa.me/${ZAP}?text=${encodeURIComponent(m)}`;
+const marca=(e,ev)=>(window.dataLayer=window.dataLayer||[]).push({event:'whatsapp_clique',origem:ev});
+$('vert').innerHTML=Array.from({length:15},(_,i)=>{const w=11+i*.9,y=112+i*12.5,x=150+Math.sin(i/2.4)*3;return `<rect x="${x-w/2}" y="${y}" width="${w}" height="8" rx="3"/>`}).join('');
+$('alvos').innerHTML=DOR.map(([n,,x,y],i)=>`<g class="alvo" role="radio" tabindex="-1" aria-label="${n}" data-i="${i}"><circle cx="${x}" cy="${y}" r="25" fill="transparent"/><circle class="ponto" cx="${x}" cy="${y}" r="11"/></g>`).join('');
+$('locais').innerHTML=DOR.map(([n],i)=>`<label><input type="radio" name="local" id="l${i}" value="${i}"${i===5?' checked':''}><span>${n}</span></label>`).join('');
+const um=n=>document.querySelector(`input[name=${n}]:checked`).value;
+let antes=-1;
+const pinta=()=>{
+ const i=+um('local'),[,t,x,y,ax,ay,ex]=DOR[i];
+ document.querySelectorAll('.alvo').forEach((g,k)=>{g.setAttribute('aria-checked',k===i);g.tabIndex=k===i?0:-1});
+ $('onda').setAttribute('cx',x);$('onda').setAttribute('cy',y);
+ $('agulha').setAttribute('transform',`translate(${ax} ${ay}) rotate(${ax<150?-38:38})`);
+ const lado=ax<150?-1:1;$('fio').setAttribute('d',`M${ax} ${ay}Q${(ax+x)/2-lado*6} ${Math.max(y,ay)*.5+Math.min(y,ay)*.5+(y>ay?46:-46)} ${x} ${y}`);
+ if(i!==antes){$('fio').classList.remove('v');void $('fio').getBoundingClientRect();$('fio').classList.add('v');antes=i}
+ $('exp').textContent=`Exemplo: ${ex}. O ponto certo para você é definido na avaliação.`;
+ const m=`Olá! Estou com ${t}. ${um('tempo')} Quero agendar uma avaliação ${um('uni')}.`;
+ $('msg').textContent=m;$('enviar').href=link(m+' (Vim pelo site)')};
+const vai=i=>{const e=$('l'+i);e.checked=true;e.dispatchEvent(new Event('input',{bubbles:true}))};
+$('alvos').addEventListener('click',e=>{const g=e.target.closest('.alvo');if(g)vai(g.dataset.i)});
+$('alvos').addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const n=(+um('local')+d+DOR.length)%DOR.length;vai(n);document.querySelectorAll('.alvo')[n].focus()});
+$('pedido').addEventListener('input',pinta);$('pedido').addEventListener('submit',e=>e.preventDefault());
+document.querySelectorAll('[data-zap]').forEach(a=>{a.href=link(a.dataset.zap||'Olá! Quero agendar uma avaliação. (Vim pelo site)');a.target='_blank';a.rel='noopener'});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(a)marca(a,a.textContent.trim())});
+pinta();
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
